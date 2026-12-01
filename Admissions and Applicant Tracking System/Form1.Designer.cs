@@ -37,6 +37,8 @@
             menuFileExit = new ToolStripMenuItem();
             menuHelp = new ToolStripMenuItem();
             menuHelpGuide = new ToolStripMenuItem();
+            menuHelpSeparator = new ToolStripSeparator();
+            menuHelpAbout = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -87,7 +89,7 @@
             // 
             // menuHelp
             // 
-            menuHelp.DropDownItems.AddRange(new ToolStripItem[] { menuHelpGuide });
+            menuHelp.DropDownItems.AddRange(new ToolStripItem[] { menuHelpGuide, menuHelpSeparator, menuHelpAbout });
             menuHelp.Name = "menuHelp";
             menuHelp.Size = new Size(65, 20);
             menuHelp.Text = "&Справка";
@@ -97,6 +99,17 @@
             menuHelpGuide.Name = "menuHelpGuide";
             menuHelpGuide.Size = new Size(180, 22);
             menuHelpGuide.Text = "&Руководство";
+            // 
+            // menuHelpSeparator
+            // 
+            menuHelpSeparator.Name = "menuHelpSeparator";
+            menuHelpSeparator.Size = new Size(177, 6);
+            // 
+            // menuHelpAbout
+            // 
+            menuHelpAbout.Name = "menuHelpAbout";
+            menuHelpAbout.Size = new Size(180, 22);
+            menuHelpAbout.Text = "&О программе...";
             // 
             // Form1
             // 
@@ -125,5 +138,7 @@
         private ToolStripMenuItem menuFileExit;
         private ToolStripMenuItem menuHelp;
         private ToolStripMenuItem menuHelpGuide;
+        private ToolStripSeparator menuHelpSeparator;
+        private ToolStripMenuItem menuHelpAbout;
     }
 }
