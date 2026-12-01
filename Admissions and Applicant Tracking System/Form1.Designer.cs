@@ -36,6 +36,7 @@
             menuFileSeparator = new ToolStripSeparator();
             menuFileExit = new ToolStripMenuItem();
             menuHelp = new ToolStripMenuItem();
+            menuHelpGuide = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -86,9 +87,16 @@
             // 
             // menuHelp
             // 
+            menuHelp.DropDownItems.AddRange(new ToolStripItem[] { menuHelpGuide });
             menuHelp.Name = "menuHelp";
             menuHelp.Size = new Size(65, 20);
             menuHelp.Text = "&Справка";
+            // 
+            // menuHelpGuide
+            // 
+            menuHelpGuide.Name = "menuHelpGuide";
+            menuHelpGuide.Size = new Size(180, 22);
+            menuHelpGuide.Text = "&Руководство";
             // 
             // Form1
             // 
@@ -116,5 +124,6 @@
         private ToolStripSeparator menuFileSeparator;
         private ToolStripMenuItem menuFileExit;
         private ToolStripMenuItem menuHelp;
+        private ToolStripMenuItem menuHelpGuide;
     }
 }
