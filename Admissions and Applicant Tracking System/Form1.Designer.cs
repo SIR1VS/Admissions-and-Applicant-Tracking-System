@@ -40,7 +40,7 @@
             menuHelpSeparator = new ToolStripSeparator();
             menuHelpAbout = new ToolStripMenuItem();
             openFileDialog = new OpenFileDialog();
-            saveFileDialog1 = new SaveFileDialog();
+            saveFileDialog = new SaveFileDialog();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -104,24 +104,30 @@
             // 
             menuHelpGuide.Name = "menuHelpGuide";
             menuHelpGuide.ShortcutKeys = Keys.F1;
-            menuHelpGuide.Size = new Size(180, 22);
+            menuHelpGuide.Size = new Size(162, 22);
             menuHelpGuide.Text = "&Руководство";
             // 
             // menuHelpSeparator
             // 
             menuHelpSeparator.Name = "menuHelpSeparator";
-            menuHelpSeparator.Size = new Size(177, 6);
+            menuHelpSeparator.Size = new Size(159, 6);
             // 
             // menuHelpAbout
             // 
             menuHelpAbout.Name = "menuHelpAbout";
-            menuHelpAbout.Size = new Size(180, 22);
+            menuHelpAbout.Size = new Size(162, 22);
             menuHelpAbout.Text = "&О программе...";
             // 
             // openFileDialog
             // 
             openFileDialog.Filter = "Файлы Excel (*.xlsx;*.xls)|*.xlsx;*.xls|Все файлы (*.*)|*.*";
             openFileDialog.Title = "Открыть файл Excel";
+            // 
+            // saveFileDialog
+            // 
+            saveFileDialog.DefaultExt = "xlsx";
+            saveFileDialog.Filter = "Книга Excel (*.xlsx)|*.xlsx";
+            saveFileDialog.Title = "Сохранить файл Excel как";
             // 
             // Form1
             // 
@@ -153,6 +159,6 @@
         private ToolStripSeparator menuHelpSeparator;
         private ToolStripMenuItem menuHelpAbout;
         private OpenFileDialog openFileDialog;
-        private SaveFileDialog saveFileDialog1;
+        private SaveFileDialog saveFileDialog;
     }
 }
