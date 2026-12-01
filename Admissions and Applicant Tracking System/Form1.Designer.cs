@@ -31,6 +31,7 @@
             menuStrip1 = new MenuStrip();
             menuFile = new ToolStripMenuItem();
             menuFileOpen = new ToolStripMenuItem();
+            menuFileSave = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -45,7 +46,7 @@
             // 
             // menuFile
             // 
-            menuFile.DropDownItems.AddRange(new ToolStripItem[] { menuFileOpen });
+            menuFile.DropDownItems.AddRange(new ToolStripItem[] { menuFileOpen, menuFileSave });
             menuFile.Name = "menuFile";
             menuFile.Size = new Size(48, 20);
             menuFile.Text = "&Файл";
@@ -55,6 +56,12 @@
             menuFileOpen.Name = "menuFileOpen";
             menuFileOpen.Size = new Size(180, 22);
             menuFileOpen.Text = "&Открыть...";
+            // 
+            // menuFileSave
+            // 
+            menuFileSave.Name = "menuFileSave";
+            menuFileSave.Size = new Size(180, 22);
+            menuFileSave.Text = "&Сохранить";
             // 
             // Form1
             // 
@@ -77,5 +84,6 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem menuFile;
         private ToolStripMenuItem menuFileOpen;
+        private ToolStripMenuItem menuFileSave;
     }
 }
