@@ -87,7 +87,8 @@
             // menuFileExit
             // 
             menuFileExit.Name = "menuFileExit";
-            menuFileExit.Size = new Size(180, 22);
+            menuFileExit.ShortcutKeys = Keys.Alt | Keys.F4;
+            menuFileExit.Size = new Size(234, 22);
             menuFileExit.Text = "В&ыход";
             // 
             // menuHelp
