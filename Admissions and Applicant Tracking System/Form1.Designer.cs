@@ -37,7 +37,7 @@
             ClientSize = new Size(984, 561);
             MinimumSize = new Size(1000, 600);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Учёт абитуриентов и приёмной кампании";
             ResumeLayout(false);
         }
 
