@@ -39,6 +39,7 @@
             menuHelpGuide = new ToolStripMenuItem();
             menuHelpSeparator = new ToolStripSeparator();
             menuHelpAbout = new ToolStripMenuItem();
+            openFileDialog1 = new OpenFileDialog();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -62,14 +63,14 @@
             // 
             menuFileOpen.Name = "menuFileOpen";
             menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
-            menuFileOpen.Size = new Size(180, 22);
+            menuFileOpen.Size = new Size(234, 22);
             menuFileOpen.Text = "&Открыть...";
             // 
             // menuFileSave
             // 
             menuFileSave.Name = "menuFileSave";
             menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
-            menuFileSave.Size = new Size(180, 22);
+            menuFileSave.Size = new Size(234, 22);
             menuFileSave.Text = "&Сохранить";
             // 
             // menuFileSaveAs
@@ -82,7 +83,7 @@
             // menuFileSeparator
             // 
             menuFileSeparator.Name = "menuFileSeparator";
-            menuFileSeparator.Size = new Size(177, 6);
+            menuFileSeparator.Size = new Size(231, 6);
             // 
             // menuFileExit
             // 
@@ -108,13 +109,17 @@
             // menuHelpSeparator
             // 
             menuHelpSeparator.Name = "menuHelpSeparator";
-            menuHelpSeparator.Size = new Size(155, 6);
+            menuHelpSeparator.Size = new Size(177, 6);
             // 
             // menuHelpAbout
             // 
             menuHelpAbout.Name = "menuHelpAbout";
-            menuHelpAbout.Size = new Size(158, 22);
+            menuHelpAbout.Size = new Size(180, 22);
             menuHelpAbout.Text = "&О программе...";
+            // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
             // 
             // Form1
             // 
@@ -145,5 +150,6 @@
         private ToolStripMenuItem menuHelpGuide;
         private ToolStripSeparator menuHelpSeparator;
         private ToolStripMenuItem menuHelpAbout;
+        private OpenFileDialog openFileDialog1;
     }
 }
