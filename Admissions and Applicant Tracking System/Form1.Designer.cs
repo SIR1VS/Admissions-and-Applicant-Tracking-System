@@ -29,15 +29,24 @@
         private void InitializeComponent()
         {
             menuStrip1 = new MenuStrip();
+            menuFile = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { menuFile });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(984, 24);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
+            // 
+            // menuFile
+            // 
+            menuFile.Name = "menuFile";
+            menuFile.Size = new Size(48, 20);
+            menuFile.Text = "&Файл";
             // 
             // Form1
             // 
@@ -49,6 +58,8 @@
             MinimumSize = new Size(1000, 600);
             Name = "Form1";
             Text = "Учёт абитуриентов и приёмной кампании";
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -56,5 +67,6 @@
         #endregion
 
         private MenuStrip menuStrip1;
+        private ToolStripMenuItem menuFile;
     }
 }
