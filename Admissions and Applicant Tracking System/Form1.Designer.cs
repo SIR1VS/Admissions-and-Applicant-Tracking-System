@@ -101,7 +101,8 @@
             // menuHelpGuide
             // 
             menuHelpGuide.Name = "menuHelpGuide";
-            menuHelpGuide.Size = new Size(158, 22);
+            menuHelpGuide.ShortcutKeys = Keys.F1;
+            menuHelpGuide.Size = new Size(180, 22);
             menuHelpGuide.Text = "&Руководство";
             // 
             // menuHelpSeparator
