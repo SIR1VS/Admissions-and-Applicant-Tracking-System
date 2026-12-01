@@ -61,6 +61,7 @@
             // menuFileOpen
             // 
             menuFileOpen.Name = "menuFileOpen";
+            menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
             menuFileOpen.Size = new Size(180, 22);
             menuFileOpen.Text = "&Открыть...";
             // 
@@ -97,18 +98,18 @@
             // menuHelpGuide
             // 
             menuHelpGuide.Name = "menuHelpGuide";
-            menuHelpGuide.Size = new Size(180, 22);
+            menuHelpGuide.Size = new Size(158, 22);
             menuHelpGuide.Text = "&Руководство";
             // 
             // menuHelpSeparator
             // 
             menuHelpSeparator.Name = "menuHelpSeparator";
-            menuHelpSeparator.Size = new Size(177, 6);
+            menuHelpSeparator.Size = new Size(155, 6);
             // 
             // menuHelpAbout
             // 
             menuHelpAbout.Name = "menuHelpAbout";
-            menuHelpAbout.Size = new Size(180, 22);
+            menuHelpAbout.Size = new Size(158, 22);
             menuHelpAbout.Text = "&О программе...";
             // 
             // Form1
