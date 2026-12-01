@@ -75,7 +75,8 @@
             // menuFileSaveAs
             // 
             menuFileSaveAs.Name = "menuFileSaveAs";
-            menuFileSaveAs.Size = new Size(180, 22);
+            menuFileSaveAs.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S;
+            menuFileSaveAs.Size = new Size(234, 22);
             menuFileSaveAs.Text = "Сохранить &как...";
             // 
             // menuFileSeparator
