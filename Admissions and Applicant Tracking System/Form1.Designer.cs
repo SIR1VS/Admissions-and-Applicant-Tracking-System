@@ -39,7 +39,7 @@
             menuHelpGuide = new ToolStripMenuItem();
             menuHelpSeparator = new ToolStripSeparator();
             menuHelpAbout = new ToolStripMenuItem();
-            openFileDialog1 = new OpenFileDialog();
+            openFileDialog = new OpenFileDialog();
             saveFileDialog1 = new SaveFileDialog();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -118,9 +118,10 @@
             menuHelpAbout.Size = new Size(180, 22);
             menuHelpAbout.Text = "&О программе...";
             // 
-            // openFileDialog1
+            // openFileDialog
             // 
-            openFileDialog1.FileName = "openFileDialog1";
+            openFileDialog.Filter = "Файлы Excel (*.xlsx;*.xls)|*.xlsx;*.xls|Все файлы (*.*)|*.*";
+            openFileDialog.Title = "Открыть файл Excel";
             // 
             // Form1
             // 
@@ -151,7 +152,7 @@
         private ToolStripMenuItem menuHelpGuide;
         private ToolStripSeparator menuHelpSeparator;
         private ToolStripMenuItem menuHelpAbout;
-        private OpenFileDialog openFileDialog1;
+        private OpenFileDialog openFileDialog;
         private SaveFileDialog saveFileDialog1;
     }
 }
