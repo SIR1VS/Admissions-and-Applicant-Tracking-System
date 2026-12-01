@@ -68,6 +68,7 @@
             // menuFileSave
             // 
             menuFileSave.Name = "menuFileSave";
+            menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
             menuFileSave.Size = new Size(180, 22);
             menuFileSave.Text = "&Сохранить";
             // 
