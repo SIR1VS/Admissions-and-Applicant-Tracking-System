@@ -40,6 +40,7 @@
             menuHelpSeparator = new ToolStripSeparator();
             menuHelpAbout = new ToolStripMenuItem();
             openFileDialog1 = new OpenFileDialog();
+            saveFileDialog1 = new SaveFileDialog();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -151,5 +152,6 @@
         private ToolStripSeparator menuHelpSeparator;
         private ToolStripMenuItem menuHelpAbout;
         private OpenFileDialog openFileDialog1;
+        private SaveFileDialog saveFileDialog1;
     }
 }
