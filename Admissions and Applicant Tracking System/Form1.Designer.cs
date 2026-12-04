@@ -43,6 +43,7 @@
             saveFileDialog = new SaveFileDialog();
             statusStrip = new StatusStrip();
             lblFilePath = new ToolStripStatusLabel();
+            lblTotalCount = new ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
@@ -134,20 +135,27 @@
             // 
             // statusStrip
             // 
-            statusStrip.Items.AddRange(new ToolStripItem[] { lblFilePath });
-            statusStrip.Location = new Point(0, 739);
+            statusStrip.Items.AddRange(new ToolStripItem[] { lblFilePath, lblTotalCount });
+            statusStrip.Location = new Point(0, 737);
             statusStrip.Name = "statusStrip";
-            statusStrip.Size = new Size(1184, 22);
+            statusStrip.Size = new Size(1184, 24);
             statusStrip.TabIndex = 1;
             statusStrip.Text = "statusStrip1";
             // 
             // lblFilePath
             // 
             lblFilePath.Name = "lblFilePath";
-            lblFilePath.Size = new Size(1138, 17);
+            lblFilePath.Size = new Size(1005, 19);
             lblFilePath.Spring = true;
             lblFilePath.Text = "Файл не открыт";
             lblFilePath.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblTotalCount
+            // 
+            lblTotalCount.BorderSides = ToolStripStatusLabelBorderSides.Left;
+            lblTotalCount.Name = "lblTotalCount";
+            lblTotalCount.Size = new Size(133, 19);
+            lblTotalCount.Text = "Всего абитуриентов: 0";
             // 
             // Form1
             // 
@@ -185,5 +193,6 @@
         private SaveFileDialog saveFileDialog;
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblFilePath;
+        private ToolStripStatusLabel lblTotalCount;
     }
 }
