@@ -45,6 +45,7 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             menuLists = new ToolStripMenuItem();
+            menuListsGeneral = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
@@ -109,18 +110,18 @@
             // 
             menuHelpGuide.Name = "menuHelpGuide";
             menuHelpGuide.ShortcutKeys = Keys.F1;
-            menuHelpGuide.Size = new Size(162, 22);
+            menuHelpGuide.Size = new Size(180, 22);
             menuHelpGuide.Text = "&Руководство";
             // 
             // menuHelpSeparator
             // 
             menuHelpSeparator.Name = "menuHelpSeparator";
-            menuHelpSeparator.Size = new Size(159, 6);
+            menuHelpSeparator.Size = new Size(177, 6);
             // 
             // menuHelpAbout
             // 
             menuHelpAbout.Name = "menuHelpAbout";
-            menuHelpAbout.Size = new Size(162, 22);
+            menuHelpAbout.Size = new Size(180, 22);
             menuHelpAbout.Text = "&О программе...";
             // 
             // openFileDialog
@@ -160,9 +161,16 @@
             // 
             // menuLists
             // 
+            menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral });
             menuLists.Name = "menuLists";
             menuLists.Size = new Size(60, 20);
             menuLists.Text = "С&писки";
+            // 
+            // menuListsGeneral
+            // 
+            menuListsGeneral.Name = "menuListsGeneral";
+            menuListsGeneral.Size = new Size(233, 22);
+            menuListsGeneral.Text = "&Общий рейтинговый список";
             // 
             // Form1
             // 
@@ -202,5 +210,6 @@
         private ToolStripStatusLabel lblFilePath;
         private ToolStripStatusLabel lblTotalCount;
         private ToolStripMenuItem menuLists;
+        private ToolStripMenuItem menuListsGeneral;
     }
 }
