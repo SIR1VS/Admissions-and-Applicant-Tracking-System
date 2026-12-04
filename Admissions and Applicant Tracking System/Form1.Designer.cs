@@ -117,7 +117,8 @@
             // menuListsRecommended
             // 
             menuListsRecommended.Name = "menuListsRecommended";
-            menuListsRecommended.Size = new Size(273, 22);
+            menuListsRecommended.ShortcutKeys = Keys.Control | Keys.D2;
+            menuListsRecommended.Size = new Size(305, 22);
             menuListsRecommended.Text = "&Рекомендованные к зачислению...";
             // 
             // menuHelp
