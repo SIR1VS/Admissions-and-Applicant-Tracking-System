@@ -41,6 +41,7 @@
             menuHelpAbout = new ToolStripMenuItem();
             openFileDialog = new OpenFileDialog();
             saveFileDialog = new SaveFileDialog();
+            statusStrip = new StatusStrip();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -129,11 +130,20 @@
             saveFileDialog.Filter = "Книга Excel (*.xlsx)|*.xlsx";
             saveFileDialog.Title = "Сохранить файл Excel как";
             // 
+            // statusStrip
+            // 
+            statusStrip.Location = new Point(0, 739);
+            statusStrip.Name = "statusStrip";
+            statusStrip.Size = new Size(1184, 22);
+            statusStrip.TabIndex = 1;
+            statusStrip.Text = "statusStrip1";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(1184, 761);
+            Controls.Add(statusStrip);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             MinimumSize = new Size(1200, 800);
@@ -160,5 +170,6 @@
         private ToolStripMenuItem menuHelpAbout;
         private OpenFileDialog openFileDialog;
         private SaveFileDialog saveFileDialog;
+        private StatusStrip statusStrip;
     }
 }
