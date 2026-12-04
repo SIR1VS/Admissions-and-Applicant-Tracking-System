@@ -42,7 +42,9 @@
             openFileDialog = new OpenFileDialog();
             saveFileDialog = new SaveFileDialog();
             statusStrip = new StatusStrip();
+            lblFilePath = new ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
+            statusStrip.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -132,11 +134,20 @@
             // 
             // statusStrip
             // 
+            statusStrip.Items.AddRange(new ToolStripItem[] { lblFilePath });
             statusStrip.Location = new Point(0, 739);
             statusStrip.Name = "statusStrip";
             statusStrip.Size = new Size(1184, 22);
             statusStrip.TabIndex = 1;
             statusStrip.Text = "statusStrip1";
+            // 
+            // lblFilePath
+            // 
+            lblFilePath.Name = "lblFilePath";
+            lblFilePath.Size = new Size(1138, 17);
+            lblFilePath.Spring = true;
+            lblFilePath.Text = "Файл не открыт";
+            lblFilePath.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // Form1
             // 
@@ -151,6 +162,8 @@
             Text = "Учёт абитуриентов и приёмной кампании";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            statusStrip.ResumeLayout(false);
+            statusStrip.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -171,5 +184,6 @@
         private OpenFileDialog openFileDialog;
         private SaveFileDialog saveFileDialog;
         private StatusStrip statusStrip;
+        private ToolStripStatusLabel lblFilePath;
     }
 }
