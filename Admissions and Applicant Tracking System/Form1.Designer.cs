@@ -46,6 +46,7 @@
             lblTotalCount = new ToolStripStatusLabel();
             menuLists = new ToolStripMenuItem();
             menuListsGeneral = new ToolStripMenuItem();
+            menuListsRecommended = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
@@ -161,7 +162,7 @@
             // 
             // menuLists
             // 
-            menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral });
+            menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral, menuListsRecommended });
             menuLists.Name = "menuLists";
             menuLists.Size = new Size(60, 20);
             menuLists.Text = "С&писки";
@@ -169,8 +170,14 @@
             // menuListsGeneral
             // 
             menuListsGeneral.Name = "menuListsGeneral";
-            menuListsGeneral.Size = new Size(233, 22);
+            menuListsGeneral.Size = new Size(265, 22);
             menuListsGeneral.Text = "&Общий рейтинговый список";
+            // 
+            // menuListsRecommended
+            // 
+            menuListsRecommended.Name = "menuListsRecommended";
+            menuListsRecommended.Size = new Size(265, 22);
+            menuListsRecommended.Text = "&Рекомендованные к зачислению...";
             // 
             // Form1
             // 
@@ -211,5 +218,6 @@
         private ToolStripStatusLabel lblTotalCount;
         private ToolStripMenuItem menuLists;
         private ToolStripMenuItem menuListsGeneral;
+        private ToolStripMenuItem menuListsRecommended;
     }
 }
