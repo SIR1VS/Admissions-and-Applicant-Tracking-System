@@ -35,6 +35,9 @@
             menuFileSaveAs = new ToolStripMenuItem();
             menuFileSeparator = new ToolStripSeparator();
             menuFileExit = new ToolStripMenuItem();
+            menuLists = new ToolStripMenuItem();
+            menuListsGeneral = new ToolStripMenuItem();
+            menuListsRecommended = new ToolStripMenuItem();
             menuHelp = new ToolStripMenuItem();
             menuHelpGuide = new ToolStripMenuItem();
             menuHelpSeparator = new ToolStripSeparator();
@@ -44,9 +47,6 @@
             statusStrip = new StatusStrip();
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
-            menuLists = new ToolStripMenuItem();
-            menuListsGeneral = new ToolStripMenuItem();
-            menuListsRecommended = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
@@ -100,6 +100,26 @@
             menuFileExit.Size = new Size(234, 22);
             menuFileExit.Text = "В&ыход";
             // 
+            // menuLists
+            // 
+            menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral, menuListsRecommended });
+            menuLists.Name = "menuLists";
+            menuLists.Size = new Size(60, 20);
+            menuLists.Text = "С&писки";
+            // 
+            // menuListsGeneral
+            // 
+            menuListsGeneral.Name = "menuListsGeneral";
+            menuListsGeneral.ShortcutKeys = Keys.Control | Keys.D1;
+            menuListsGeneral.Size = new Size(273, 22);
+            menuListsGeneral.Text = "&Общий рейтинговый список";
+            // 
+            // menuListsRecommended
+            // 
+            menuListsRecommended.Name = "menuListsRecommended";
+            menuListsRecommended.Size = new Size(273, 22);
+            menuListsRecommended.Text = "&Рекомендованные к зачислению...";
+            // 
             // menuHelp
             // 
             menuHelp.DropDownItems.AddRange(new ToolStripItem[] { menuHelpGuide, menuHelpSeparator, menuHelpAbout });
@@ -111,18 +131,18 @@
             // 
             menuHelpGuide.Name = "menuHelpGuide";
             menuHelpGuide.ShortcutKeys = Keys.F1;
-            menuHelpGuide.Size = new Size(180, 22);
+            menuHelpGuide.Size = new Size(162, 22);
             menuHelpGuide.Text = "&Руководство";
             // 
             // menuHelpSeparator
             // 
             menuHelpSeparator.Name = "menuHelpSeparator";
-            menuHelpSeparator.Size = new Size(177, 6);
+            menuHelpSeparator.Size = new Size(159, 6);
             // 
             // menuHelpAbout
             // 
             menuHelpAbout.Name = "menuHelpAbout";
-            menuHelpAbout.Size = new Size(180, 22);
+            menuHelpAbout.Size = new Size(162, 22);
             menuHelpAbout.Text = "&О программе...";
             // 
             // openFileDialog
@@ -159,25 +179,6 @@
             lblTotalCount.Name = "lblTotalCount";
             lblTotalCount.Size = new Size(133, 19);
             lblTotalCount.Text = "Всего абитуриентов: 0";
-            // 
-            // menuLists
-            // 
-            menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral, menuListsRecommended });
-            menuLists.Name = "menuLists";
-            menuLists.Size = new Size(60, 20);
-            menuLists.Text = "С&писки";
-            // 
-            // menuListsGeneral
-            // 
-            menuListsGeneral.Name = "menuListsGeneral";
-            menuListsGeneral.Size = new Size(265, 22);
-            menuListsGeneral.Text = "&Общий рейтинговый список";
-            // 
-            // menuListsRecommended
-            // 
-            menuListsRecommended.Name = "menuListsRecommended";
-            menuListsRecommended.Size = new Size(265, 22);
-            menuListsRecommended.Text = "&Рекомендованные к зачислению...";
             // 
             // Form1
             // 
