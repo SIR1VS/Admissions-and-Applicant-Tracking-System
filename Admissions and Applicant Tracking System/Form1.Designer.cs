@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            menuStrip1 = new MenuStrip();
+            menuStrip = new MenuStrip();
             menuFile = new ToolStripMenuItem();
             menuFileOpen = new ToolStripMenuItem();
             menuFileSave = new ToolStripMenuItem();
@@ -44,18 +44,19 @@
             statusStrip = new StatusStrip();
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
-            menuStrip1.SuspendLayout();
+            menuLists = new ToolStripMenuItem();
+            menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
             // 
-            // menuStrip1
+            // menuStrip
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { menuFile, menuHelp });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1184, 24);
-            menuStrip1.TabIndex = 0;
-            menuStrip1.Text = "menuStrip1";
+            menuStrip.Items.AddRange(new ToolStripItem[] { menuFile, menuLists, menuHelp });
+            menuStrip.Location = new Point(0, 0);
+            menuStrip.Name = "menuStrip";
+            menuStrip.Size = new Size(1184, 24);
+            menuStrip.TabIndex = 0;
+            menuStrip.Text = "menuStrip1";
             // 
             // menuFile
             // 
@@ -145,7 +146,7 @@
             // lblFilePath
             // 
             lblFilePath.Name = "lblFilePath";
-            lblFilePath.Size = new Size(1005, 19);
+            lblFilePath.Size = new Size(1036, 19);
             lblFilePath.Spring = true;
             lblFilePath.Text = "Файл не открыт";
             lblFilePath.TextAlign = ContentAlignment.MiddleLeft;
@@ -157,19 +158,25 @@
             lblTotalCount.Size = new Size(133, 19);
             lblTotalCount.Text = "Всего абитуриентов: 0";
             // 
+            // menuLists
+            // 
+            menuLists.Name = "menuLists";
+            menuLists.Size = new Size(60, 20);
+            menuLists.Text = "С&писки";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(1184, 761);
             Controls.Add(statusStrip);
-            Controls.Add(menuStrip1);
-            MainMenuStrip = menuStrip1;
+            Controls.Add(menuStrip);
+            MainMenuStrip = menuStrip;
             MinimumSize = new Size(1200, 800);
             Name = "Form1";
             Text = "Учёт абитуриентов и приёмной кампании";
-            menuStrip1.ResumeLayout(false);
-            menuStrip1.PerformLayout();
+            menuStrip.ResumeLayout(false);
+            menuStrip.PerformLayout();
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
             ResumeLayout(false);
@@ -178,7 +185,7 @@
 
         #endregion
 
-        private MenuStrip menuStrip1;
+        private MenuStrip menuStrip;
         private ToolStripMenuItem menuFile;
         private ToolStripMenuItem menuFileOpen;
         private ToolStripMenuItem menuFileSave;
@@ -194,5 +201,6 @@
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblFilePath;
         private ToolStripStatusLabel lblTotalCount;
+        private ToolStripMenuItem menuLists;
     }
 }
