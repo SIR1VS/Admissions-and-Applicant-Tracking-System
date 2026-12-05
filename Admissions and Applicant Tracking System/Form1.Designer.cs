@@ -51,6 +51,7 @@
             mtxtSnils = new MaskedTextBox();
             txtScore = new TextBox();
             txtCategory = new TextBox();
+            cmbForm = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -188,6 +189,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(cmbForm);
             grpCard.Controls.Add(txtCategory);
             grpCard.Controls.Add(txtScore);
             grpCard.Controls.Add(mtxtSnils);
@@ -220,6 +222,15 @@
             txtCategory.Name = "txtCategory";
             txtCategory.Size = new Size(352, 23);
             txtCategory.TabIndex = 2;
+            // 
+            // cmbForm
+            // 
+            cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbForm.FormattingEnabled = true;
+            cmbForm.Location = new Point(12, 80);
+            cmbForm.Name = "cmbForm";
+            cmbForm.Size = new Size(121, 23);
+            cmbForm.TabIndex = 3;
             // 
             // Form1
             // 
@@ -268,5 +279,6 @@
         private MaskedTextBox mtxtSnils;
         private TextBox txtScore;
         private TextBox txtCategory;
+        private ComboBox cmbForm;
     }
 }
