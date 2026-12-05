@@ -63,6 +63,7 @@
             lblScore = new Label();
             lblCategory = new Label();
             lblForm = new Label();
+            lblBasis = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -200,6 +201,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblBasis);
             grpCard.Controls.Add(lblForm);
             grpCard.Controls.Add(lblCategory);
             grpCard.Controls.Add(lblScore);
@@ -258,9 +260,9 @@
             // 
             cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBasis.FormattingEnabled = true;
-            cmbBasis.Location = new Point(243, 178);
+            cmbBasis.Location = new Point(192, 144);
             cmbBasis.Name = "cmbBasis";
-            cmbBasis.Size = new Size(121, 23);
+            cmbBasis.Size = new Size(172, 23);
             cmbBasis.TabIndex = 4;
             // 
             // txtBaseEdu
@@ -352,6 +354,15 @@
             lblForm.TabIndex = 14;
             lblForm.Text = "Форма обучения *:";
             // 
+            // lblBasis
+            // 
+            lblBasis.AutoSize = true;
+            lblBasis.Location = new Point(192, 126);
+            lblBasis.Name = "lblBasis";
+            lblBasis.Size = new Size(115, 15);
+            lblBasis.TabIndex = 15;
+            lblBasis.Text = "Основа обучения *:";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -411,5 +422,6 @@
         private Label lblScore;
         private Label lblCategory;
         private Label lblForm;
+        private Label lblBasis;
     }
 }
