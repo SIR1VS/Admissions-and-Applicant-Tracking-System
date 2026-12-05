@@ -64,6 +64,7 @@
             lblCategory = new Label();
             lblForm = new Label();
             lblBasis = new Label();
+            lblBaseEdu = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -201,6 +202,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblBaseEdu);
             grpCard.Controls.Add(lblBasis);
             grpCard.Controls.Add(lblForm);
             grpCard.Controls.Add(lblCategory);
@@ -267,9 +269,9 @@
             // 
             // txtBaseEdu
             // 
-            txtBaseEdu.Location = new Point(12, 207);
+            txtBaseEdu.Location = new Point(6, 192);
             txtBaseEdu.Name = "txtBaseEdu";
-            txtBaseEdu.Size = new Size(352, 23);
+            txtBaseEdu.Size = new Size(358, 23);
             txtBaseEdu.TabIndex = 5;
             txtBaseEdu.Text = "Основное общее (9 классов)";
             // 
@@ -363,6 +365,15 @@
             lblBasis.TabIndex = 15;
             lblBasis.Text = "Основа обучения *:";
             // 
+            // lblBaseEdu
+            // 
+            lblBaseEdu.AutoSize = true;
+            lblBaseEdu.Location = new Point(6, 174);
+            lblBaseEdu.Name = "lblBaseEdu";
+            lblBaseEdu.Size = new Size(128, 15);
+            lblBaseEdu.TabIndex = 16;
+            lblBaseEdu.Text = "Базовое образование:";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -423,5 +434,6 @@
         private Label lblCategory;
         private Label lblForm;
         private Label lblBasis;
+        private Label lblBaseEdu;
     }
 }
