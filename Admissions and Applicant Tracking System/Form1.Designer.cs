@@ -73,12 +73,12 @@
             txtScore = new TextBox();
             mtxtSnils = new MaskedTextBox();
             grpTable = new GroupBox();
-            txtSearch = new TextBox();
-            lblSearch = new Label();
-            btnSearch = new Button();
-            cmbFilter = new ComboBox();
-            lblFilterSpec = new Label();
             dgvApplicants = new DataGridView();
+            lblFilterSpec = new Label();
+            cmbFilter = new ComboBox();
+            btnSearch = new Button();
+            lblSearch = new Label();
+            txtSearch = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -487,50 +487,6 @@
             grpTable.TabStop = false;
             grpTable.Text = "Рейтинговый список абитуриентов";
             // 
-            // txtSearch
-            // 
-            txtSearch.Location = new Point(6, 48);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(160, 23);
-            txtSearch.TabIndex = 0;
-            // 
-            // lblSearch
-            // 
-            lblSearch.AutoSize = true;
-            lblSearch.Location = new Point(6, 30);
-            lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(45, 15);
-            lblSearch.TabIndex = 1;
-            lblSearch.Text = "Поиск:";
-            // 
-            // btnSearch
-            // 
-            btnSearch.Location = new Point(172, 47);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(75, 23);
-            btnSearch.TabIndex = 2;
-            btnSearch.Text = "Найти";
-            btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // cmbFilter
-            // 
-            cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilter.FormattingEnabled = true;
-            cmbFilter.Items.AddRange(new object[] { "Все специальности", "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
-            cmbFilter.Location = new Point(253, 48);
-            cmbFilter.Name = "cmbFilter";
-            cmbFilter.Size = new Size(358, 23);
-            cmbFilter.TabIndex = 3;
-            // 
-            // lblFilterSpec
-            // 
-            lblFilterSpec.AutoSize = true;
-            lblFilterSpec.Location = new Point(253, 30);
-            lblFilterSpec.Name = "lblFilterSpec";
-            lblFilterSpec.Size = new Size(163, 15);
-            lblFilterSpec.TabIndex = 4;
-            lblFilterSpec.Text = "Фильтр (по специальности):";
-            // 
             // dgvApplicants
             // 
             dgvApplicants.AllowUserToAddRows = false;
@@ -545,6 +501,50 @@
             dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvApplicants.Size = new Size(802, 630);
             dgvApplicants.TabIndex = 5;
+            // 
+            // lblFilterSpec
+            // 
+            lblFilterSpec.AutoSize = true;
+            lblFilterSpec.Location = new Point(253, 30);
+            lblFilterSpec.Name = "lblFilterSpec";
+            lblFilterSpec.Size = new Size(163, 15);
+            lblFilterSpec.TabIndex = 4;
+            lblFilterSpec.Text = "Фильтр (по специальности):";
+            // 
+            // cmbFilter
+            // 
+            cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFilter.FormattingEnabled = true;
+            cmbFilter.Items.AddRange(new object[] { "Все специальности", "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
+            cmbFilter.Location = new Point(253, 48);
+            cmbFilter.Name = "cmbFilter";
+            cmbFilter.Size = new Size(555, 23);
+            cmbFilter.TabIndex = 3;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(172, 48);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(75, 23);
+            btnSearch.TabIndex = 2;
+            btnSearch.Text = "Найти";
+            btnSearch.UseVisualStyleBackColor = true;
+            // 
+            // lblSearch
+            // 
+            lblSearch.AutoSize = true;
+            lblSearch.Location = new Point(6, 30);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(45, 15);
+            lblSearch.TabIndex = 1;
+            lblSearch.Text = "Поиск:";
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(6, 48);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(160, 23);
+            txtSearch.TabIndex = 0;
             // 
             // Form1
             // 
