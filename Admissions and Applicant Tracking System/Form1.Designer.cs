@@ -50,6 +50,7 @@
             grpCard = new GroupBox();
             mtxtSnils = new MaskedTextBox();
             txtScore = new TextBox();
+            txtCategory = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -187,6 +188,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(txtCategory);
             grpCard.Controls.Add(txtScore);
             grpCard.Controls.Add(mtxtSnils);
             grpCard.Dock = DockStyle.Left;
@@ -211,6 +213,13 @@
             txtScore.Name = "txtScore";
             txtScore.Size = new Size(100, 23);
             txtScore.TabIndex = 1;
+            // 
+            // txtCategory
+            // 
+            txtCategory.Location = new Point(12, 51);
+            txtCategory.Name = "txtCategory";
+            txtCategory.Size = new Size(352, 23);
+            txtCategory.TabIndex = 2;
             // 
             // Form1
             // 
@@ -258,5 +267,6 @@
         private GroupBox grpCard;
         private MaskedTextBox mtxtSnils;
         private TextBox txtScore;
+        private TextBox txtCategory;
     }
 }
