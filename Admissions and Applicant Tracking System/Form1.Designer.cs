@@ -62,6 +62,7 @@
             lblSnils = new Label();
             lblScore = new Label();
             lblCategory = new Label();
+            lblForm = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -199,6 +200,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblForm);
             grpCard.Controls.Add(lblCategory);
             grpCard.Controls.Add(lblScore);
             grpCard.Controls.Add(lblSnils);
@@ -247,9 +249,9 @@
             // 
             cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbForm.FormattingEnabled = true;
-            cmbForm.Location = new Point(12, 178);
+            cmbForm.Location = new Point(6, 144);
             cmbForm.Name = "cmbForm";
-            cmbForm.Size = new Size(121, 23);
+            cmbForm.Size = new Size(172, 23);
             cmbForm.TabIndex = 3;
             // 
             // cmbBasis
@@ -341,6 +343,15 @@
             lblCategory.TabIndex = 13;
             lblCategory.Text = "Категория (льгота):";
             // 
+            // lblForm
+            // 
+            lblForm.AutoSize = true;
+            lblForm.Location = new Point(6, 126);
+            lblForm.Name = "lblForm";
+            lblForm.Size = new Size(112, 15);
+            lblForm.TabIndex = 14;
+            lblForm.Text = "Форма обучения *:";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -399,5 +410,6 @@
         private Label lblSnils;
         private Label lblScore;
         private Label lblCategory;
+        private Label lblForm;
     }
 }
