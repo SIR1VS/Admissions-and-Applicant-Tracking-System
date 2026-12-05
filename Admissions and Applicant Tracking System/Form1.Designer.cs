@@ -61,6 +61,7 @@
             chkPaid = new CheckBox();
             lblSnils = new Label();
             lblScore = new Label();
+            lblCategory = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -198,6 +199,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblCategory);
             grpCard.Controls.Add(lblScore);
             grpCard.Controls.Add(lblSnils);
             grpCard.Controls.Add(chkPaid);
@@ -236,9 +238,9 @@
             // 
             // txtCategory
             // 
-            txtCategory.Location = new Point(12, 149);
+            txtCategory.Location = new Point(6, 96);
             txtCategory.Name = "txtCategory";
-            txtCategory.Size = new Size(352, 23);
+            txtCategory.Size = new Size(358, 23);
             txtCategory.TabIndex = 2;
             // 
             // cmbForm
@@ -330,6 +332,15 @@
             lblScore.TabIndex = 12;
             lblScore.Text = "Средний балл *:\n";
             // 
+            // lblCategory
+            // 
+            lblCategory.AutoSize = true;
+            lblCategory.Location = new Point(6, 78);
+            lblCategory.Name = "lblCategory";
+            lblCategory.Size = new Size(113, 15);
+            lblCategory.TabIndex = 13;
+            lblCategory.Text = "Категория (льгота):";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -387,5 +398,6 @@
         private CheckBox chkPaid;
         private Label lblSnils;
         private Label lblScore;
+        private Label lblCategory;
     }
 }
