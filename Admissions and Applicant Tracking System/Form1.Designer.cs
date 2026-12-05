@@ -48,26 +48,26 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             grpCard = new GroupBox();
-            mtxtSnils = new MaskedTextBox();
-            txtScore = new TextBox();
-            txtCategory = new TextBox();
-            cmbForm = new ComboBox();
-            cmbBasis = new ComboBox();
-            txtBaseEdu = new TextBox();
-            txtExtraEdu = new TextBox();
-            cmbSpec1 = new ComboBox();
-            cmbSpec2 = new ComboBox();
-            chkOriginal = new CheckBox();
-            chkPaid = new CheckBox();
-            lblSnils = new Label();
-            lblScore = new Label();
-            lblCategory = new Label();
-            lblForm = new Label();
-            lblBasis = new Label();
-            lblBaseEdu = new Label();
-            lblExtraEdu = new Label();
-            lblSpec1 = new Label();
             lblSpec2 = new Label();
+            lblSpec1 = new Label();
+            lblExtraEdu = new Label();
+            lblBaseEdu = new Label();
+            lblBasis = new Label();
+            lblForm = new Label();
+            lblCategory = new Label();
+            lblScore = new Label();
+            lblSnils = new Label();
+            chkPaid = new CheckBox();
+            chkOriginal = new CheckBox();
+            cmbSpec2 = new ComboBox();
+            cmbSpec1 = new ComboBox();
+            txtExtraEdu = new TextBox();
+            txtBaseEdu = new TextBox();
+            cmbBasis = new ComboBox();
+            cmbForm = new ComboBox();
+            txtCategory = new TextBox();
+            txtScore = new TextBox();
+            mtxtSnils = new MaskedTextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -233,88 +233,86 @@
             grpCard.TabStop = false;
             grpCard.Text = "Карточка абитуриента";
             // 
-            // mtxtSnils
+            // lblSpec2
             // 
-            mtxtSnils.Location = new Point(6, 48);
-            mtxtSnils.Mask = "000-000-000 00";
-            mtxtSnils.Name = "mtxtSnils";
-            mtxtSnils.Size = new Size(172, 23);
-            mtxtSnils.TabIndex = 0;
+            lblSpec2.AutoSize = true;
+            lblSpec2.Location = new Point(6, 318);
+            lblSpec2.Name = "lblSpec2";
+            lblSpec2.Size = new Size(117, 15);
+            lblSpec2.TabIndex = 19;
+            lblSpec2.Text = "Специальность №2:";
             // 
-            // txtScore
+            // lblSpec1
             // 
-            txtScore.Location = new Point(192, 48);
-            txtScore.Name = "txtScore";
-            txtScore.Size = new Size(172, 23);
-            txtScore.TabIndex = 1;
+            lblSpec1.AutoSize = true;
+            lblSpec1.Location = new Point(6, 270);
+            lblSpec1.Name = "lblSpec1";
+            lblSpec1.Size = new Size(125, 15);
+            lblSpec1.TabIndex = 18;
+            lblSpec1.Text = "Специальность №1 *:";
             // 
-            // txtCategory
+            // lblExtraEdu
             // 
-            txtCategory.Location = new Point(6, 96);
-            txtCategory.Name = "txtCategory";
-            txtCategory.Size = new Size(358, 23);
-            txtCategory.TabIndex = 2;
+            lblExtraEdu.AutoSize = true;
+            lblExtraEdu.Location = new Point(6, 222);
+            lblExtraEdu.Name = "lblExtraEdu";
+            lblExtraEdu.Size = new Size(178, 15);
+            lblExtraEdu.TabIndex = 17;
+            lblExtraEdu.Text = "Дополнительное образование:";
             // 
-            // cmbForm
+            // lblBaseEdu
             // 
-            cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbForm.FormattingEnabled = true;
-            cmbForm.Location = new Point(6, 144);
-            cmbForm.Name = "cmbForm";
-            cmbForm.Size = new Size(172, 23);
-            cmbForm.TabIndex = 3;
+            lblBaseEdu.AutoSize = true;
+            lblBaseEdu.Location = new Point(6, 174);
+            lblBaseEdu.Name = "lblBaseEdu";
+            lblBaseEdu.Size = new Size(128, 15);
+            lblBaseEdu.TabIndex = 16;
+            lblBaseEdu.Text = "Базовое образование:";
             // 
-            // cmbBasis
+            // lblBasis
             // 
-            cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbBasis.FormattingEnabled = true;
-            cmbBasis.Location = new Point(192, 144);
-            cmbBasis.Name = "cmbBasis";
-            cmbBasis.Size = new Size(172, 23);
-            cmbBasis.TabIndex = 4;
+            lblBasis.AutoSize = true;
+            lblBasis.Location = new Point(192, 126);
+            lblBasis.Name = "lblBasis";
+            lblBasis.Size = new Size(115, 15);
+            lblBasis.TabIndex = 15;
+            lblBasis.Text = "Основа обучения *:";
             // 
-            // txtBaseEdu
+            // lblForm
             // 
-            txtBaseEdu.Location = new Point(6, 192);
-            txtBaseEdu.Name = "txtBaseEdu";
-            txtBaseEdu.Size = new Size(358, 23);
-            txtBaseEdu.TabIndex = 5;
-            txtBaseEdu.Text = "Основное общее (9 классов)";
+            lblForm.AutoSize = true;
+            lblForm.Location = new Point(6, 126);
+            lblForm.Name = "lblForm";
+            lblForm.Size = new Size(112, 15);
+            lblForm.TabIndex = 14;
+            lblForm.Text = "Форма обучения *:";
             // 
-            // txtExtraEdu
+            // lblCategory
             // 
-            txtExtraEdu.Location = new Point(6, 240);
-            txtExtraEdu.Name = "txtExtraEdu";
-            txtExtraEdu.Size = new Size(358, 23);
-            txtExtraEdu.TabIndex = 6;
+            lblCategory.AutoSize = true;
+            lblCategory.Location = new Point(6, 78);
+            lblCategory.Name = "lblCategory";
+            lblCategory.Size = new Size(113, 15);
+            lblCategory.TabIndex = 13;
+            lblCategory.Text = "Категория (льгота):";
             // 
-            // cmbSpec1
+            // lblScore
             // 
-            cmbSpec1.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbSpec1.FormattingEnabled = true;
-            cmbSpec1.Location = new Point(6, 288);
-            cmbSpec1.Name = "cmbSpec1";
-            cmbSpec1.Size = new Size(358, 23);
-            cmbSpec1.TabIndex = 7;
+            lblScore.AutoSize = true;
+            lblScore.Location = new Point(192, 30);
+            lblScore.Name = "lblScore";
+            lblScore.Size = new Size(96, 15);
+            lblScore.TabIndex = 12;
+            lblScore.Text = "Средний балл *:\n";
             // 
-            // cmbSpec2
+            // lblSnils
             // 
-            cmbSpec2.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbSpec2.FormattingEnabled = true;
-            cmbSpec2.Location = new Point(6, 336);
-            cmbSpec2.Name = "cmbSpec2";
-            cmbSpec2.Size = new Size(358, 23);
-            cmbSpec2.TabIndex = 8;
-            // 
-            // chkOriginal
-            // 
-            chkOriginal.AutoSize = true;
-            chkOriginal.Location = new Point(6, 366);
-            chkOriginal.Name = "chkOriginal";
-            chkOriginal.Size = new Size(165, 19);
-            chkOriginal.TabIndex = 9;
-            chkOriginal.Text = "Оригинал в личном деле";
-            chkOriginal.UseVisualStyleBackColor = true;
+            lblSnils.AutoSize = true;
+            lblSnils.Location = new Point(6, 30);
+            lblSnils.Name = "lblSnils";
+            lblSnils.Size = new Size(132, 15);
+            lblSnils.TabIndex = 11;
+            lblSnils.Text = "СНИЛС абитуриента *:";
             // 
             // chkPaid
             // 
@@ -326,86 +324,92 @@
             chkPaid.Text = "Внесена плата за обучение";
             chkPaid.UseVisualStyleBackColor = true;
             // 
-            // lblSnils
+            // chkOriginal
             // 
-            lblSnils.AutoSize = true;
-            lblSnils.Location = new Point(6, 30);
-            lblSnils.Name = "lblSnils";
-            lblSnils.Size = new Size(132, 15);
-            lblSnils.TabIndex = 11;
-            lblSnils.Text = "СНИЛС абитуриента *:";
+            chkOriginal.AutoSize = true;
+            chkOriginal.Location = new Point(6, 366);
+            chkOriginal.Name = "chkOriginal";
+            chkOriginal.Size = new Size(165, 19);
+            chkOriginal.TabIndex = 9;
+            chkOriginal.Text = "Оригинал в личном деле";
+            chkOriginal.UseVisualStyleBackColor = true;
             // 
-            // lblScore
+            // cmbSpec2
             // 
-            lblScore.AutoSize = true;
-            lblScore.Location = new Point(192, 30);
-            lblScore.Name = "lblScore";
-            lblScore.Size = new Size(96, 15);
-            lblScore.TabIndex = 12;
-            lblScore.Text = "Средний балл *:\n";
+            cmbSpec2.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpec2.FormattingEnabled = true;
+            cmbSpec2.Items.AddRange(new object[] { "Выберите...", "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
+            cmbSpec2.Location = new Point(6, 336);
+            cmbSpec2.Name = "cmbSpec2";
+            cmbSpec2.Size = new Size(358, 23);
+            cmbSpec2.TabIndex = 8;
             // 
-            // lblCategory
+            // cmbSpec1
             // 
-            lblCategory.AutoSize = true;
-            lblCategory.Location = new Point(6, 78);
-            lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(113, 15);
-            lblCategory.TabIndex = 13;
-            lblCategory.Text = "Категория (льгота):";
+            cmbSpec1.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpec1.FormattingEnabled = true;
+            cmbSpec1.Items.AddRange(new object[] { "Выберите...", "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
+            cmbSpec1.Location = new Point(6, 288);
+            cmbSpec1.Name = "cmbSpec1";
+            cmbSpec1.Size = new Size(358, 23);
+            cmbSpec1.TabIndex = 7;
             // 
-            // lblForm
+            // txtExtraEdu
             // 
-            lblForm.AutoSize = true;
-            lblForm.Location = new Point(6, 126);
-            lblForm.Name = "lblForm";
-            lblForm.Size = new Size(112, 15);
-            lblForm.TabIndex = 14;
-            lblForm.Text = "Форма обучения *:";
+            txtExtraEdu.Location = new Point(6, 240);
+            txtExtraEdu.Name = "txtExtraEdu";
+            txtExtraEdu.Size = new Size(358, 23);
+            txtExtraEdu.TabIndex = 6;
             // 
-            // lblBasis
+            // txtBaseEdu
             // 
-            lblBasis.AutoSize = true;
-            lblBasis.Location = new Point(192, 126);
-            lblBasis.Name = "lblBasis";
-            lblBasis.Size = new Size(115, 15);
-            lblBasis.TabIndex = 15;
-            lblBasis.Text = "Основа обучения *:";
+            txtBaseEdu.Location = new Point(6, 192);
+            txtBaseEdu.Name = "txtBaseEdu";
+            txtBaseEdu.Size = new Size(358, 23);
+            txtBaseEdu.TabIndex = 5;
+            txtBaseEdu.Text = "Основное общее (9 классов)";
             // 
-            // lblBaseEdu
+            // cmbBasis
             // 
-            lblBaseEdu.AutoSize = true;
-            lblBaseEdu.Location = new Point(6, 174);
-            lblBaseEdu.Name = "lblBaseEdu";
-            lblBaseEdu.Size = new Size(128, 15);
-            lblBaseEdu.TabIndex = 16;
-            lblBaseEdu.Text = "Базовое образование:";
+            cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBasis.FormattingEnabled = true;
+            cmbBasis.Items.AddRange(new object[] { "Выберите...", "Бюджетное финансирование", "Коммерческое финансирование" });
+            cmbBasis.Location = new Point(192, 144);
+            cmbBasis.Name = "cmbBasis";
+            cmbBasis.Size = new Size(172, 23);
+            cmbBasis.TabIndex = 4;
             // 
-            // lblExtraEdu
+            // cmbForm
             // 
-            lblExtraEdu.AutoSize = true;
-            lblExtraEdu.Location = new Point(6, 222);
-            lblExtraEdu.Name = "lblExtraEdu";
-            lblExtraEdu.Size = new Size(178, 15);
-            lblExtraEdu.TabIndex = 17;
-            lblExtraEdu.Text = "Дополнительное образование:";
+            cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbForm.FormattingEnabled = true;
+            cmbForm.Items.AddRange(new object[] { "Выберите...", "Очная форма обучения", "Заочная форма обучения" });
+            cmbForm.Location = new Point(6, 144);
+            cmbForm.Name = "cmbForm";
+            cmbForm.Size = new Size(172, 23);
+            cmbForm.TabIndex = 3;
             // 
-            // lblSpec1
+            // txtCategory
             // 
-            lblSpec1.AutoSize = true;
-            lblSpec1.Location = new Point(6, 270);
-            lblSpec1.Name = "lblSpec1";
-            lblSpec1.Size = new Size(125, 15);
-            lblSpec1.TabIndex = 18;
-            lblSpec1.Text = "Специальность №1 *:";
+            txtCategory.Location = new Point(6, 96);
+            txtCategory.Name = "txtCategory";
+            txtCategory.Size = new Size(358, 23);
+            txtCategory.TabIndex = 2;
             // 
-            // lblSpec2
+            // txtScore
             // 
-            lblSpec2.AutoSize = true;
-            lblSpec2.Location = new Point(6, 318);
-            lblSpec2.Name = "lblSpec2";
-            lblSpec2.Size = new Size(117, 15);
-            lblSpec2.TabIndex = 19;
-            lblSpec2.Text = "Специальность №2:";
+            txtScore.Location = new Point(192, 48);
+            txtScore.Name = "txtScore";
+            txtScore.Size = new Size(172, 23);
+            txtScore.TabIndex = 1;
+            // 
+            // mtxtSnils
+            // 
+            mtxtSnils.Location = new Point(6, 48);
+            mtxtSnils.Mask = "000-000-000 00";
+            mtxtSnils.Name = "mtxtSnils";
+            mtxtSnils.Size = new Size(172, 23);
+            mtxtSnils.TabIndex = 0;
             // 
             // Form1
             // 
