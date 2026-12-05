@@ -75,11 +75,6 @@
             mtxtSnils = new MaskedTextBox();
             grpTable = new GroupBox();
             dgvApplicants = new DataGridView();
-            lblFilterSpec = new Label();
-            cmbFilter = new ComboBox();
-            btnSearch = new Button();
-            lblSearch = new Label();
-            txtSearch = new TextBox();
             colNum = new DataGridViewTextBoxColumn();
             colCategory = new DataGridViewTextBoxColumn();
             colScore = new DataGridViewTextBoxColumn();
@@ -92,6 +87,11 @@
             colPaid = new DataGridViewTextBoxColumn();
             colSpec1 = new DataGridViewTextBoxColumn();
             colSpec2 = new DataGridViewTextBoxColumn();
+            lblFilterSpec = new Label();
+            cmbFilter = new ComboBox();
+            btnSearch = new Button();
+            lblSearch = new Label();
+            txtSearch = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -506,7 +506,7 @@
             dgvApplicants.AllowUserToDeleteRows = false;
             dgvApplicants.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.Lime;
+            dataGridViewCellStyle1.BackColor = Color.LimeGreen;
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
             dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
@@ -524,6 +524,90 @@
             dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvApplicants.Size = new Size(802, 630);
             dgvApplicants.TabIndex = 5;
+            // 
+            // colNum
+            // 
+            colNum.HeaderText = "№ п/п";
+            colNum.Name = "colNum";
+            colNum.ReadOnly = true;
+            colNum.Width = 63;
+            // 
+            // colCategory
+            // 
+            colCategory.HeaderText = "Категория абитуриента";
+            colCategory.Name = "colCategory";
+            colCategory.ReadOnly = true;
+            colCategory.Width = 152;
+            // 
+            // colScore
+            // 
+            colScore.HeaderText = "Средний балл аттестата";
+            colScore.Name = "colScore";
+            colScore.ReadOnly = true;
+            colScore.Width = 106;
+            // 
+            // colSnils
+            // 
+            colSnils.HeaderText = "СНИЛС абитуриента";
+            colSnils.Name = "colSnils";
+            colSnils.ReadOnly = true;
+            colSnils.Width = 135;
+            // 
+            // colForm
+            // 
+            colForm.HeaderText = "Форма обучения";
+            colForm.Name = "colForm";
+            colForm.ReadOnly = true;
+            colForm.Width = 119;
+            // 
+            // colBasis
+            // 
+            colBasis.HeaderText = "Основа обучения";
+            colBasis.Name = "colBasis";
+            colBasis.ReadOnly = true;
+            colBasis.Width = 122;
+            // 
+            // colBaseEdu
+            // 
+            colBaseEdu.HeaderText = "Базовое образование";
+            colBaseEdu.Name = "colBaseEdu";
+            colBaseEdu.ReadOnly = true;
+            colBaseEdu.Width = 144;
+            // 
+            // colExtraEdu
+            // 
+            colExtraEdu.HeaderText = "Доп. образование";
+            colExtraEdu.Name = "colExtraEdu";
+            colExtraEdu.ReadOnly = true;
+            colExtraEdu.Width = 124;
+            // 
+            // colOriginal
+            // 
+            colOriginal.HeaderText = "Оригинал в личном деле";
+            colOriginal.Name = "colOriginal";
+            colOriginal.ReadOnly = true;
+            colOriginal.Width = 91;
+            // 
+            // colPaid
+            // 
+            colPaid.HeaderText = "Внесена плата за обучение";
+            colPaid.Name = "colPaid";
+            colPaid.ReadOnly = true;
+            colPaid.Width = 107;
+            // 
+            // colSpec1
+            // 
+            colSpec1.HeaderText = "Специальность №1 в заявлении о приёме";
+            colSpec1.Name = "colSpec1";
+            colSpec1.ReadOnly = true;
+            colSpec1.Width = 130;
+            // 
+            // colSpec2
+            // 
+            colSpec2.HeaderText = "Специальность №2 в заявлении о приёме";
+            colSpec2.Name = "colSpec2";
+            colSpec2.ReadOnly = true;
+            colSpec2.Width = 130;
             // 
             // lblFilterSpec
             // 
@@ -568,78 +652,6 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(160, 23);
             txtSearch.TabIndex = 0;
-            // 
-            // colNum
-            // 
-            colNum.HeaderText = "№ п/п";
-            colNum.Name = "colNum";
-            colNum.ReadOnly = true;
-            // 
-            // colCategory
-            // 
-            colCategory.HeaderText = "Категория абитуриента";
-            colCategory.Name = "colCategory";
-            colCategory.ReadOnly = true;
-            // 
-            // colScore
-            // 
-            colScore.HeaderText = "Средний балл аттестата";
-            colScore.Name = "colScore";
-            colScore.ReadOnly = true;
-            // 
-            // colSnils
-            // 
-            colSnils.HeaderText = "СНИЛС абитуриента";
-            colSnils.Name = "colSnils";
-            colSnils.ReadOnly = true;
-            // 
-            // colForm
-            // 
-            colForm.HeaderText = "Форма обучения";
-            colForm.Name = "colForm";
-            colForm.ReadOnly = true;
-            // 
-            // colBasis
-            // 
-            colBasis.HeaderText = "Основа обучения";
-            colBasis.Name = "colBasis";
-            colBasis.ReadOnly = true;
-            // 
-            // colBaseEdu
-            // 
-            colBaseEdu.HeaderText = "Базовое образование";
-            colBaseEdu.Name = "colBaseEdu";
-            colBaseEdu.ReadOnly = true;
-            // 
-            // colExtraEdu
-            // 
-            colExtraEdu.HeaderText = "Доп. образование";
-            colExtraEdu.Name = "colExtraEdu";
-            colExtraEdu.ReadOnly = true;
-            // 
-            // colOriginal
-            // 
-            colOriginal.HeaderText = "Оригинал в личном деле";
-            colOriginal.Name = "colOriginal";
-            colOriginal.ReadOnly = true;
-            // 
-            // colPaid
-            // 
-            colPaid.HeaderText = "Внесена плата за обучение";
-            colPaid.Name = "colPaid";
-            colPaid.ReadOnly = true;
-            // 
-            // colSpec1
-            // 
-            colSpec1.HeaderText = "Специальность №1 в заявлении о приёме";
-            colSpec1.Name = "colSpec1";
-            colSpec1.ReadOnly = true;
-            // 
-            // colSpec2
-            // 
-            colSpec2.HeaderText = "Специальность №2 в заявлении о приёме";
-            colSpec2.Name = "colSpec2";
-            colSpec2.ReadOnly = true;
             // 
             // Form1
             // 
