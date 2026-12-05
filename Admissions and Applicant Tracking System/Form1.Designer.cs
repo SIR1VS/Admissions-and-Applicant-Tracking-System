@@ -69,6 +69,7 @@
             txtScore = new TextBox();
             mtxtSnils = new MaskedTextBox();
             btnAdd = new Button();
+            btnEdit = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -206,6 +207,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(btnEdit);
             grpCard.Controls.Add(btnAdd);
             grpCard.Controls.Add(lblSpec2);
             grpCard.Controls.Add(lblSpec1);
@@ -415,12 +417,22 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(6, 595);
+            btnAdd.Location = new Point(6, 570);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(358, 35);
             btnAdd.TabIndex = 20;
             btnAdd.Text = "Добавить абитуриента";
             btnAdd.UseVisualStyleBackColor = true;
+            // 
+            // btnEdit
+            // 
+            btnEdit.Enabled = false;
+            btnEdit.Location = new Point(6, 611);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(358, 35);
+            btnEdit.TabIndex = 21;
+            btnEdit.Text = "Изменить";
+            btnEdit.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -487,5 +499,6 @@
         private Label lblSpec1;
         private Label lblSpec2;
         private Button btnAdd;
+        private Button btnEdit;
     }
 }
