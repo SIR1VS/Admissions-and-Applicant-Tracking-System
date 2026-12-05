@@ -78,10 +78,12 @@
             btnSearch = new Button();
             cmbFilter = new ComboBox();
             lblFilterSpec = new Label();
+            dgvApplicants = new DataGridView();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
             grpTable.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvApplicants).BeginInit();
             SuspendLayout();
             // 
             // menuStrip
@@ -471,6 +473,7 @@
             // 
             // grpTable
             // 
+            grpTable.Controls.Add(dgvApplicants);
             grpTable.Controls.Add(lblFilterSpec);
             grpTable.Controls.Add(cmbFilter);
             grpTable.Controls.Add(btnSearch);
@@ -528,6 +531,21 @@
             lblFilterSpec.TabIndex = 4;
             lblFilterSpec.Text = "Фильтр (по специальности):";
             // 
+            // dgvApplicants
+            // 
+            dgvApplicants.AllowUserToAddRows = false;
+            dgvApplicants.AllowUserToDeleteRows = false;
+            dgvApplicants.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvApplicants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvApplicants.Location = new Point(6, 77);
+            dgvApplicants.MultiSelect = false;
+            dgvApplicants.Name = "dgvApplicants";
+            dgvApplicants.ReadOnly = true;
+            dgvApplicants.RowHeadersVisible = false;
+            dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvApplicants.Size = new Size(802, 630);
+            dgvApplicants.TabIndex = 5;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -549,6 +567,7 @@
             grpCard.PerformLayout();
             grpTable.ResumeLayout(false);
             grpTable.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvApplicants).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -605,5 +624,6 @@
         private Button btnSearch;
         private ComboBox cmbFilter;
         private Label lblFilterSpec;
+        private DataGridView dgvApplicants;
     }
 }
