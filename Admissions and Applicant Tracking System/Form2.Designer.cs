@@ -28,19 +28,197 @@
         /// </summary>
         private void InitializeComponent()
         {
+            menuStrip = new MenuStrip();
+            menuFile = new ToolStripMenuItem();
+            menuFileOpen = new ToolStripMenuItem();
+            menuFileSave = new ToolStripMenuItem();
+            menuFileSaveAs = new ToolStripMenuItem();
+            menuFileSeparator = new ToolStripSeparator();
+            menuFileExit = new ToolStripMenuItem();
+            menuLists = new ToolStripMenuItem();
+            menuListsGeneral = new ToolStripMenuItem();
+            menuListsRecommended = new ToolStripMenuItem();
+            menuHelp = new ToolStripMenuItem();
+            menuHelpGuide = new ToolStripMenuItem();
+            menuHelpSeparator = new ToolStripSeparator();
+            menuHelpAbout = new ToolStripMenuItem();
+            openFileDialog = new OpenFileDialog();
+            saveFileDialog = new SaveFileDialog();
+            statusStrip = new StatusStrip();
+            lblFilePath = new ToolStripStatusLabel();
+            lblTotalCount = new ToolStripStatusLabel();
+            menuStrip.SuspendLayout();
+            statusStrip.SuspendLayout();
             SuspendLayout();
+            // 
+            // menuStrip
+            // 
+            menuStrip.Items.AddRange(new ToolStripItem[] { menuFile, menuLists, menuHelp });
+            menuStrip.Location = new Point(0, 0);
+            menuStrip.Name = "menuStrip";
+            menuStrip.Size = new Size(1184, 24);
+            menuStrip.TabIndex = 2;
+            menuStrip.Text = "menuStrip1";
+            // 
+            // menuFile
+            // 
+            menuFile.DropDownItems.AddRange(new ToolStripItem[] { menuFileOpen, menuFileSave, menuFileSaveAs, menuFileSeparator, menuFileExit });
+            menuFile.Name = "menuFile";
+            menuFile.Size = new Size(48, 20);
+            menuFile.Text = "&Файл";
+            // 
+            // menuFileOpen
+            // 
+            menuFileOpen.Name = "menuFileOpen";
+            menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
+            menuFileOpen.Size = new Size(234, 22);
+            menuFileOpen.Text = "&Открыть...";
+            // 
+            // menuFileSave
+            // 
+            menuFileSave.Name = "menuFileSave";
+            menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
+            menuFileSave.Size = new Size(234, 22);
+            menuFileSave.Text = "&Сохранить";
+            // 
+            // menuFileSaveAs
+            // 
+            menuFileSaveAs.Name = "menuFileSaveAs";
+            menuFileSaveAs.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S;
+            menuFileSaveAs.Size = new Size(234, 22);
+            menuFileSaveAs.Text = "Сохранить &как...";
+            // 
+            // menuFileSeparator
+            // 
+            menuFileSeparator.Name = "menuFileSeparator";
+            menuFileSeparator.Size = new Size(231, 6);
+            // 
+            // menuFileExit
+            // 
+            menuFileExit.Name = "menuFileExit";
+            menuFileExit.ShortcutKeys = Keys.Alt | Keys.F4;
+            menuFileExit.Size = new Size(234, 22);
+            menuFileExit.Text = "В&ыход";
+            // 
+            // menuLists
+            // 
+            menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral, menuListsRecommended });
+            menuLists.Name = "menuLists";
+            menuLists.Size = new Size(60, 20);
+            menuLists.Text = "С&писки";
+            // 
+            // menuListsGeneral
+            // 
+            menuListsGeneral.Name = "menuListsGeneral";
+            menuListsGeneral.ShortcutKeys = Keys.Control | Keys.D1;
+            menuListsGeneral.Size = new Size(305, 22);
+            menuListsGeneral.Text = "&Общий рейтинговый список";
+            // 
+            // menuListsRecommended
+            // 
+            menuListsRecommended.Name = "menuListsRecommended";
+            menuListsRecommended.ShortcutKeys = Keys.Control | Keys.D2;
+            menuListsRecommended.Size = new Size(305, 22);
+            menuListsRecommended.Text = "&Рекомендованные к зачислению...";
+            // 
+            // menuHelp
+            // 
+            menuHelp.DropDownItems.AddRange(new ToolStripItem[] { menuHelpGuide, menuHelpSeparator, menuHelpAbout });
+            menuHelp.Name = "menuHelp";
+            menuHelp.Size = new Size(65, 20);
+            menuHelp.Text = "&Справка";
+            // 
+            // menuHelpGuide
+            // 
+            menuHelpGuide.Name = "menuHelpGuide";
+            menuHelpGuide.ShortcutKeys = Keys.F1;
+            menuHelpGuide.Size = new Size(162, 22);
+            menuHelpGuide.Text = "&Руководство";
+            // 
+            // menuHelpSeparator
+            // 
+            menuHelpSeparator.Name = "menuHelpSeparator";
+            menuHelpSeparator.Size = new Size(159, 6);
+            // 
+            // menuHelpAbout
+            // 
+            menuHelpAbout.Name = "menuHelpAbout";
+            menuHelpAbout.Size = new Size(162, 22);
+            menuHelpAbout.Text = "&О программе...";
+            // 
+            // openFileDialog
+            // 
+            openFileDialog.Filter = "Файлы Excel (*.xlsx;*.xls)|*.xlsx;*.xls|Все файлы (*.*)|*.*";
+            openFileDialog.Title = "Открыть файл Excel";
+            // 
+            // saveFileDialog
+            // 
+            saveFileDialog.DefaultExt = "xlsx";
+            saveFileDialog.Filter = "Книга Excel (*.xlsx)|*.xlsx";
+            saveFileDialog.Title = "Сохранить файл Excel как";
+            // 
+            // statusStrip
+            // 
+            statusStrip.Items.AddRange(new ToolStripItem[] { lblFilePath, lblTotalCount });
+            statusStrip.Location = new Point(0, 737);
+            statusStrip.Name = "statusStrip";
+            statusStrip.Size = new Size(1184, 24);
+            statusStrip.TabIndex = 3;
+            statusStrip.Text = "statusStrip1";
+            // 
+            // lblFilePath
+            // 
+            lblFilePath.Name = "lblFilePath";
+            lblFilePath.Size = new Size(1036, 19);
+            lblFilePath.Spring = true;
+            lblFilePath.Text = "Файл не открыт";
+            lblFilePath.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblTotalCount
+            // 
+            lblTotalCount.BorderSides = ToolStripStatusLabelBorderSides.Left;
+            lblTotalCount.Name = "lblTotalCount";
+            lblTotalCount.Size = new Size(133, 19);
+            lblTotalCount.Text = "Всего абитуриентов: 0";
             // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1184, 761);
+            Controls.Add(menuStrip);
+            Controls.Add(statusStrip);
             MaximumSize = new Size(1200, 800);
             Name = "Form2";
             Text = "Рекомендованные к зачислению";
+            menuStrip.ResumeLayout(false);
+            menuStrip.PerformLayout();
+            statusStrip.ResumeLayout(false);
+            statusStrip.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private MenuStrip menuStrip;
+        private ToolStripMenuItem menuFile;
+        private ToolStripMenuItem menuFileOpen;
+        private ToolStripMenuItem menuFileSave;
+        private ToolStripMenuItem menuFileSaveAs;
+        private ToolStripSeparator menuFileSeparator;
+        private ToolStripMenuItem menuFileExit;
+        private ToolStripMenuItem menuLists;
+        private ToolStripMenuItem menuListsGeneral;
+        private ToolStripMenuItem menuListsRecommended;
+        private ToolStripMenuItem menuHelp;
+        private ToolStripMenuItem menuHelpGuide;
+        private ToolStripSeparator menuHelpSeparator;
+        private ToolStripMenuItem menuHelpAbout;
+        private OpenFileDialog openFileDialog;
+        private SaveFileDialog saveFileDialog;
+        private StatusStrip statusStrip;
+        private ToolStripStatusLabel lblFilePath;
+        private ToolStripStatusLabel lblTotalCount;
     }
 }
