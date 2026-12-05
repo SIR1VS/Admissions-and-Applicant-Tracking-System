@@ -47,6 +47,7 @@
             statusStrip = new StatusStrip();
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
+            grpCard = new GroupBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
@@ -111,7 +112,7 @@
             // 
             menuListsGeneral.Name = "menuListsGeneral";
             menuListsGeneral.ShortcutKeys = Keys.Control | Keys.D1;
-            menuListsGeneral.Size = new Size(273, 22);
+            menuListsGeneral.Size = new Size(305, 22);
             menuListsGeneral.Text = "&Общий рейтинговый список";
             // 
             // menuListsRecommended
@@ -181,11 +182,22 @@
             lblTotalCount.Size = new Size(133, 19);
             lblTotalCount.Text = "Всего абитуриентов: 0";
             // 
+            // grpCard
+            // 
+            grpCard.Dock = DockStyle.Left;
+            grpCard.Location = new Point(0, 24);
+            grpCard.Name = "grpCard";
+            grpCard.Size = new Size(370, 713);
+            grpCard.TabIndex = 2;
+            grpCard.TabStop = false;
+            grpCard.Text = "Карточка абитуриента";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(1184, 761);
+            Controls.Add(grpCard);
             Controls.Add(statusStrip);
             Controls.Add(menuStrip);
             MainMenuStrip = menuStrip;
@@ -221,5 +233,6 @@
         private ToolStripMenuItem menuLists;
         private ToolStripMenuItem menuListsGeneral;
         private ToolStripMenuItem menuListsRecommended;
+        private GroupBox grpCard;
     }
 }
