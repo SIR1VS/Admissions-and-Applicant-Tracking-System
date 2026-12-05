@@ -243,6 +243,7 @@
             // 
             // btnClear
             // 
+            btnClear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnClear.Location = new Point(188, 672);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(176, 35);
@@ -252,6 +253,7 @@
             // 
             // btnDelete
             // 
+            btnDelete.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnDelete.Enabled = false;
             btnDelete.ForeColor = Color.Red;
             btnDelete.Location = new Point(6, 672);
@@ -263,6 +265,7 @@
             // 
             // btnEdit
             // 
+            btnEdit.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnEdit.Enabled = false;
             btnEdit.Location = new Point(6, 631);
             btnEdit.Name = "btnEdit";
@@ -273,6 +276,7 @@
             // 
             // btnAdd
             // 
+            btnAdd.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnAdd.Location = new Point(6, 590);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(358, 35);
