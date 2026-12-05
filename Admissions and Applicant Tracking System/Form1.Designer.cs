@@ -76,6 +76,7 @@
             txtSearch = new TextBox();
             lblSearch = new Label();
             btnSearch = new Button();
+            cmbFilter = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -469,6 +470,7 @@
             // 
             // grpTable
             // 
+            grpTable.Controls.Add(cmbFilter);
             grpTable.Controls.Add(btnSearch);
             grpTable.Controls.Add(lblSearch);
             grpTable.Controls.Add(txtSearch);
@@ -504,6 +506,15 @@
             btnSearch.TabIndex = 2;
             btnSearch.Text = "Найти";
             btnSearch.UseVisualStyleBackColor = true;
+            // 
+            // cmbFilter
+            // 
+            cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFilter.FormattingEnabled = true;
+            cmbFilter.Location = new Point(253, 48);
+            cmbFilter.Name = "cmbFilter";
+            cmbFilter.Size = new Size(358, 23);
+            cmbFilter.TabIndex = 3;
             // 
             // Form1
             // 
@@ -580,5 +591,6 @@
         private TextBox txtSearch;
         private Label lblSearch;
         private Button btnSearch;
+        private ComboBox cmbFilter;
     }
 }
