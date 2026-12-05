@@ -67,6 +67,7 @@
             lblBaseEdu = new Label();
             lblExtraEdu = new Label();
             lblSpec1 = new Label();
+            lblSpec2 = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -204,6 +205,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblSpec2);
             grpCard.Controls.Add(lblSpec1);
             grpCard.Controls.Add(lblExtraEdu);
             grpCard.Controls.Add(lblBaseEdu);
@@ -299,15 +301,15 @@
             // 
             cmbSpec2.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpec2.FormattingEnabled = true;
-            cmbSpec2.Location = new Point(6, 334);
+            cmbSpec2.Location = new Point(6, 336);
             cmbSpec2.Name = "cmbSpec2";
-            cmbSpec2.Size = new Size(352, 23);
+            cmbSpec2.Size = new Size(358, 23);
             cmbSpec2.TabIndex = 8;
             // 
             // chkOriginal
             // 
             chkOriginal.AutoSize = true;
-            chkOriginal.Location = new Point(6, 363);
+            chkOriginal.Location = new Point(6, 366);
             chkOriginal.Name = "chkOriginal";
             chkOriginal.Size = new Size(165, 19);
             chkOriginal.TabIndex = 9;
@@ -317,7 +319,7 @@
             // chkPaid
             // 
             chkPaid.AutoSize = true;
-            chkPaid.Location = new Point(6, 388);
+            chkPaid.Location = new Point(6, 396);
             chkPaid.Name = "chkPaid";
             chkPaid.Size = new Size(175, 19);
             chkPaid.TabIndex = 10;
@@ -396,6 +398,15 @@
             lblSpec1.TabIndex = 18;
             lblSpec1.Text = "Специальность №1 *:";
             // 
+            // lblSpec2
+            // 
+            lblSpec2.AutoSize = true;
+            lblSpec2.Location = new Point(6, 318);
+            lblSpec2.Name = "lblSpec2";
+            lblSpec2.Size = new Size(117, 15);
+            lblSpec2.TabIndex = 19;
+            lblSpec2.Text = "Специальность №2:";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -459,5 +470,6 @@
         private Label lblBaseEdu;
         private Label lblExtraEdu;
         private Label lblSpec1;
+        private Label lblSpec2;
     }
 }
