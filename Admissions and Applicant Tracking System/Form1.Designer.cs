@@ -60,6 +60,7 @@
             chkOriginal = new CheckBox();
             chkPaid = new CheckBox();
             lblSnils = new Label();
+            lblScore = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -197,6 +198,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblScore);
             grpCard.Controls.Add(lblSnils);
             grpCard.Controls.Add(chkPaid);
             grpCard.Controls.Add(chkOriginal);
@@ -227,9 +229,9 @@
             // 
             // txtScore
             // 
-            txtScore.Location = new Point(264, 120);
+            txtScore.Location = new Point(192, 48);
             txtScore.Name = "txtScore";
-            txtScore.Size = new Size(100, 23);
+            txtScore.Size = new Size(172, 23);
             txtScore.TabIndex = 1;
             // 
             // txtCategory
@@ -319,6 +321,15 @@
             lblSnils.TabIndex = 11;
             lblSnils.Text = "СНИЛС абитуриента *:";
             // 
+            // lblScore
+            // 
+            lblScore.AutoSize = true;
+            lblScore.Location = new Point(192, 30);
+            lblScore.Name = "lblScore";
+            lblScore.Size = new Size(96, 15);
+            lblScore.TabIndex = 12;
+            lblScore.Text = "Средний балл *:\n";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -375,5 +386,6 @@
         private CheckBox chkOriginal;
         private CheckBox chkPaid;
         private Label lblSnils;
+        private Label lblScore;
     }
 }
