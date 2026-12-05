@@ -72,6 +72,7 @@
             txtCategory = new TextBox();
             txtScore = new TextBox();
             mtxtSnils = new MaskedTextBox();
+            grpTable = new GroupBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -462,11 +463,22 @@
             mtxtSnils.Size = new Size(176, 23);
             mtxtSnils.TabIndex = 0;
             // 
+            // grpTable
+            // 
+            grpTable.Dock = DockStyle.Fill;
+            grpTable.Location = new Point(370, 24);
+            grpTable.Name = "grpTable";
+            grpTable.Size = new Size(814, 713);
+            grpTable.TabIndex = 3;
+            grpTable.TabStop = false;
+            grpTable.Text = "Рейтинговый список абитуриентов";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(1184, 761);
+            Controls.Add(grpTable);
             Controls.Add(grpCard);
             Controls.Add(statusStrip);
             Controls.Add(menuStrip);
@@ -530,5 +542,6 @@
         private Button btnEdit;
         private Button btnDelete;
         private Button btnClear;
+        private GroupBox grpTable;
     }
 }
