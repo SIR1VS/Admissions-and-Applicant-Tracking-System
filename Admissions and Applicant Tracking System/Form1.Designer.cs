@@ -58,6 +58,7 @@
             cmbSpec1 = new ComboBox();
             cmbSpec2 = new ComboBox();
             chkOriginal = new CheckBox();
+            chkPaid = new CheckBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -195,6 +196,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(chkPaid);
             grpCard.Controls.Add(chkOriginal);
             grpCard.Controls.Add(cmbSpec2);
             grpCard.Controls.Add(cmbSpec1);
@@ -296,6 +298,16 @@
             chkOriginal.Text = "Оригинал в личном деле";
             chkOriginal.UseVisualStyleBackColor = true;
             // 
+            // chkPaid
+            // 
+            chkPaid.AutoSize = true;
+            chkPaid.Location = new Point(12, 250);
+            chkPaid.Name = "chkPaid";
+            chkPaid.Size = new Size(175, 19);
+            chkPaid.TabIndex = 10;
+            chkPaid.Text = "Внесена плата за обучение";
+            chkPaid.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -350,5 +362,6 @@
         private ComboBox cmbSpec1;
         private ComboBox cmbSpec2;
         private CheckBox chkOriginal;
+        private CheckBox chkPaid;
     }
 }
