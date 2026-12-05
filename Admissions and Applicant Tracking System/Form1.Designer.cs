@@ -48,8 +48,10 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             grpCard = new GroupBox();
+            mtxtSnils = new MaskedTextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
+            grpCard.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip
@@ -184,6 +186,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(mtxtSnils);
             grpCard.Dock = DockStyle.Left;
             grpCard.Location = new Point(0, 24);
             grpCard.Name = "grpCard";
@@ -191,6 +194,14 @@
             grpCard.TabIndex = 2;
             grpCard.TabStop = false;
             grpCard.Text = "Карточка абитуриента";
+            // 
+            // mtxtSnils
+            // 
+            mtxtSnils.Location = new Point(12, 22);
+            mtxtSnils.Mask = "000-000-000 00";
+            mtxtSnils.Name = "mtxtSnils";
+            mtxtSnils.Size = new Size(100, 23);
+            mtxtSnils.TabIndex = 0;
             // 
             // Form1
             // 
@@ -208,6 +219,8 @@
             menuStrip.PerformLayout();
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
+            grpCard.ResumeLayout(false);
+            grpCard.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -234,5 +247,6 @@
         private ToolStripMenuItem menuListsGeneral;
         private ToolStripMenuItem menuListsRecommended;
         private GroupBox grpCard;
+        private MaskedTextBox mtxtSnils;
     }
 }
