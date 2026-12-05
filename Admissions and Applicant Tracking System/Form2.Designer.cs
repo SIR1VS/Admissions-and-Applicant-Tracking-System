@@ -37,7 +37,7 @@
             ClientSize = new Size(1184, 761);
             MaximumSize = new Size(1200, 800);
             Name = "Form2";
-            Text = "Form2";
+            Text = "Рекомендованные к зачислению";
             ResumeLayout(false);
         }
 
