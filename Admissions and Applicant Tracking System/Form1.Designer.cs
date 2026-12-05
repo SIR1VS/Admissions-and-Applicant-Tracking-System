@@ -48,6 +48,10 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             grpCard = new GroupBox();
+            btnClear = new Button();
+            btnDelete = new Button();
+            btnEdit = new Button();
+            btnAdd = new Button();
             lblSpec2 = new Label();
             lblSpec1 = new Label();
             lblExtraEdu = new Label();
@@ -68,10 +72,6 @@
             txtCategory = new TextBox();
             txtScore = new TextBox();
             mtxtSnils = new MaskedTextBox();
-            btnAdd = new Button();
-            btnEdit = new Button();
-            btnDelete = new Button();
-            btnClear = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -240,6 +240,45 @@
             grpCard.TabIndex = 2;
             grpCard.TabStop = false;
             grpCard.Text = "Карточка абитуриента";
+            // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(188, 672);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(176, 35);
+            btnClear.TabIndex = 23;
+            btnClear.Text = "Очистить";
+            btnClear.UseVisualStyleBackColor = true;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Enabled = false;
+            btnDelete.ForeColor = Color.Red;
+            btnDelete.Location = new Point(6, 672);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(176, 35);
+            btnDelete.TabIndex = 22;
+            btnDelete.Text = "Удалить";
+            btnDelete.UseVisualStyleBackColor = true;
+            // 
+            // btnEdit
+            // 
+            btnEdit.Enabled = false;
+            btnEdit.Location = new Point(6, 631);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(358, 35);
+            btnEdit.TabIndex = 21;
+            btnEdit.Text = "Изменить";
+            btnEdit.UseVisualStyleBackColor = true;
+            // 
+            // btnAdd
+            // 
+            btnAdd.Location = new Point(6, 590);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(358, 35);
+            btnAdd.TabIndex = 20;
+            btnAdd.Text = "Добавить абитуриента";
+            btnAdd.UseVisualStyleBackColor = true;
             // 
             // lblSpec2
             // 
@@ -418,44 +457,6 @@
             mtxtSnils.Name = "mtxtSnils";
             mtxtSnils.Size = new Size(176, 23);
             mtxtSnils.TabIndex = 0;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(6, 590);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(358, 35);
-            btnAdd.TabIndex = 20;
-            btnAdd.Text = "Добавить абитуриента";
-            btnAdd.UseVisualStyleBackColor = true;
-            // 
-            // btnEdit
-            // 
-            btnEdit.Enabled = false;
-            btnEdit.Location = new Point(6, 631);
-            btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(358, 35);
-            btnEdit.TabIndex = 21;
-            btnEdit.Text = "Изменить";
-            btnEdit.UseVisualStyleBackColor = true;
-            // 
-            // btnDelete
-            // 
-            btnDelete.Enabled = false;
-            btnDelete.Location = new Point(6, 672);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(176, 35);
-            btnDelete.TabIndex = 22;
-            btnDelete.Text = "Удалить";
-            btnDelete.UseVisualStyleBackColor = true;
-            // 
-            // btnClear
-            // 
-            btnClear.Location = new Point(188, 672);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(176, 35);
-            btnClear.TabIndex = 23;
-            btnClear.Text = "Очистить";
-            btnClear.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
