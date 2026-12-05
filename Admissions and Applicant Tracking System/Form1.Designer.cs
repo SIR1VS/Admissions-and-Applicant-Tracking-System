@@ -70,6 +70,7 @@
             mtxtSnils = new MaskedTextBox();
             btnAdd = new Button();
             btnEdit = new Button();
+            btnDelete = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -207,6 +208,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(btnDelete);
             grpCard.Controls.Add(btnEdit);
             grpCard.Controls.Add(btnAdd);
             grpCard.Controls.Add(lblSpec2);
@@ -417,7 +419,7 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(6, 570);
+            btnAdd.Location = new Point(6, 590);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(358, 35);
             btnAdd.TabIndex = 20;
@@ -427,12 +429,22 @@
             // btnEdit
             // 
             btnEdit.Enabled = false;
-            btnEdit.Location = new Point(6, 611);
+            btnEdit.Location = new Point(6, 631);
             btnEdit.Name = "btnEdit";
             btnEdit.Size = new Size(358, 35);
             btnEdit.TabIndex = 21;
             btnEdit.Text = "Изменить";
             btnEdit.UseVisualStyleBackColor = true;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Enabled = false;
+            btnDelete.Location = new Point(6, 672);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(172, 35);
+            btnDelete.TabIndex = 22;
+            btnDelete.Text = "Удалить";
+            btnDelete.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -500,5 +512,6 @@
         private Label lblSpec2;
         private Button btnAdd;
         private Button btnEdit;
+        private Button btnDelete;
     }
 }
