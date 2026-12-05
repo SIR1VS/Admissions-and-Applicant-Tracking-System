@@ -53,6 +53,7 @@
             txtCategory = new TextBox();
             cmbForm = new ComboBox();
             cmbBasis = new ComboBox();
+            txtBaseEdu = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -190,6 +191,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(txtBaseEdu);
             grpCard.Controls.Add(cmbBasis);
             grpCard.Controls.Add(cmbForm);
             grpCard.Controls.Add(txtCategory);
@@ -243,6 +245,14 @@
             cmbBasis.Size = new Size(121, 23);
             cmbBasis.TabIndex = 4;
             // 
+            // txtBaseEdu
+            // 
+            txtBaseEdu.Location = new Point(12, 109);
+            txtBaseEdu.Name = "txtBaseEdu";
+            txtBaseEdu.Size = new Size(352, 23);
+            txtBaseEdu.TabIndex = 5;
+            txtBaseEdu.Text = "Основное общее (9 классов)";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -292,5 +302,6 @@
         private TextBox txtCategory;
         private ComboBox cmbForm;
         private ComboBox cmbBasis;
+        private TextBox txtBaseEdu;
     }
 }
