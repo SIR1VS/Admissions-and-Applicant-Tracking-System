@@ -65,6 +65,7 @@
             lblForm = new Label();
             lblBasis = new Label();
             lblBaseEdu = new Label();
+            lblExtraEdu = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -202,6 +203,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblExtraEdu);
             grpCard.Controls.Add(lblBaseEdu);
             grpCard.Controls.Add(lblBasis);
             grpCard.Controls.Add(lblForm);
@@ -277,16 +279,16 @@
             // 
             // txtExtraEdu
             // 
-            txtExtraEdu.Location = new Point(12, 236);
+            txtExtraEdu.Location = new Point(6, 240);
             txtExtraEdu.Name = "txtExtraEdu";
-            txtExtraEdu.Size = new Size(352, 23);
+            txtExtraEdu.Size = new Size(358, 23);
             txtExtraEdu.TabIndex = 6;
             // 
             // cmbSpec1
             // 
             cmbSpec1.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpec1.FormattingEnabled = true;
-            cmbSpec1.Location = new Point(12, 265);
+            cmbSpec1.Location = new Point(6, 305);
             cmbSpec1.Name = "cmbSpec1";
             cmbSpec1.Size = new Size(352, 23);
             cmbSpec1.TabIndex = 7;
@@ -295,7 +297,7 @@
             // 
             cmbSpec2.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpec2.FormattingEnabled = true;
-            cmbSpec2.Location = new Point(12, 294);
+            cmbSpec2.Location = new Point(6, 334);
             cmbSpec2.Name = "cmbSpec2";
             cmbSpec2.Size = new Size(352, 23);
             cmbSpec2.TabIndex = 8;
@@ -303,7 +305,7 @@
             // chkOriginal
             // 
             chkOriginal.AutoSize = true;
-            chkOriginal.Location = new Point(12, 323);
+            chkOriginal.Location = new Point(6, 363);
             chkOriginal.Name = "chkOriginal";
             chkOriginal.Size = new Size(165, 19);
             chkOriginal.TabIndex = 9;
@@ -313,7 +315,7 @@
             // chkPaid
             // 
             chkPaid.AutoSize = true;
-            chkPaid.Location = new Point(12, 348);
+            chkPaid.Location = new Point(6, 388);
             chkPaid.Name = "chkPaid";
             chkPaid.Size = new Size(175, 19);
             chkPaid.TabIndex = 10;
@@ -373,6 +375,15 @@
             lblBaseEdu.Size = new Size(128, 15);
             lblBaseEdu.TabIndex = 16;
             lblBaseEdu.Text = "Базовое образование:";
+            // 
+            // lblExtraEdu
+            // 
+            lblExtraEdu.AutoSize = true;
+            lblExtraEdu.Location = new Point(6, 222);
+            lblExtraEdu.Name = "lblExtraEdu";
+            lblExtraEdu.Size = new Size(178, 15);
+            lblExtraEdu.TabIndex = 17;
+            lblExtraEdu.Text = "Дополнительное образование:";
             // 
             // Form1
             // 
@@ -435,5 +446,6 @@
         private Label lblForm;
         private Label lblBasis;
         private Label lblBaseEdu;
+        private Label lblExtraEdu;
     }
 }
