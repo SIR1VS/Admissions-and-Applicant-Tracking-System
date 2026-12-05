@@ -513,6 +513,7 @@
             // 
             cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFilter.FormattingEnabled = true;
+            cmbFilter.Items.AddRange(new object[] { "Все специальности", "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
             cmbFilter.Location = new Point(253, 48);
             cmbFilter.Name = "cmbFilter";
             cmbFilter.Size = new Size(358, 23);
