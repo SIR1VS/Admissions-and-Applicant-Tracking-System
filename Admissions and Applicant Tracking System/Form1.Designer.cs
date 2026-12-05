@@ -75,6 +75,7 @@
             grpTable = new GroupBox();
             txtSearch = new TextBox();
             lblSearch = new Label();
+            btnSearch = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -468,6 +469,7 @@
             // 
             // grpTable
             // 
+            grpTable.Controls.Add(btnSearch);
             grpTable.Controls.Add(lblSearch);
             grpTable.Controls.Add(txtSearch);
             grpTable.Dock = DockStyle.Fill;
@@ -493,6 +495,15 @@
             lblSearch.Size = new Size(45, 15);
             lblSearch.TabIndex = 1;
             lblSearch.Text = "Поиск:";
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(172, 47);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(75, 23);
+            btnSearch.TabIndex = 2;
+            btnSearch.Text = "Найти";
+            btnSearch.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -568,5 +579,6 @@
         private GroupBox grpTable;
         private TextBox txtSearch;
         private Label lblSearch;
+        private Button btnSearch;
     }
 }
