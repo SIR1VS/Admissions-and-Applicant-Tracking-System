@@ -71,6 +71,7 @@
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
+            btnClear = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -208,6 +209,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(btnClear);
             grpCard.Controls.Add(btnDelete);
             grpCard.Controls.Add(btnEdit);
             grpCard.Controls.Add(btnAdd);
@@ -446,6 +448,15 @@
             btnDelete.Text = "Удалить";
             btnDelete.UseVisualStyleBackColor = true;
             // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(192, 672);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(172, 35);
+            btnClear.TabIndex = 23;
+            btnClear.Text = "Очистить";
+            btnClear.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -513,5 +524,6 @@
         private Button btnAdd;
         private Button btnEdit;
         private Button btnDelete;
+        private Button btnClear;
     }
 }
