@@ -66,6 +66,7 @@
             lblBasis = new Label();
             lblBaseEdu = new Label();
             lblExtraEdu = new Label();
+            lblSpec1 = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -203,6 +204,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(lblSpec1);
             grpCard.Controls.Add(lblExtraEdu);
             grpCard.Controls.Add(lblBaseEdu);
             grpCard.Controls.Add(lblBasis);
@@ -288,9 +290,9 @@
             // 
             cmbSpec1.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpec1.FormattingEnabled = true;
-            cmbSpec1.Location = new Point(6, 305);
+            cmbSpec1.Location = new Point(6, 288);
             cmbSpec1.Name = "cmbSpec1";
-            cmbSpec1.Size = new Size(352, 23);
+            cmbSpec1.Size = new Size(358, 23);
             cmbSpec1.TabIndex = 7;
             // 
             // cmbSpec2
@@ -385,6 +387,15 @@
             lblExtraEdu.TabIndex = 17;
             lblExtraEdu.Text = "Дополнительное образование:";
             // 
+            // lblSpec1
+            // 
+            lblSpec1.AutoSize = true;
+            lblSpec1.Location = new Point(6, 270);
+            lblSpec1.Name = "lblSpec1";
+            lblSpec1.Size = new Size(125, 15);
+            lblSpec1.TabIndex = 18;
+            lblSpec1.Text = "Специальность №1 *:";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -447,5 +458,6 @@
         private Label lblBasis;
         private Label lblBaseEdu;
         private Label lblExtraEdu;
+        private Label lblSpec1;
     }
 }
