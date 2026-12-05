@@ -57,6 +57,7 @@
             txtExtraEdu = new TextBox();
             cmbSpec1 = new ComboBox();
             cmbSpec2 = new ComboBox();
+            chkOriginal = new CheckBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -194,6 +195,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(chkOriginal);
             grpCard.Controls.Add(cmbSpec2);
             grpCard.Controls.Add(cmbSpec1);
             grpCard.Controls.Add(txtExtraEdu);
@@ -284,6 +286,16 @@
             cmbSpec2.Size = new Size(352, 23);
             cmbSpec2.TabIndex = 8;
             // 
+            // chkOriginal
+            // 
+            chkOriginal.AutoSize = true;
+            chkOriginal.Location = new Point(12, 225);
+            chkOriginal.Name = "chkOriginal";
+            chkOriginal.Size = new Size(165, 19);
+            chkOriginal.TabIndex = 9;
+            chkOriginal.Text = "Оригинал в личном деле";
+            chkOriginal.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -337,5 +349,6 @@
         private TextBox txtExtraEdu;
         private ComboBox cmbSpec1;
         private ComboBox cmbSpec2;
+        private CheckBox chkOriginal;
     }
 }
