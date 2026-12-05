@@ -74,6 +74,7 @@
             mtxtSnils = new MaskedTextBox();
             grpTable = new GroupBox();
             txtSearch = new TextBox();
+            lblSearch = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -467,6 +468,7 @@
             // 
             // grpTable
             // 
+            grpTable.Controls.Add(lblSearch);
             grpTable.Controls.Add(txtSearch);
             grpTable.Dock = DockStyle.Fill;
             grpTable.Location = new Point(370, 24);
@@ -482,6 +484,15 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(160, 23);
             txtSearch.TabIndex = 0;
+            // 
+            // lblSearch
+            // 
+            lblSearch.AutoSize = true;
+            lblSearch.Location = new Point(6, 30);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(45, 15);
+            lblSearch.TabIndex = 1;
+            lblSearch.Text = "Поиск:";
             // 
             // Form1
             // 
@@ -556,5 +567,6 @@
         private Button btnClear;
         private GroupBox grpTable;
         private TextBox txtSearch;
+        private Label lblSearch;
     }
 }
