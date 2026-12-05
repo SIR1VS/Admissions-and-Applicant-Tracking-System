@@ -56,6 +56,7 @@
             txtBaseEdu = new TextBox();
             txtExtraEdu = new TextBox();
             cmbSpec1 = new ComboBox();
+            cmbSpec2 = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -193,6 +194,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(cmbSpec2);
             grpCard.Controls.Add(cmbSpec1);
             grpCard.Controls.Add(txtExtraEdu);
             grpCard.Controls.Add(txtBaseEdu);
@@ -273,6 +275,15 @@
             cmbSpec1.Size = new Size(352, 23);
             cmbSpec1.TabIndex = 7;
             // 
+            // cmbSpec2
+            // 
+            cmbSpec2.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpec2.FormattingEnabled = true;
+            cmbSpec2.Location = new Point(12, 196);
+            cmbSpec2.Name = "cmbSpec2";
+            cmbSpec2.Size = new Size(352, 23);
+            cmbSpec2.TabIndex = 8;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -325,5 +336,6 @@
         private TextBox txtBaseEdu;
         private TextBox txtExtraEdu;
         private ComboBox cmbSpec1;
+        private ComboBox cmbSpec2;
     }
 }
