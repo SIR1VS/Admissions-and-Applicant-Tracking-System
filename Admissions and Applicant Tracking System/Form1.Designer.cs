@@ -77,6 +77,7 @@
             lblSearch = new Label();
             btnSearch = new Button();
             cmbFilter = new ComboBox();
+            lblFilterSpec = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -470,6 +471,7 @@
             // 
             // grpTable
             // 
+            grpTable.Controls.Add(lblFilterSpec);
             grpTable.Controls.Add(cmbFilter);
             grpTable.Controls.Add(btnSearch);
             grpTable.Controls.Add(lblSearch);
@@ -515,6 +517,15 @@
             cmbFilter.Name = "cmbFilter";
             cmbFilter.Size = new Size(358, 23);
             cmbFilter.TabIndex = 3;
+            // 
+            // lblFilterSpec
+            // 
+            lblFilterSpec.AutoSize = true;
+            lblFilterSpec.Location = new Point(253, 30);
+            lblFilterSpec.Name = "lblFilterSpec";
+            lblFilterSpec.Size = new Size(163, 15);
+            lblFilterSpec.TabIndex = 4;
+            lblFilterSpec.Text = "Фильтр (по специальности):";
             // 
             // Form1
             // 
@@ -592,5 +603,6 @@
         private Label lblSearch;
         private Button btnSearch;
         private ComboBox cmbFilter;
+        private Label lblFilterSpec;
     }
 }
