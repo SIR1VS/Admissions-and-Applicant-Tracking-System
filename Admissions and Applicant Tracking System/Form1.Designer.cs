@@ -280,7 +280,7 @@
             // lblBasis
             // 
             lblBasis.AutoSize = true;
-            lblBasis.Location = new Point(192, 158);
+            lblBasis.Location = new Point(188, 158);
             lblBasis.Name = "lblBasis";
             lblBasis.Size = new Size(115, 15);
             lblBasis.TabIndex = 15;
@@ -307,7 +307,7 @@
             // lblScore
             // 
             lblScore.AutoSize = true;
-            lblScore.Location = new Point(192, 30);
+            lblScore.Location = new Point(188, 30);
             lblScore.Name = "lblScore";
             lblScore.Size = new Size(96, 15);
             lblScore.TabIndex = 12;
@@ -382,9 +382,9 @@
             cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBasis.FormattingEnabled = true;
             cmbBasis.Items.AddRange(new object[] { "Бюджетное финансирование", "Коммерческое финансирование" });
-            cmbBasis.Location = new Point(192, 176);
+            cmbBasis.Location = new Point(188, 176);
             cmbBasis.Name = "cmbBasis";
-            cmbBasis.Size = new Size(172, 23);
+            cmbBasis.Size = new Size(176, 23);
             cmbBasis.TabIndex = 4;
             // 
             // cmbForm
@@ -394,7 +394,7 @@
             cmbForm.Items.AddRange(new object[] { "Очная форма обучения", "Заочная форма обучения" });
             cmbForm.Location = new Point(6, 176);
             cmbForm.Name = "cmbForm";
-            cmbForm.Size = new Size(172, 23);
+            cmbForm.Size = new Size(176, 23);
             cmbForm.TabIndex = 3;
             // 
             // txtCategory
@@ -406,9 +406,9 @@
             // 
             // txtScore
             // 
-            txtScore.Location = new Point(192, 48);
+            txtScore.Location = new Point(188, 48);
             txtScore.Name = "txtScore";
-            txtScore.Size = new Size(172, 23);
+            txtScore.Size = new Size(176, 23);
             txtScore.TabIndex = 1;
             // 
             // mtxtSnils
@@ -416,7 +416,7 @@
             mtxtSnils.Location = new Point(6, 48);
             mtxtSnils.Mask = "000-000-000 00";
             mtxtSnils.Name = "mtxtSnils";
-            mtxtSnils.Size = new Size(172, 23);
+            mtxtSnils.Size = new Size(176, 23);
             mtxtSnils.TabIndex = 0;
             // 
             // btnAdd
@@ -443,16 +443,16 @@
             btnDelete.Enabled = false;
             btnDelete.Location = new Point(6, 672);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(172, 35);
+            btnDelete.Size = new Size(176, 35);
             btnDelete.TabIndex = 22;
             btnDelete.Text = "Удалить";
             btnDelete.UseVisualStyleBackColor = true;
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(192, 672);
+            btnClear.Location = new Point(188, 672);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(172, 35);
+            btnClear.Size = new Size(176, 35);
             btnClear.TabIndex = 23;
             btnClear.Text = "Очистить";
             btnClear.UseVisualStyleBackColor = true;
