@@ -49,6 +49,7 @@
             lblTotalCount = new ToolStripStatusLabel();
             grpCard = new GroupBox();
             mtxtSnils = new MaskedTextBox();
+            txtScore = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -186,6 +187,7 @@
             // 
             // grpCard
             // 
+            grpCard.Controls.Add(txtScore);
             grpCard.Controls.Add(mtxtSnils);
             grpCard.Dock = DockStyle.Left;
             grpCard.Location = new Point(0, 24);
@@ -202,6 +204,13 @@
             mtxtSnils.Name = "mtxtSnils";
             mtxtSnils.Size = new Size(100, 23);
             mtxtSnils.TabIndex = 0;
+            // 
+            // txtScore
+            // 
+            txtScore.Location = new Point(264, 22);
+            txtScore.Name = "txtScore";
+            txtScore.Size = new Size(100, 23);
+            txtScore.TabIndex = 1;
             // 
             // Form1
             // 
@@ -248,5 +257,6 @@
         private ToolStripMenuItem menuListsRecommended;
         private GroupBox grpCard;
         private MaskedTextBox mtxtSnils;
+        private TextBox txtScore;
     }
 }
