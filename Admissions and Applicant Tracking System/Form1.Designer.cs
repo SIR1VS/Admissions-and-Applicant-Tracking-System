@@ -236,7 +236,7 @@
             // lblSpec2
             // 
             lblSpec2.AutoSize = true;
-            lblSpec2.Location = new Point(6, 318);
+            lblSpec2.Location = new Point(6, 414);
             lblSpec2.Name = "lblSpec2";
             lblSpec2.Size = new Size(117, 15);
             lblSpec2.TabIndex = 19;
@@ -245,7 +245,7 @@
             // lblSpec1
             // 
             lblSpec1.AutoSize = true;
-            lblSpec1.Location = new Point(6, 270);
+            lblSpec1.Location = new Point(6, 350);
             lblSpec1.Name = "lblSpec1";
             lblSpec1.Size = new Size(125, 15);
             lblSpec1.TabIndex = 18;
@@ -254,7 +254,7 @@
             // lblExtraEdu
             // 
             lblExtraEdu.AutoSize = true;
-            lblExtraEdu.Location = new Point(6, 222);
+            lblExtraEdu.Location = new Point(6, 286);
             lblExtraEdu.Name = "lblExtraEdu";
             lblExtraEdu.Size = new Size(178, 15);
             lblExtraEdu.TabIndex = 17;
@@ -263,7 +263,7 @@
             // lblBaseEdu
             // 
             lblBaseEdu.AutoSize = true;
-            lblBaseEdu.Location = new Point(6, 174);
+            lblBaseEdu.Location = new Point(6, 222);
             lblBaseEdu.Name = "lblBaseEdu";
             lblBaseEdu.Size = new Size(128, 15);
             lblBaseEdu.TabIndex = 16;
@@ -272,7 +272,7 @@
             // lblBasis
             // 
             lblBasis.AutoSize = true;
-            lblBasis.Location = new Point(192, 126);
+            lblBasis.Location = new Point(192, 158);
             lblBasis.Name = "lblBasis";
             lblBasis.Size = new Size(115, 15);
             lblBasis.TabIndex = 15;
@@ -281,7 +281,7 @@
             // lblForm
             // 
             lblForm.AutoSize = true;
-            lblForm.Location = new Point(6, 126);
+            lblForm.Location = new Point(6, 158);
             lblForm.Name = "lblForm";
             lblForm.Size = new Size(112, 15);
             lblForm.TabIndex = 14;
@@ -290,7 +290,7 @@
             // lblCategory
             // 
             lblCategory.AutoSize = true;
-            lblCategory.Location = new Point(6, 78);
+            lblCategory.Location = new Point(6, 94);
             lblCategory.Name = "lblCategory";
             lblCategory.Size = new Size(113, 15);
             lblCategory.TabIndex = 13;
@@ -317,7 +317,7 @@
             // chkPaid
             // 
             chkPaid.AutoSize = true;
-            chkPaid.Location = new Point(6, 396);
+            chkPaid.Location = new Point(6, 506);
             chkPaid.Name = "chkPaid";
             chkPaid.Size = new Size(175, 19);
             chkPaid.TabIndex = 10;
@@ -327,7 +327,7 @@
             // chkOriginal
             // 
             chkOriginal.AutoSize = true;
-            chkOriginal.Location = new Point(6, 366);
+            chkOriginal.Location = new Point(6, 481);
             chkOriginal.Name = "chkOriginal";
             chkOriginal.Size = new Size(165, 19);
             chkOriginal.TabIndex = 9;
@@ -339,7 +339,7 @@
             cmbSpec2.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpec2.FormattingEnabled = true;
             cmbSpec2.Items.AddRange(new object[] { "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
-            cmbSpec2.Location = new Point(6, 336);
+            cmbSpec2.Location = new Point(6, 432);
             cmbSpec2.Name = "cmbSpec2";
             cmbSpec2.Size = new Size(358, 23);
             cmbSpec2.TabIndex = 8;
@@ -349,21 +349,21 @@
             cmbSpec1.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpec1.FormattingEnabled = true;
             cmbSpec1.Items.AddRange(new object[] { "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
-            cmbSpec1.Location = new Point(6, 288);
+            cmbSpec1.Location = new Point(6, 368);
             cmbSpec1.Name = "cmbSpec1";
             cmbSpec1.Size = new Size(358, 23);
             cmbSpec1.TabIndex = 7;
             // 
             // txtExtraEdu
             // 
-            txtExtraEdu.Location = new Point(6, 240);
+            txtExtraEdu.Location = new Point(6, 304);
             txtExtraEdu.Name = "txtExtraEdu";
             txtExtraEdu.Size = new Size(358, 23);
             txtExtraEdu.TabIndex = 6;
             // 
             // txtBaseEdu
             // 
-            txtBaseEdu.Location = new Point(6, 192);
+            txtBaseEdu.Location = new Point(6, 240);
             txtBaseEdu.Name = "txtBaseEdu";
             txtBaseEdu.Size = new Size(358, 23);
             txtBaseEdu.TabIndex = 5;
@@ -374,7 +374,7 @@
             cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBasis.FormattingEnabled = true;
             cmbBasis.Items.AddRange(new object[] { "Бюджетное финансирование", "Коммерческое финансирование" });
-            cmbBasis.Location = new Point(192, 144);
+            cmbBasis.Location = new Point(192, 176);
             cmbBasis.Name = "cmbBasis";
             cmbBasis.Size = new Size(172, 23);
             cmbBasis.TabIndex = 4;
@@ -384,14 +384,14 @@
             cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbForm.FormattingEnabled = true;
             cmbForm.Items.AddRange(new object[] { "Очная форма обучения", "Заочная форма обучения" });
-            cmbForm.Location = new Point(6, 144);
+            cmbForm.Location = new Point(6, 176);
             cmbForm.Name = "cmbForm";
             cmbForm.Size = new Size(172, 23);
             cmbForm.TabIndex = 3;
             // 
             // txtCategory
             // 
-            txtCategory.Location = new Point(6, 96);
+            txtCategory.Location = new Point(6, 112);
             txtCategory.Name = "txtCategory";
             txtCategory.Size = new Size(358, 23);
             txtCategory.TabIndex = 2;
