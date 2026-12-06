@@ -57,6 +57,7 @@
             btnGenerate = new Button();
             btnRemoveRow = new Button();
             btnClear = new Button();
+            txtMinScoreQuota = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -194,6 +195,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(txtMinScoreQuota);
             grpParams.Controls.Add(btnClear);
             grpParams.Controls.Add(btnRemoveRow);
             grpParams.Controls.Add(btnGenerate);
@@ -293,6 +295,13 @@
             btnClear.Text = "Очистить";
             btnClear.UseVisualStyleBackColor = true;
             // 
+            // txtMinScoreQuota
+            // 
+            txtMinScoreQuota.Location = new Point(6, 205);
+            txtMinScoreQuota.Name = "txtMinScoreQuota";
+            txtMinScoreQuota.Size = new Size(176, 23);
+            txtMinScoreQuota.TabIndex = 25;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -345,5 +354,6 @@
         private Button btnGenerate;
         private Button btnRemoveRow;
         private Button btnClear;
+        private TextBox txtMinScoreQuota;
     }
 }
