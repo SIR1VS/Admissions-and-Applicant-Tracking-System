@@ -61,6 +61,7 @@
             txtMinScoreGeneral = new TextBox();
             lblMinScoreQuota = new Label();
             lblMinScoreGeneral = new Label();
+            grpBudgetPlaces = new GroupBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -198,6 +199,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(grpBudgetPlaces);
             grpParams.Controls.Add(lblMinScoreGeneral);
             grpParams.Controls.Add(lblMinScoreQuota);
             grpParams.Controls.Add(txtMinScoreGeneral);
@@ -333,6 +335,15 @@
             lblMinScoreGeneral.TabIndex = 28;
             lblMinScoreGeneral.Text = "Мин. балл (общий):";
             // 
+            // grpBudgetPlaces
+            // 
+            grpBudgetPlaces.Location = new Point(6, 286);
+            grpBudgetPlaces.Name = "grpBudgetPlaces";
+            grpBudgetPlaces.Size = new Size(358, 100);
+            grpBudgetPlaces.TabIndex = 29;
+            grpBudgetPlaces.TabStop = false;
+            grpBudgetPlaces.Text = "Количество бюджетных мест";
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -389,5 +400,6 @@
         private TextBox txtMinScoreGeneral;
         private Label lblMinScoreQuota;
         private Label lblMinScoreGeneral;
+        private GroupBox grpBudgetPlaces;
     }
 }
