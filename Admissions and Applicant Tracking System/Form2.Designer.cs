@@ -55,6 +55,7 @@
             chkOnlyPaid = new CheckBox();
             lblBasis = new Label();
             lblSpecialty = new Label();
+            lblForm = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -192,6 +193,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(lblForm);
             grpParams.Controls.Add(lblSpecialty);
             grpParams.Controls.Add(lblBasis);
             grpParams.Controls.Add(chkOnlyPaid);
@@ -229,7 +231,7 @@
             // 
             cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbForm.FormattingEnabled = true;
-            cmbForm.Location = new Point(6, 177);
+            cmbForm.Location = new Point(6, 176);
             cmbForm.Name = "cmbForm";
             cmbForm.Size = new Size(358, 23);
             cmbForm.TabIndex = 2;
@@ -239,7 +241,7 @@
             chkOnlyOriginal.AutoSize = true;
             chkOnlyOriginal.Checked = true;
             chkOnlyOriginal.CheckState = CheckState.Checked;
-            chkOnlyOriginal.Location = new Point(6, 206);
+            chkOnlyOriginal.Location = new Point(6, 223);
             chkOnlyOriginal.Name = "chkOnlyOriginal";
             chkOnlyOriginal.Size = new Size(231, 19);
             chkOnlyOriginal.TabIndex = 3;
@@ -249,7 +251,7 @@
             // chkOnlyPaid
             // 
             chkOnlyPaid.AutoSize = true;
-            chkOnlyPaid.Location = new Point(6, 231);
+            chkOnlyPaid.Location = new Point(6, 248);
             chkOnlyPaid.Name = "chkOnlyPaid";
             chkOnlyPaid.Size = new Size(179, 19);
             chkOnlyPaid.TabIndex = 4;
@@ -273,6 +275,15 @@
             lblSpecialty.Size = new Size(95, 15);
             lblSpecialty.TabIndex = 6;
             lblSpecialty.Text = "Специальность:";
+            // 
+            // lblForm
+            // 
+            lblForm.AutoSize = true;
+            lblForm.Location = new Point(6, 158);
+            lblForm.Name = "lblForm";
+            lblForm.Size = new Size(104, 15);
+            lblForm.TabIndex = 7;
+            lblForm.Text = "Форма обучения:";
             // 
             // Form2
             // 
@@ -324,5 +335,6 @@
         private CheckBox chkOnlyPaid;
         private Label lblBasis;
         private Label lblSpecialty;
+        private Label lblForm;
     }
 }
