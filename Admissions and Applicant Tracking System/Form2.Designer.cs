@@ -52,6 +52,7 @@
             cmbSpecialty = new ComboBox();
             cmbForm = new ComboBox();
             chkOnlyOriginal = new CheckBox();
+            chkOnlyPaid = new CheckBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -189,6 +190,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(chkOnlyPaid);
             grpParams.Controls.Add(chkOnlyOriginal);
             grpParams.Controls.Add(cmbForm);
             grpParams.Controls.Add(cmbSpecialty);
@@ -240,6 +242,16 @@
             chkOnlyOriginal.Text = "Только с оригиналом в личном деле";
             chkOnlyOriginal.UseVisualStyleBackColor = true;
             // 
+            // chkOnlyPaid
+            // 
+            chkOnlyPaid.AutoSize = true;
+            chkOnlyPaid.Location = new Point(6, 134);
+            chkOnlyPaid.Name = "chkOnlyPaid";
+            chkOnlyPaid.Size = new Size(179, 19);
+            chkOnlyPaid.TabIndex = 4;
+            chkOnlyPaid.Text = "Только с внесённой платой";
+            chkOnlyPaid.UseVisualStyleBackColor = true;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -287,5 +299,6 @@
         private ComboBox cmbSpecialty;
         private ComboBox cmbForm;
         private CheckBox chkOnlyOriginal;
+        private CheckBox chkOnlyPaid;
     }
 }
