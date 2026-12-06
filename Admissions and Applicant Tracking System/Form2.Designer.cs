@@ -65,11 +65,24 @@
             lblBudget_090211 = new Label();
             numBudgetPlaces = new NumericUpDown();
             grpCommPlaces = new GroupBox();
+            lblComm_090211 = new Label();
+            numPlaces_090211 = new NumericUpDown();
+            numPlaces_380201 = new NumericUpDown();
+            lblComm_380201 = new Label();
+            lblComm_150216 = new Label();
+            lblComm_150217 = new Label();
+            numPlaces_150216 = new NumericUpDown();
+            numPlaces_150217 = new NumericUpDown();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
             grpBudgetPlaces.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).BeginInit();
+            grpCommPlaces.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_090211).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_380201).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150216).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150217).BeginInit();
             SuspendLayout();
             // 
             // menuStrip
@@ -370,12 +383,85 @@
             // 
             // grpCommPlaces
             // 
-            grpCommPlaces.Location = new Point(6, 369);
+            grpCommPlaces.Controls.Add(numPlaces_150217);
+            grpCommPlaces.Controls.Add(numPlaces_150216);
+            grpCommPlaces.Controls.Add(lblComm_150217);
+            grpCommPlaces.Controls.Add(lblComm_150216);
+            grpCommPlaces.Controls.Add(lblComm_380201);
+            grpCommPlaces.Controls.Add(numPlaces_380201);
+            grpCommPlaces.Controls.Add(numPlaces_090211);
+            grpCommPlaces.Controls.Add(lblComm_090211);
+            grpCommPlaces.Location = new Point(6, 286);
             grpCommPlaces.Name = "grpCommPlaces";
-            grpCommPlaces.Size = new Size(358, 100);
+            grpCommPlaces.Size = new Size(358, 150);
             grpCommPlaces.TabIndex = 30;
             grpCommPlaces.TabStop = false;
             grpCommPlaces.Text = "Количество платных мест:";
+            grpCommPlaces.Visible = false;
+            // 
+            // lblComm_090211
+            // 
+            lblComm_090211.AutoSize = true;
+            lblComm_090211.Location = new Point(6, 30);
+            lblComm_090211.Name = "lblComm_090211";
+            lblComm_090211.Size = new Size(52, 15);
+            lblComm_090211.TabIndex = 0;
+            lblComm_090211.Text = "09.02.11:";
+            // 
+            // numPlaces_090211
+            // 
+            numPlaces_090211.Location = new Point(6, 48);
+            numPlaces_090211.Name = "numPlaces_090211";
+            numPlaces_090211.Size = new Size(170, 23);
+            numPlaces_090211.TabIndex = 1;
+            // 
+            // numPlaces_380201
+            // 
+            numPlaces_380201.Location = new Point(182, 48);
+            numPlaces_380201.Name = "numPlaces_380201";
+            numPlaces_380201.Size = new Size(170, 23);
+            numPlaces_380201.TabIndex = 2;
+            // 
+            // lblComm_380201
+            // 
+            lblComm_380201.AutoSize = true;
+            lblComm_380201.Location = new Point(182, 30);
+            lblComm_380201.Name = "lblComm_380201";
+            lblComm_380201.Size = new Size(52, 15);
+            lblComm_380201.TabIndex = 3;
+            lblComm_380201.Text = "38.02.01:";
+            // 
+            // lblComm_150216
+            // 
+            lblComm_150216.AutoSize = true;
+            lblComm_150216.Location = new Point(6, 94);
+            lblComm_150216.Name = "lblComm_150216";
+            lblComm_150216.Size = new Size(52, 15);
+            lblComm_150216.TabIndex = 4;
+            lblComm_150216.Text = "15.02.16:";
+            // 
+            // lblComm_150217
+            // 
+            lblComm_150217.AutoSize = true;
+            lblComm_150217.Location = new Point(182, 94);
+            lblComm_150217.Name = "lblComm_150217";
+            lblComm_150217.Size = new Size(52, 15);
+            lblComm_150217.TabIndex = 5;
+            lblComm_150217.Text = "15.02.17:";
+            // 
+            // numPlaces_150216
+            // 
+            numPlaces_150216.Location = new Point(6, 112);
+            numPlaces_150216.Name = "numPlaces_150216";
+            numPlaces_150216.Size = new Size(170, 23);
+            numPlaces_150216.TabIndex = 6;
+            // 
+            // numPlaces_150217
+            // 
+            numPlaces_150217.Location = new Point(182, 112);
+            numPlaces_150217.Name = "numPlaces_150217";
+            numPlaces_150217.Size = new Size(170, 23);
+            numPlaces_150217.TabIndex = 7;
             // 
             // Form2
             // 
@@ -397,6 +483,12 @@
             grpBudgetPlaces.ResumeLayout(false);
             grpBudgetPlaces.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).EndInit();
+            grpCommPlaces.ResumeLayout(false);
+            grpCommPlaces.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_090211).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_380201).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150216).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150217).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -440,5 +532,13 @@
         private NumericUpDown numBudgetPlaces;
         private Label lblBudget_090211;
         private GroupBox grpCommPlaces;
+        private Label lblComm_150216;
+        private Label lblComm_380201;
+        private NumericUpDown numPlaces_380201;
+        private NumericUpDown numPlaces_090211;
+        private Label lblComm_090211;
+        private NumericUpDown numPlaces_150217;
+        private NumericUpDown numPlaces_150216;
+        private Label lblComm_150217;
     }
 }
