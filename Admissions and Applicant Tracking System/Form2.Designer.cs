@@ -70,6 +70,7 @@
             cmbSpecialty = new ComboBox();
             cmbBasis = new ComboBox();
             grpPreview = new GroupBox();
+            dgvRecommended = new DataGridView();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -80,6 +81,8 @@
             ((System.ComponentModel.ISupportInitialize)numPlaces_090211).BeginInit();
             grpBudgetPlaces.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).BeginInit();
+            grpPreview.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvRecommended).BeginInit();
             SuspendLayout();
             // 
             // menuStrip
@@ -442,6 +445,7 @@
             // 
             // grpPreview
             // 
+            grpPreview.Controls.Add(dgvRecommended);
             grpPreview.Dock = DockStyle.Fill;
             grpPreview.Location = new Point(370, 24);
             grpPreview.Name = "grpPreview";
@@ -449,6 +453,22 @@
             grpPreview.TabIndex = 5;
             grpPreview.TabStop = false;
             grpPreview.Text = "Список рекомендованных к зачислению";
+            // 
+            // dgvRecommended
+            // 
+            dgvRecommended.AllowUserToAddRows = false;
+            dgvRecommended.AllowUserToDeleteRows = false;
+            dgvRecommended.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvRecommended.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvRecommended.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvRecommended.Location = new Point(6, 22);
+            dgvRecommended.MultiSelect = false;
+            dgvRecommended.Name = "dgvRecommended";
+            dgvRecommended.ReadOnly = true;
+            dgvRecommended.RowHeadersVisible = false;
+            dgvRecommended.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvRecommended.Size = new Size(802, 685);
+            dgvRecommended.TabIndex = 0;
             // 
             // Form2
             // 
@@ -477,6 +497,8 @@
             grpBudgetPlaces.ResumeLayout(false);
             grpBudgetPlaces.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).EndInit();
+            grpPreview.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvRecommended).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -525,5 +547,6 @@
         private NumericUpDown numPlaces_150216;
         private Label lblComm_150217;
         private GroupBox grpPreview;
+        private DataGridView dgvRecommended;
     }
 }
