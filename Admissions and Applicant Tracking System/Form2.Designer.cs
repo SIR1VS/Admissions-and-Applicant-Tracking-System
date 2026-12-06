@@ -49,6 +49,7 @@
             lblTotalCount = new ToolStripStatusLabel();
             grpParams = new GroupBox();
             cmbBasis = new ComboBox();
+            cmbSpecialty = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -186,6 +187,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(cmbSpecialty);
             grpParams.Controls.Add(cmbBasis);
             grpParams.Dock = DockStyle.Left;
             grpParams.Location = new Point(0, 24);
@@ -203,6 +205,15 @@
             cmbBasis.Name = "cmbBasis";
             cmbBasis.Size = new Size(358, 23);
             cmbBasis.TabIndex = 0;
+            // 
+            // cmbSpecialty
+            // 
+            cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpecialty.FormattingEnabled = true;
+            cmbSpecialty.Location = new Point(6, 51);
+            cmbSpecialty.Name = "cmbSpecialty";
+            cmbSpecialty.Size = new Size(358, 23);
+            cmbSpecialty.TabIndex = 1;
             // 
             // Form2
             // 
@@ -247,5 +258,6 @@
         private ToolStripStatusLabel lblTotalCount;
         private GroupBox grpParams;
         private ComboBox cmbBasis;
+        private ComboBox cmbSpecialty;
     }
 }
