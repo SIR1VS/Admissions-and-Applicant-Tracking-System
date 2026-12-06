@@ -48,41 +48,41 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             grpParams = new GroupBox();
+            grpCommPlaces = new GroupBox();
+            numPlaces_150217 = new NumericUpDown();
+            numPlaces_150216 = new NumericUpDown();
+            lblComm_150217 = new Label();
+            lblComm_150216 = new Label();
+            lblComm_380201 = new Label();
+            numPlaces_380201 = new NumericUpDown();
+            numPlaces_090211 = new NumericUpDown();
+            lblComm_090211 = new Label();
+            grpBudgetPlaces = new GroupBox();
+            numBudgetPlaces = new NumericUpDown();
+            lblBudget_090211 = new Label();
+            lblMinScoreGeneral = new Label();
+            lblMinScoreQuota = new Label();
+            txtMinScoreGeneral = new TextBox();
+            txtMinScoreQuota = new TextBox();
+            btnClear = new Button();
+            btnRemoveRow = new Button();
+            btnGenerate = new Button();
             lblForm = new Label();
             lblSpecialty = new Label();
             lblBasis = new Label();
             cmbForm = new ComboBox();
             cmbSpecialty = new ComboBox();
             cmbBasis = new ComboBox();
-            btnGenerate = new Button();
-            btnRemoveRow = new Button();
-            btnClear = new Button();
-            txtMinScoreQuota = new TextBox();
-            txtMinScoreGeneral = new TextBox();
-            lblMinScoreQuota = new Label();
-            lblMinScoreGeneral = new Label();
-            grpBudgetPlaces = new GroupBox();
-            lblBudget_090211 = new Label();
-            numBudgetPlaces = new NumericUpDown();
-            grpCommPlaces = new GroupBox();
-            lblComm_090211 = new Label();
-            numPlaces_090211 = new NumericUpDown();
-            numPlaces_380201 = new NumericUpDown();
-            lblComm_380201 = new Label();
-            lblComm_150216 = new Label();
-            lblComm_150217 = new Label();
-            numPlaces_150216 = new NumericUpDown();
-            numPlaces_150217 = new NumericUpDown();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
+            grpCommPlaces.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150217).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150216).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_380201).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_090211).BeginInit();
             grpBudgetPlaces.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).BeginInit();
-            grpCommPlaces.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_090211).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_380201).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_150216).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_150217).BeginInit();
             SuspendLayout();
             // 
             // menuStrip
@@ -240,6 +240,177 @@
             grpParams.TabStop = false;
             grpParams.Text = "Параметры формирования списка";
             // 
+            // grpCommPlaces
+            // 
+            grpCommPlaces.Controls.Add(numPlaces_150217);
+            grpCommPlaces.Controls.Add(numPlaces_150216);
+            grpCommPlaces.Controls.Add(lblComm_150217);
+            grpCommPlaces.Controls.Add(lblComm_150216);
+            grpCommPlaces.Controls.Add(lblComm_380201);
+            grpCommPlaces.Controls.Add(numPlaces_380201);
+            grpCommPlaces.Controls.Add(numPlaces_090211);
+            grpCommPlaces.Controls.Add(lblComm_090211);
+            grpCommPlaces.Location = new Point(6, 286);
+            grpCommPlaces.Name = "grpCommPlaces";
+            grpCommPlaces.Size = new Size(358, 150);
+            grpCommPlaces.TabIndex = 30;
+            grpCommPlaces.TabStop = false;
+            grpCommPlaces.Text = "Количество платных мест:";
+            grpCommPlaces.Visible = false;
+            // 
+            // numPlaces_150217
+            // 
+            numPlaces_150217.Location = new Point(182, 112);
+            numPlaces_150217.Name = "numPlaces_150217";
+            numPlaces_150217.Size = new Size(170, 23);
+            numPlaces_150217.TabIndex = 7;
+            // 
+            // numPlaces_150216
+            // 
+            numPlaces_150216.Location = new Point(6, 112);
+            numPlaces_150216.Name = "numPlaces_150216";
+            numPlaces_150216.Size = new Size(170, 23);
+            numPlaces_150216.TabIndex = 6;
+            // 
+            // lblComm_150217
+            // 
+            lblComm_150217.AutoSize = true;
+            lblComm_150217.Location = new Point(182, 94);
+            lblComm_150217.Name = "lblComm_150217";
+            lblComm_150217.Size = new Size(52, 15);
+            lblComm_150217.TabIndex = 5;
+            lblComm_150217.Text = "15.02.17:";
+            // 
+            // lblComm_150216
+            // 
+            lblComm_150216.AutoSize = true;
+            lblComm_150216.Location = new Point(6, 94);
+            lblComm_150216.Name = "lblComm_150216";
+            lblComm_150216.Size = new Size(52, 15);
+            lblComm_150216.TabIndex = 4;
+            lblComm_150216.Text = "15.02.16:";
+            // 
+            // lblComm_380201
+            // 
+            lblComm_380201.AutoSize = true;
+            lblComm_380201.Location = new Point(182, 30);
+            lblComm_380201.Name = "lblComm_380201";
+            lblComm_380201.Size = new Size(52, 15);
+            lblComm_380201.TabIndex = 3;
+            lblComm_380201.Text = "38.02.01:";
+            // 
+            // numPlaces_380201
+            // 
+            numPlaces_380201.Location = new Point(182, 48);
+            numPlaces_380201.Name = "numPlaces_380201";
+            numPlaces_380201.Size = new Size(170, 23);
+            numPlaces_380201.TabIndex = 2;
+            // 
+            // numPlaces_090211
+            // 
+            numPlaces_090211.Location = new Point(6, 48);
+            numPlaces_090211.Name = "numPlaces_090211";
+            numPlaces_090211.Size = new Size(170, 23);
+            numPlaces_090211.TabIndex = 1;
+            // 
+            // lblComm_090211
+            // 
+            lblComm_090211.AutoSize = true;
+            lblComm_090211.Location = new Point(6, 30);
+            lblComm_090211.Name = "lblComm_090211";
+            lblComm_090211.Size = new Size(52, 15);
+            lblComm_090211.TabIndex = 0;
+            lblComm_090211.Text = "09.02.11:";
+            // 
+            // grpBudgetPlaces
+            // 
+            grpBudgetPlaces.Controls.Add(numBudgetPlaces);
+            grpBudgetPlaces.Controls.Add(lblBudget_090211);
+            grpBudgetPlaces.Location = new Point(6, 286);
+            grpBudgetPlaces.Name = "grpBudgetPlaces";
+            grpBudgetPlaces.Size = new Size(358, 77);
+            grpBudgetPlaces.TabIndex = 29;
+            grpBudgetPlaces.TabStop = false;
+            grpBudgetPlaces.Text = "Количество бюджетных мест";
+            // 
+            // numBudgetPlaces
+            // 
+            numBudgetPlaces.Location = new Point(6, 48);
+            numBudgetPlaces.Name = "numBudgetPlaces";
+            numBudgetPlaces.Size = new Size(170, 23);
+            numBudgetPlaces.TabIndex = 1;
+            // 
+            // lblBudget_090211
+            // 
+            lblBudget_090211.AutoSize = true;
+            lblBudget_090211.Location = new Point(6, 30);
+            lblBudget_090211.Name = "lblBudget_090211";
+            lblBudget_090211.Size = new Size(52, 15);
+            lblBudget_090211.TabIndex = 0;
+            lblBudget_090211.Text = "09.02.11:";
+            // 
+            // lblMinScoreGeneral
+            // 
+            lblMinScoreGeneral.AutoSize = true;
+            lblMinScoreGeneral.Location = new Point(188, 222);
+            lblMinScoreGeneral.Name = "lblMinScoreGeneral";
+            lblMinScoreGeneral.Size = new Size(118, 15);
+            lblMinScoreGeneral.TabIndex = 28;
+            lblMinScoreGeneral.Text = "Мин. балл (общий):";
+            // 
+            // lblMinScoreQuota
+            // 
+            lblMinScoreQuota.AutoSize = true;
+            lblMinScoreQuota.Location = new Point(6, 222);
+            lblMinScoreQuota.Name = "lblMinScoreQuota";
+            lblMinScoreQuota.Size = new Size(115, 15);
+            lblMinScoreQuota.TabIndex = 27;
+            lblMinScoreQuota.Text = "Мин. балл (льгота):";
+            // 
+            // txtMinScoreGeneral
+            // 
+            txtMinScoreGeneral.Location = new Point(188, 240);
+            txtMinScoreGeneral.Name = "txtMinScoreGeneral";
+            txtMinScoreGeneral.Size = new Size(176, 23);
+            txtMinScoreGeneral.TabIndex = 26;
+            // 
+            // txtMinScoreQuota
+            // 
+            txtMinScoreQuota.Location = new Point(6, 240);
+            txtMinScoreQuota.Name = "txtMinScoreQuota";
+            txtMinScoreQuota.Size = new Size(176, 23);
+            txtMinScoreQuota.TabIndex = 25;
+            // 
+            // btnClear
+            // 
+            btnClear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnClear.Location = new Point(188, 672);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(176, 35);
+            btnClear.TabIndex = 24;
+            btnClear.Text = "Очистить";
+            btnClear.UseVisualStyleBackColor = true;
+            // 
+            // btnRemoveRow
+            // 
+            btnRemoveRow.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnRemoveRow.Location = new Point(6, 672);
+            btnRemoveRow.Name = "btnRemoveRow";
+            btnRemoveRow.Size = new Size(176, 35);
+            btnRemoveRow.TabIndex = 9;
+            btnRemoveRow.Text = "Исключить строку";
+            btnRemoveRow.UseVisualStyleBackColor = true;
+            // 
+            // btnGenerate
+            // 
+            btnGenerate.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnGenerate.Location = new Point(0, 631);
+            btnGenerate.Name = "btnGenerate";
+            btnGenerate.Size = new Size(364, 35);
+            btnGenerate.TabIndex = 8;
+            btnGenerate.Text = "Сформировать список";
+            btnGenerate.UseVisualStyleBackColor = true;
+            // 
             // lblForm
             // 
             lblForm.AutoSize = true;
@@ -294,175 +465,6 @@
             cmbBasis.Size = new Size(358, 23);
             cmbBasis.TabIndex = 0;
             // 
-            // btnGenerate
-            // 
-            btnGenerate.Location = new Point(0, 631);
-            btnGenerate.Name = "btnGenerate";
-            btnGenerate.Size = new Size(364, 35);
-            btnGenerate.TabIndex = 8;
-            btnGenerate.Text = "Сформировать список";
-            btnGenerate.UseVisualStyleBackColor = true;
-            // 
-            // btnRemoveRow
-            // 
-            btnRemoveRow.Location = new Point(6, 672);
-            btnRemoveRow.Name = "btnRemoveRow";
-            btnRemoveRow.Size = new Size(176, 35);
-            btnRemoveRow.TabIndex = 9;
-            btnRemoveRow.Text = "Исключить строку";
-            btnRemoveRow.UseVisualStyleBackColor = true;
-            // 
-            // btnClear
-            // 
-            btnClear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnClear.Location = new Point(188, 672);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(176, 35);
-            btnClear.TabIndex = 24;
-            btnClear.Text = "Очистить";
-            btnClear.UseVisualStyleBackColor = true;
-            // 
-            // txtMinScoreQuota
-            // 
-            txtMinScoreQuota.Location = new Point(6, 240);
-            txtMinScoreQuota.Name = "txtMinScoreQuota";
-            txtMinScoreQuota.Size = new Size(176, 23);
-            txtMinScoreQuota.TabIndex = 25;
-            // 
-            // txtMinScoreGeneral
-            // 
-            txtMinScoreGeneral.Location = new Point(188, 240);
-            txtMinScoreGeneral.Name = "txtMinScoreGeneral";
-            txtMinScoreGeneral.Size = new Size(176, 23);
-            txtMinScoreGeneral.TabIndex = 26;
-            // 
-            // lblMinScoreQuota
-            // 
-            lblMinScoreQuota.AutoSize = true;
-            lblMinScoreQuota.Location = new Point(6, 222);
-            lblMinScoreQuota.Name = "lblMinScoreQuota";
-            lblMinScoreQuota.Size = new Size(115, 15);
-            lblMinScoreQuota.TabIndex = 27;
-            lblMinScoreQuota.Text = "Мин. балл (льгота):";
-            // 
-            // lblMinScoreGeneral
-            // 
-            lblMinScoreGeneral.AutoSize = true;
-            lblMinScoreGeneral.Location = new Point(188, 222);
-            lblMinScoreGeneral.Name = "lblMinScoreGeneral";
-            lblMinScoreGeneral.Size = new Size(118, 15);
-            lblMinScoreGeneral.TabIndex = 28;
-            lblMinScoreGeneral.Text = "Мин. балл (общий):";
-            // 
-            // grpBudgetPlaces
-            // 
-            grpBudgetPlaces.Controls.Add(numBudgetPlaces);
-            grpBudgetPlaces.Controls.Add(lblBudget_090211);
-            grpBudgetPlaces.Location = new Point(6, 286);
-            grpBudgetPlaces.Name = "grpBudgetPlaces";
-            grpBudgetPlaces.Size = new Size(358, 77);
-            grpBudgetPlaces.TabIndex = 29;
-            grpBudgetPlaces.TabStop = false;
-            grpBudgetPlaces.Text = "Количество бюджетных мест";
-            // 
-            // lblBudget_090211
-            // 
-            lblBudget_090211.AutoSize = true;
-            lblBudget_090211.Location = new Point(6, 30);
-            lblBudget_090211.Name = "lblBudget_090211";
-            lblBudget_090211.Size = new Size(52, 15);
-            lblBudget_090211.TabIndex = 0;
-            lblBudget_090211.Text = "09.02.11:";
-            // 
-            // numBudgetPlaces
-            // 
-            numBudgetPlaces.Location = new Point(6, 48);
-            numBudgetPlaces.Name = "numBudgetPlaces";
-            numBudgetPlaces.Size = new Size(170, 23);
-            numBudgetPlaces.TabIndex = 1;
-            // 
-            // grpCommPlaces
-            // 
-            grpCommPlaces.Controls.Add(numPlaces_150217);
-            grpCommPlaces.Controls.Add(numPlaces_150216);
-            grpCommPlaces.Controls.Add(lblComm_150217);
-            grpCommPlaces.Controls.Add(lblComm_150216);
-            grpCommPlaces.Controls.Add(lblComm_380201);
-            grpCommPlaces.Controls.Add(numPlaces_380201);
-            grpCommPlaces.Controls.Add(numPlaces_090211);
-            grpCommPlaces.Controls.Add(lblComm_090211);
-            grpCommPlaces.Location = new Point(6, 286);
-            grpCommPlaces.Name = "grpCommPlaces";
-            grpCommPlaces.Size = new Size(358, 150);
-            grpCommPlaces.TabIndex = 30;
-            grpCommPlaces.TabStop = false;
-            grpCommPlaces.Text = "Количество платных мест:";
-            grpCommPlaces.Visible = false;
-            // 
-            // lblComm_090211
-            // 
-            lblComm_090211.AutoSize = true;
-            lblComm_090211.Location = new Point(6, 30);
-            lblComm_090211.Name = "lblComm_090211";
-            lblComm_090211.Size = new Size(52, 15);
-            lblComm_090211.TabIndex = 0;
-            lblComm_090211.Text = "09.02.11:";
-            // 
-            // numPlaces_090211
-            // 
-            numPlaces_090211.Location = new Point(6, 48);
-            numPlaces_090211.Name = "numPlaces_090211";
-            numPlaces_090211.Size = new Size(170, 23);
-            numPlaces_090211.TabIndex = 1;
-            // 
-            // numPlaces_380201
-            // 
-            numPlaces_380201.Location = new Point(182, 48);
-            numPlaces_380201.Name = "numPlaces_380201";
-            numPlaces_380201.Size = new Size(170, 23);
-            numPlaces_380201.TabIndex = 2;
-            // 
-            // lblComm_380201
-            // 
-            lblComm_380201.AutoSize = true;
-            lblComm_380201.Location = new Point(182, 30);
-            lblComm_380201.Name = "lblComm_380201";
-            lblComm_380201.Size = new Size(52, 15);
-            lblComm_380201.TabIndex = 3;
-            lblComm_380201.Text = "38.02.01:";
-            // 
-            // lblComm_150216
-            // 
-            lblComm_150216.AutoSize = true;
-            lblComm_150216.Location = new Point(6, 94);
-            lblComm_150216.Name = "lblComm_150216";
-            lblComm_150216.Size = new Size(52, 15);
-            lblComm_150216.TabIndex = 4;
-            lblComm_150216.Text = "15.02.16:";
-            // 
-            // lblComm_150217
-            // 
-            lblComm_150217.AutoSize = true;
-            lblComm_150217.Location = new Point(182, 94);
-            lblComm_150217.Name = "lblComm_150217";
-            lblComm_150217.Size = new Size(52, 15);
-            lblComm_150217.TabIndex = 5;
-            lblComm_150217.Text = "15.02.17:";
-            // 
-            // numPlaces_150216
-            // 
-            numPlaces_150216.Location = new Point(6, 112);
-            numPlaces_150216.Name = "numPlaces_150216";
-            numPlaces_150216.Size = new Size(170, 23);
-            numPlaces_150216.TabIndex = 6;
-            // 
-            // numPlaces_150217
-            // 
-            numPlaces_150217.Location = new Point(182, 112);
-            numPlaces_150217.Name = "numPlaces_150217";
-            numPlaces_150217.Size = new Size(170, 23);
-            numPlaces_150217.TabIndex = 7;
-            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -480,15 +482,15 @@
             statusStrip.PerformLayout();
             grpParams.ResumeLayout(false);
             grpParams.PerformLayout();
+            grpCommPlaces.ResumeLayout(false);
+            grpCommPlaces.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150217).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_150216).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_380201).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numPlaces_090211).EndInit();
             grpBudgetPlaces.ResumeLayout(false);
             grpBudgetPlaces.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).EndInit();
-            grpCommPlaces.ResumeLayout(false);
-            grpCommPlaces.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_090211).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_380201).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_150216).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numPlaces_150217).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
