@@ -53,6 +53,7 @@
             cmbForm = new ComboBox();
             chkOnlyOriginal = new CheckBox();
             chkOnlyPaid = new CheckBox();
+            lblBasis = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -190,6 +191,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(lblBasis);
             grpParams.Controls.Add(chkOnlyPaid);
             grpParams.Controls.Add(chkOnlyOriginal);
             grpParams.Controls.Add(cmbForm);
@@ -207,7 +209,7 @@
             // 
             cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBasis.FormattingEnabled = true;
-            cmbBasis.Location = new Point(6, 22);
+            cmbBasis.Location = new Point(6, 48);
             cmbBasis.Name = "cmbBasis";
             cmbBasis.Size = new Size(358, 23);
             cmbBasis.TabIndex = 0;
@@ -216,7 +218,7 @@
             // 
             cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpecialty.FormattingEnabled = true;
-            cmbSpecialty.Location = new Point(6, 51);
+            cmbSpecialty.Location = new Point(6, 148);
             cmbSpecialty.Name = "cmbSpecialty";
             cmbSpecialty.Size = new Size(358, 23);
             cmbSpecialty.TabIndex = 1;
@@ -225,7 +227,7 @@
             // 
             cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbForm.FormattingEnabled = true;
-            cmbForm.Location = new Point(6, 80);
+            cmbForm.Location = new Point(6, 177);
             cmbForm.Name = "cmbForm";
             cmbForm.Size = new Size(358, 23);
             cmbForm.TabIndex = 2;
@@ -235,7 +237,7 @@
             chkOnlyOriginal.AutoSize = true;
             chkOnlyOriginal.Checked = true;
             chkOnlyOriginal.CheckState = CheckState.Checked;
-            chkOnlyOriginal.Location = new Point(6, 109);
+            chkOnlyOriginal.Location = new Point(6, 206);
             chkOnlyOriginal.Name = "chkOnlyOriginal";
             chkOnlyOriginal.Size = new Size(231, 19);
             chkOnlyOriginal.TabIndex = 3;
@@ -245,12 +247,21 @@
             // chkOnlyPaid
             // 
             chkOnlyPaid.AutoSize = true;
-            chkOnlyPaid.Location = new Point(6, 134);
+            chkOnlyPaid.Location = new Point(6, 231);
             chkOnlyPaid.Name = "chkOnlyPaid";
             chkOnlyPaid.Size = new Size(179, 19);
             chkOnlyPaid.TabIndex = 4;
             chkOnlyPaid.Text = "Только с внесённой платой";
             chkOnlyPaid.UseVisualStyleBackColor = true;
+            // 
+            // lblBasis
+            // 
+            lblBasis.AutoSize = true;
+            lblBasis.Location = new Point(6, 30);
+            lblBasis.Name = "lblBasis";
+            lblBasis.Size = new Size(107, 15);
+            lblBasis.TabIndex = 5;
+            lblBasis.Text = "Основа обучения:";
             // 
             // Form2
             // 
@@ -300,5 +311,6 @@
         private ComboBox cmbForm;
         private CheckBox chkOnlyOriginal;
         private CheckBox chkOnlyPaid;
+        private Label lblBasis;
     }
 }
