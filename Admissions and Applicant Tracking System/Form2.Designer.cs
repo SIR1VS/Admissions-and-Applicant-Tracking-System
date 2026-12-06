@@ -60,6 +60,7 @@
             txtMinScoreQuota = new TextBox();
             txtMinScoreGeneral = new TextBox();
             lblMinScoreQuota = new Label();
+            lblMinScoreGeneral = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -197,6 +198,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(lblMinScoreGeneral);
             grpParams.Controls.Add(lblMinScoreQuota);
             grpParams.Controls.Add(txtMinScoreGeneral);
             grpParams.Controls.Add(txtMinScoreQuota);
@@ -308,7 +310,7 @@
             // 
             // txtMinScoreGeneral
             // 
-            txtMinScoreGeneral.Location = new Point(188, 239);
+            txtMinScoreGeneral.Location = new Point(188, 240);
             txtMinScoreGeneral.Name = "txtMinScoreGeneral";
             txtMinScoreGeneral.Size = new Size(176, 23);
             txtMinScoreGeneral.TabIndex = 26;
@@ -321,6 +323,15 @@
             lblMinScoreQuota.Size = new Size(115, 15);
             lblMinScoreQuota.TabIndex = 27;
             lblMinScoreQuota.Text = "Мин. балл (льгота):";
+            // 
+            // lblMinScoreGeneral
+            // 
+            lblMinScoreGeneral.AutoSize = true;
+            lblMinScoreGeneral.Location = new Point(188, 222);
+            lblMinScoreGeneral.Name = "lblMinScoreGeneral";
+            lblMinScoreGeneral.Size = new Size(118, 15);
+            lblMinScoreGeneral.TabIndex = 28;
+            lblMinScoreGeneral.Text = "Мин. балл (общий):";
             // 
             // Form2
             // 
@@ -377,5 +388,6 @@
         private TextBox txtMinScoreQuota;
         private TextBox txtMinScoreGeneral;
         private Label lblMinScoreQuota;
+        private Label lblMinScoreGeneral;
     }
 }
