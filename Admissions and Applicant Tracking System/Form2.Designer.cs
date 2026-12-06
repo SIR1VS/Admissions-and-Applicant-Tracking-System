@@ -69,6 +69,7 @@
             cmbForm = new ComboBox();
             cmbSpecialty = new ComboBox();
             cmbBasis = new ComboBox();
+            grpPreview = new GroupBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -439,11 +440,22 @@
             cmbBasis.Size = new Size(358, 23);
             cmbBasis.TabIndex = 0;
             // 
+            // grpPreview
+            // 
+            grpPreview.Dock = DockStyle.Fill;
+            grpPreview.Location = new Point(370, 24);
+            grpPreview.Name = "grpPreview";
+            grpPreview.Size = new Size(814, 713);
+            grpPreview.TabIndex = 5;
+            grpPreview.TabStop = false;
+            grpPreview.Text = "Список рекомендованных к зачислению";
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1184, 761);
+            Controls.Add(grpPreview);
             Controls.Add(grpParams);
             Controls.Add(menuStrip);
             Controls.Add(statusStrip);
@@ -512,5 +524,6 @@
         private NumericUpDown numPlaces_150217;
         private NumericUpDown numPlaces_150216;
         private Label lblComm_150217;
+        private GroupBox grpPreview;
     }
 }
