@@ -59,6 +59,7 @@
             btnClear = new Button();
             txtMinScoreQuota = new TextBox();
             txtMinScoreGeneral = new TextBox();
+            lblMinScoreQuota = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -196,6 +197,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(lblMinScoreQuota);
             grpParams.Controls.Add(txtMinScoreGeneral);
             grpParams.Controls.Add(txtMinScoreQuota);
             grpParams.Controls.Add(btnClear);
@@ -299,17 +301,26 @@
             // 
             // txtMinScoreQuota
             // 
-            txtMinScoreQuota.Location = new Point(6, 205);
+            txtMinScoreQuota.Location = new Point(6, 240);
             txtMinScoreQuota.Name = "txtMinScoreQuota";
             txtMinScoreQuota.Size = new Size(176, 23);
             txtMinScoreQuota.TabIndex = 25;
             // 
             // txtMinScoreGeneral
             // 
-            txtMinScoreGeneral.Location = new Point(188, 205);
+            txtMinScoreGeneral.Location = new Point(188, 239);
             txtMinScoreGeneral.Name = "txtMinScoreGeneral";
             txtMinScoreGeneral.Size = new Size(176, 23);
             txtMinScoreGeneral.TabIndex = 26;
+            // 
+            // lblMinScoreQuota
+            // 
+            lblMinScoreQuota.AutoSize = true;
+            lblMinScoreQuota.Location = new Point(6, 222);
+            lblMinScoreQuota.Name = "lblMinScoreQuota";
+            lblMinScoreQuota.Size = new Size(115, 15);
+            lblMinScoreQuota.TabIndex = 27;
+            lblMinScoreQuota.Text = "Мин. балл (льгота):";
             // 
             // Form2
             // 
@@ -365,5 +376,6 @@
         private Button btnClear;
         private TextBox txtMinScoreQuota;
         private TextBox txtMinScoreGeneral;
+        private Label lblMinScoreQuota;
     }
 }
