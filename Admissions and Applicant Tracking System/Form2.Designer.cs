@@ -56,6 +56,7 @@
             cmbBasis = new ComboBox();
             btnGenerate = new Button();
             btnRemoveRow = new Button();
+            btnClear = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -193,6 +194,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(btnClear);
             grpParams.Controls.Add(btnRemoveRow);
             grpParams.Controls.Add(btnGenerate);
             grpParams.Controls.Add(lblForm);
@@ -267,7 +269,7 @@
             // 
             btnGenerate.Location = new Point(0, 631);
             btnGenerate.Name = "btnGenerate";
-            btnGenerate.Size = new Size(358, 35);
+            btnGenerate.Size = new Size(364, 35);
             btnGenerate.TabIndex = 8;
             btnGenerate.Text = "Сформировать список";
             btnGenerate.UseVisualStyleBackColor = true;
@@ -280,6 +282,16 @@
             btnRemoveRow.TabIndex = 9;
             btnRemoveRow.Text = "Исключить строку";
             btnRemoveRow.UseVisualStyleBackColor = true;
+            // 
+            // btnClear
+            // 
+            btnClear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnClear.Location = new Point(188, 672);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(176, 35);
+            btnClear.TabIndex = 24;
+            btnClear.Text = "Очистить";
+            btnClear.UseVisualStyleBackColor = true;
             // 
             // Form2
             // 
@@ -332,5 +344,6 @@
         private Label lblForm;
         private Button btnGenerate;
         private Button btnRemoveRow;
+        private Button btnClear;
     }
 }
