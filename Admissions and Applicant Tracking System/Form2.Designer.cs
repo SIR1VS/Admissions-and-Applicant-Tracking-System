@@ -396,6 +396,7 @@
             // 
             btnRemoveRow.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnRemoveRow.Enabled = false;
+            btnRemoveRow.ForeColor = Color.Red;
             btnRemoveRow.Location = new Point(6, 672);
             btnRemoveRow.Name = "btnRemoveRow";
             btnRemoveRow.Size = new Size(176, 35);
