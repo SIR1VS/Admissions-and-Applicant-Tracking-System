@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             menuStrip = new MenuStrip();
             menuFile = new ToolStripMenuItem();
             menuFileOpen = new ToolStripMenuItem();
@@ -73,11 +74,6 @@
             txtScore = new TextBox();
             mtxtSnils = new MaskedTextBox();
             grpTable = new GroupBox();
-            lblFilterSpec = new Label();
-            cmbFilter = new ComboBox();
-            btnSearch = new Button();
-            lblSearch = new Label();
-            txtSearch = new TextBox();
             dgvApplicants = new DataGridView();
             colNum = new DataGridViewTextBoxColumn();
             colCategory = new DataGridViewTextBoxColumn();
@@ -91,6 +87,11 @@
             colPaid = new DataGridViewTextBoxColumn();
             colSpec1 = new DataGridViewTextBoxColumn();
             colSpec2 = new DataGridViewTextBoxColumn();
+            lblFilterSpec = new Label();
+            cmbFilter = new ComboBox();
+            btnSearch = new Button();
+            lblSearch = new Label();
+            txtSearch = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
@@ -499,6 +500,116 @@
             grpTable.TabStop = false;
             grpTable.Text = "Рейтинговый список абитуриентов";
             // 
+            // dgvApplicants
+            // 
+            dgvApplicants.AllowUserToAddRows = false;
+            dgvApplicants.AllowUserToDeleteRows = false;
+            dgvApplicants.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvApplicants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvApplicants.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvApplicants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvApplicants.Columns.AddRange(new DataGridViewColumn[] { colNum, colCategory, colScore, colSnils, colForm, colBasis, colBaseEdu, colExtraEdu, colOriginal, colPaid, colSpec1, colSpec2 });
+            dgvApplicants.EnableHeadersVisualStyles = false;
+            dgvApplicants.Location = new Point(6, 77);
+            dgvApplicants.MultiSelect = false;
+            dgvApplicants.Name = "dgvApplicants";
+            dgvApplicants.ReadOnly = true;
+            dgvApplicants.RowHeadersVisible = false;
+            dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvApplicants.Size = new Size(802, 630);
+            dgvApplicants.TabIndex = 5;
+            // 
+            // colNum
+            // 
+            colNum.HeaderText = "№ п/п";
+            colNum.Name = "colNum";
+            colNum.ReadOnly = true;
+            colNum.Width = 63;
+            // 
+            // colCategory
+            // 
+            colCategory.HeaderText = "Категория абитуриента";
+            colCategory.Name = "colCategory";
+            colCategory.ReadOnly = true;
+            colCategory.Width = 152;
+            // 
+            // colScore
+            // 
+            colScore.HeaderText = "Средний балл аттестата";
+            colScore.Name = "colScore";
+            colScore.ReadOnly = true;
+            colScore.Width = 152;
+            // 
+            // colSnils
+            // 
+            colSnils.HeaderText = "СНИЛС абитуриента";
+            colSnils.Name = "colSnils";
+            colSnils.ReadOnly = true;
+            colSnils.Width = 135;
+            // 
+            // colForm
+            // 
+            colForm.HeaderText = "Форма обучения";
+            colForm.Name = "colForm";
+            colForm.ReadOnly = true;
+            colForm.Width = 119;
+            // 
+            // colBasis
+            // 
+            colBasis.HeaderText = "Основа обучения";
+            colBasis.Name = "colBasis";
+            colBasis.ReadOnly = true;
+            colBasis.Width = 122;
+            // 
+            // colBaseEdu
+            // 
+            colBaseEdu.HeaderText = "Базовое образование";
+            colBaseEdu.Name = "colBaseEdu";
+            colBaseEdu.ReadOnly = true;
+            colBaseEdu.Width = 144;
+            // 
+            // colExtraEdu
+            // 
+            colExtraEdu.HeaderText = "Дополнительное образование";
+            colExtraEdu.Name = "colExtraEdu";
+            colExtraEdu.ReadOnly = true;
+            colExtraEdu.Width = 190;
+            // 
+            // colOriginal
+            // 
+            colOriginal.HeaderText = "Оригинал в личном деле";
+            colOriginal.Name = "colOriginal";
+            colOriginal.ReadOnly = true;
+            colOriginal.Width = 137;
+            // 
+            // colPaid
+            // 
+            colPaid.HeaderText = "Внесена плата за обучение";
+            colPaid.Name = "colPaid";
+            colPaid.ReadOnly = true;
+            colPaid.Width = 121;
+            // 
+            // colSpec1
+            // 
+            colSpec1.HeaderText = "Специальность №1 в заявлении";
+            colSpec1.Name = "colSpec1";
+            colSpec1.ReadOnly = true;
+            colSpec1.Width = 144;
+            // 
+            // colSpec2
+            // 
+            colSpec2.HeaderText = "Специальность №2 в заявлении";
+            colSpec2.Name = "colSpec2";
+            colSpec2.ReadOnly = true;
+            colSpec2.Width = 144;
+            // 
             // lblFilterSpec
             // 
             lblFilterSpec.AutoSize = true;
@@ -542,107 +653,6 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(160, 23);
             txtSearch.TabIndex = 0;
-            // 
-            // dgvApplicants
-            // 
-            dgvApplicants.AllowUserToAddRows = false;
-            dgvApplicants.AllowUserToDeleteRows = false;
-            dgvApplicants.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvApplicants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dgvApplicants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvApplicants.Columns.AddRange(new DataGridViewColumn[] { colNum, colCategory, colScore, colSnils, colForm, colBasis, colBaseEdu, colExtraEdu, colOriginal, colPaid, colSpec1, colSpec2 });
-            dgvApplicants.Location = new Point(6, 77);
-            dgvApplicants.MultiSelect = false;
-            dgvApplicants.Name = "dgvApplicants";
-            dgvApplicants.ReadOnly = true;
-            dgvApplicants.RowHeadersVisible = false;
-            dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvApplicants.Size = new Size(802, 630);
-            dgvApplicants.TabIndex = 5;
-            // 
-            // colNum
-            // 
-            colNum.HeaderText = "№ п/п";
-            colNum.Name = "colNum";
-            colNum.ReadOnly = true;
-            colNum.Width = 62;
-            // 
-            // colCategory
-            // 
-            colCategory.HeaderText = "Категория абитуриента";
-            colCategory.Name = "colCategory";
-            colCategory.ReadOnly = true;
-            colCategory.Width = 146;
-            // 
-            // colScore
-            // 
-            colScore.HeaderText = "Средний балл аттестата";
-            colScore.Name = "colScore";
-            colScore.ReadOnly = true;
-            colScore.Width = 104;
-            // 
-            // colSnils
-            // 
-            colSnils.HeaderText = "СНИЛС абитуриента";
-            colSnils.Name = "colSnils";
-            colSnils.ReadOnly = true;
-            colSnils.Width = 133;
-            // 
-            // colForm
-            // 
-            colForm.HeaderText = "Форма обучения";
-            colForm.Name = "colForm";
-            colForm.ReadOnly = true;
-            colForm.Width = 115;
-            // 
-            // colBasis
-            // 
-            colBasis.HeaderText = "Основа обучения";
-            colBasis.Name = "colBasis";
-            colBasis.ReadOnly = true;
-            colBasis.Width = 118;
-            // 
-            // colBaseEdu
-            // 
-            colBaseEdu.HeaderText = "Базовое образование";
-            colBaseEdu.Name = "colBaseEdu";
-            colBaseEdu.ReadOnly = true;
-            colBaseEdu.Width = 137;
-            // 
-            // colExtraEdu
-            // 
-            colExtraEdu.HeaderText = "Дополнительное образование";
-            colExtraEdu.Name = "colExtraEdu";
-            colExtraEdu.ReadOnly = true;
-            colExtraEdu.Width = 182;
-            // 
-            // colOriginal
-            // 
-            colOriginal.HeaderText = "Оригинал в личном деле";
-            colOriginal.Name = "colOriginal";
-            colOriginal.ReadOnly = true;
-            colOriginal.Width = 88;
-            // 
-            // colPaid
-            // 
-            colPaid.HeaderText = "Внесена плата за обучение";
-            colPaid.Name = "colPaid";
-            colPaid.ReadOnly = true;
-            colPaid.Width = 105;
-            // 
-            // colSpec1
-            // 
-            colSpec1.HeaderText = "Специальность №1 в заявлении";
-            colSpec1.Name = "colSpec1";
-            colSpec1.ReadOnly = true;
-            colSpec1.Width = 138;
-            // 
-            // colSpec2
-            // 
-            colSpec2.HeaderText = "Специальность №2 в заявлении";
-            colSpec2.Name = "colSpec2";
-            colSpec2.ReadOnly = true;
-            colSpec2.Width = 138;
             // 
             // Form1
             // 
