@@ -51,6 +51,7 @@
             cmbBasis = new ComboBox();
             cmbSpecialty = new ComboBox();
             cmbForm = new ComboBox();
+            chkOnlyOriginal = new CheckBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -188,6 +189,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(chkOnlyOriginal);
             grpParams.Controls.Add(cmbForm);
             grpParams.Controls.Add(cmbSpecialty);
             grpParams.Controls.Add(cmbBasis);
@@ -226,6 +228,18 @@
             cmbForm.Size = new Size(358, 23);
             cmbForm.TabIndex = 2;
             // 
+            // chkOnlyOriginal
+            // 
+            chkOnlyOriginal.AutoSize = true;
+            chkOnlyOriginal.Checked = true;
+            chkOnlyOriginal.CheckState = CheckState.Checked;
+            chkOnlyOriginal.Location = new Point(6, 109);
+            chkOnlyOriginal.Name = "chkOnlyOriginal";
+            chkOnlyOriginal.Size = new Size(231, 19);
+            chkOnlyOriginal.TabIndex = 3;
+            chkOnlyOriginal.Text = "Только с оригиналом в личном деле";
+            chkOnlyOriginal.UseVisualStyleBackColor = true;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -242,6 +256,7 @@
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
             grpParams.ResumeLayout(false);
+            grpParams.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -271,5 +286,6 @@
         private ComboBox cmbBasis;
         private ComboBox cmbSpecialty;
         private ComboBox cmbForm;
+        private CheckBox chkOnlyOriginal;
     }
 }
