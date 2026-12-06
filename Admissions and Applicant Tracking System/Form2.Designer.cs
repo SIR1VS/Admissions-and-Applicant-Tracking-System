@@ -384,6 +384,7 @@
             // btnClear
             // 
             btnClear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnClear.Enabled = false;
             btnClear.Location = new Point(188, 672);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(176, 35);
@@ -394,6 +395,7 @@
             // btnRemoveRow
             // 
             btnRemoveRow.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnRemoveRow.Enabled = false;
             btnRemoveRow.Location = new Point(6, 672);
             btnRemoveRow.Name = "btnRemoveRow";
             btnRemoveRow.Size = new Size(176, 35);
