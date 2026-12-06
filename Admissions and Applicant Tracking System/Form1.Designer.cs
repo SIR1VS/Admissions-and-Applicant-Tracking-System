@@ -78,10 +78,24 @@
             btnSearch = new Button();
             lblSearch = new Label();
             txtSearch = new TextBox();
+            dgvApplicants = new DataGridView();
+            colNum = new DataGridViewTextBoxColumn();
+            colCategory = new DataGridViewTextBoxColumn();
+            colScore = new DataGridViewTextBoxColumn();
+            colSnils = new DataGridViewTextBoxColumn();
+            colForm = new DataGridViewTextBoxColumn();
+            colBasis = new DataGridViewTextBoxColumn();
+            colBaseEdu = new DataGridViewTextBoxColumn();
+            colExtraEdu = new DataGridViewTextBoxColumn();
+            colOriginal = new DataGridViewTextBoxColumn();
+            colPaid = new DataGridViewTextBoxColumn();
+            colSpec1 = new DataGridViewTextBoxColumn();
+            colSpec2 = new DataGridViewTextBoxColumn();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpCard.SuspendLayout();
             grpTable.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvApplicants).BeginInit();
             SuspendLayout();
             // 
             // menuStrip
@@ -471,6 +485,7 @@
             // 
             // grpTable
             // 
+            grpTable.Controls.Add(dgvApplicants);
             grpTable.Controls.Add(lblFilterSpec);
             grpTable.Controls.Add(cmbFilter);
             grpTable.Controls.Add(btnSearch);
@@ -528,6 +543,107 @@
             txtSearch.Size = new Size(160, 23);
             txtSearch.TabIndex = 0;
             // 
+            // dgvApplicants
+            // 
+            dgvApplicants.AllowUserToAddRows = false;
+            dgvApplicants.AllowUserToDeleteRows = false;
+            dgvApplicants.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvApplicants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvApplicants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvApplicants.Columns.AddRange(new DataGridViewColumn[] { colNum, colCategory, colScore, colSnils, colForm, colBasis, colBaseEdu, colExtraEdu, colOriginal, colPaid, colSpec1, colSpec2 });
+            dgvApplicants.Location = new Point(6, 77);
+            dgvApplicants.MultiSelect = false;
+            dgvApplicants.Name = "dgvApplicants";
+            dgvApplicants.ReadOnly = true;
+            dgvApplicants.RowHeadersVisible = false;
+            dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvApplicants.Size = new Size(802, 630);
+            dgvApplicants.TabIndex = 5;
+            // 
+            // colNum
+            // 
+            colNum.HeaderText = "№ п/п";
+            colNum.Name = "colNum";
+            colNum.ReadOnly = true;
+            colNum.Width = 62;
+            // 
+            // colCategory
+            // 
+            colCategory.HeaderText = "Категория абитуриента";
+            colCategory.Name = "colCategory";
+            colCategory.ReadOnly = true;
+            colCategory.Width = 146;
+            // 
+            // colScore
+            // 
+            colScore.HeaderText = "Средний балл аттестата";
+            colScore.Name = "colScore";
+            colScore.ReadOnly = true;
+            colScore.Width = 104;
+            // 
+            // colSnils
+            // 
+            colSnils.HeaderText = "СНИЛС абитуриента";
+            colSnils.Name = "colSnils";
+            colSnils.ReadOnly = true;
+            colSnils.Width = 133;
+            // 
+            // colForm
+            // 
+            colForm.HeaderText = "Форма обучения";
+            colForm.Name = "colForm";
+            colForm.ReadOnly = true;
+            colForm.Width = 115;
+            // 
+            // colBasis
+            // 
+            colBasis.HeaderText = "Основа обучения";
+            colBasis.Name = "colBasis";
+            colBasis.ReadOnly = true;
+            colBasis.Width = 118;
+            // 
+            // colBaseEdu
+            // 
+            colBaseEdu.HeaderText = "Базовое образование";
+            colBaseEdu.Name = "colBaseEdu";
+            colBaseEdu.ReadOnly = true;
+            colBaseEdu.Width = 137;
+            // 
+            // colExtraEdu
+            // 
+            colExtraEdu.HeaderText = "Дополнительное образование";
+            colExtraEdu.Name = "colExtraEdu";
+            colExtraEdu.ReadOnly = true;
+            colExtraEdu.Width = 182;
+            // 
+            // colOriginal
+            // 
+            colOriginal.HeaderText = "Оригинал в личном деле";
+            colOriginal.Name = "colOriginal";
+            colOriginal.ReadOnly = true;
+            colOriginal.Width = 88;
+            // 
+            // colPaid
+            // 
+            colPaid.HeaderText = "Внесена плата за обучение";
+            colPaid.Name = "colPaid";
+            colPaid.ReadOnly = true;
+            colPaid.Width = 105;
+            // 
+            // colSpec1
+            // 
+            colSpec1.HeaderText = "Специальность №1 в заявлении";
+            colSpec1.Name = "colSpec1";
+            colSpec1.ReadOnly = true;
+            colSpec1.Width = 138;
+            // 
+            // colSpec2
+            // 
+            colSpec2.HeaderText = "Специальность №2 в заявлении";
+            colSpec2.Name = "colSpec2";
+            colSpec2.ReadOnly = true;
+            colSpec2.Width = 138;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
@@ -549,6 +665,7 @@
             grpCard.PerformLayout();
             grpTable.ResumeLayout(false);
             grpTable.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvApplicants).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -605,5 +722,18 @@
         private Button btnSearch;
         private ComboBox cmbFilter;
         private Label lblFilterSpec;
+        private DataGridView dgvApplicants;
+        private DataGridViewTextBoxColumn colNum;
+        private DataGridViewTextBoxColumn colCategory;
+        private DataGridViewTextBoxColumn colScore;
+        private DataGridViewTextBoxColumn colSnils;
+        private DataGridViewTextBoxColumn colForm;
+        private DataGridViewTextBoxColumn colBasis;
+        private DataGridViewTextBoxColumn colBaseEdu;
+        private DataGridViewTextBoxColumn colExtraEdu;
+        private DataGridViewTextBoxColumn colOriginal;
+        private DataGridViewTextBoxColumn colPaid;
+        private DataGridViewTextBoxColumn colSpec1;
+        private DataGridViewTextBoxColumn colSpec2;
     }
 }
