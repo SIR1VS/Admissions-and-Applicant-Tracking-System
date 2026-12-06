@@ -48,14 +48,12 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             grpParams = new GroupBox();
-            cmbBasis = new ComboBox();
-            cmbSpecialty = new ComboBox();
-            cmbForm = new ComboBox();
-            chkOnlyOriginal = new CheckBox();
-            chkOnlyPaid = new CheckBox();
-            lblBasis = new Label();
-            lblSpecialty = new Label();
             lblForm = new Label();
+            lblSpecialty = new Label();
+            lblBasis = new Label();
+            cmbForm = new ComboBox();
+            cmbSpecialty = new ComboBox();
+            cmbBasis = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -196,8 +194,6 @@
             grpParams.Controls.Add(lblForm);
             grpParams.Controls.Add(lblSpecialty);
             grpParams.Controls.Add(lblBasis);
-            grpParams.Controls.Add(chkOnlyPaid);
-            grpParams.Controls.Add(chkOnlyOriginal);
             grpParams.Controls.Add(cmbForm);
             grpParams.Controls.Add(cmbSpecialty);
             grpParams.Controls.Add(cmbBasis);
@@ -209,63 +205,14 @@
             grpParams.TabStop = false;
             grpParams.Text = "Параметры формирования списка";
             // 
-            // cmbBasis
+            // lblForm
             // 
-            cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbBasis.FormattingEnabled = true;
-            cmbBasis.Location = new Point(6, 48);
-            cmbBasis.Name = "cmbBasis";
-            cmbBasis.Size = new Size(358, 23);
-            cmbBasis.TabIndex = 0;
-            // 
-            // cmbSpecialty
-            // 
-            cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbSpecialty.FormattingEnabled = true;
-            cmbSpecialty.Location = new Point(6, 112);
-            cmbSpecialty.Name = "cmbSpecialty";
-            cmbSpecialty.Size = new Size(358, 23);
-            cmbSpecialty.TabIndex = 1;
-            // 
-            // cmbForm
-            // 
-            cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbForm.FormattingEnabled = true;
-            cmbForm.Location = new Point(6, 176);
-            cmbForm.Name = "cmbForm";
-            cmbForm.Size = new Size(358, 23);
-            cmbForm.TabIndex = 2;
-            // 
-            // chkOnlyOriginal
-            // 
-            chkOnlyOriginal.AutoSize = true;
-            chkOnlyOriginal.Checked = true;
-            chkOnlyOriginal.CheckState = CheckState.Checked;
-            chkOnlyOriginal.Location = new Point(6, 223);
-            chkOnlyOriginal.Name = "chkOnlyOriginal";
-            chkOnlyOriginal.Size = new Size(231, 19);
-            chkOnlyOriginal.TabIndex = 3;
-            chkOnlyOriginal.Text = "Только с оригиналом в личном деле";
-            chkOnlyOriginal.UseVisualStyleBackColor = true;
-            // 
-            // chkOnlyPaid
-            // 
-            chkOnlyPaid.AutoSize = true;
-            chkOnlyPaid.Location = new Point(6, 248);
-            chkOnlyPaid.Name = "chkOnlyPaid";
-            chkOnlyPaid.Size = new Size(179, 19);
-            chkOnlyPaid.TabIndex = 4;
-            chkOnlyPaid.Text = "Только с внесённой платой";
-            chkOnlyPaid.UseVisualStyleBackColor = true;
-            // 
-            // lblBasis
-            // 
-            lblBasis.AutoSize = true;
-            lblBasis.Location = new Point(6, 30);
-            lblBasis.Name = "lblBasis";
-            lblBasis.Size = new Size(107, 15);
-            lblBasis.TabIndex = 5;
-            lblBasis.Text = "Основа обучения:";
+            lblForm.AutoSize = true;
+            lblForm.Location = new Point(6, 158);
+            lblForm.Name = "lblForm";
+            lblForm.Size = new Size(104, 15);
+            lblForm.TabIndex = 7;
+            lblForm.Text = "Форма обучения:";
             // 
             // lblSpecialty
             // 
@@ -276,14 +223,41 @@
             lblSpecialty.TabIndex = 6;
             lblSpecialty.Text = "Специальность:";
             // 
-            // lblForm
+            // lblBasis
             // 
-            lblForm.AutoSize = true;
-            lblForm.Location = new Point(6, 158);
-            lblForm.Name = "lblForm";
-            lblForm.Size = new Size(104, 15);
-            lblForm.TabIndex = 7;
-            lblForm.Text = "Форма обучения:";
+            lblBasis.AutoSize = true;
+            lblBasis.Location = new Point(6, 30);
+            lblBasis.Name = "lblBasis";
+            lblBasis.Size = new Size(107, 15);
+            lblBasis.TabIndex = 5;
+            lblBasis.Text = "Основа обучения:";
+            // 
+            // cmbForm
+            // 
+            cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbForm.FormattingEnabled = true;
+            cmbForm.Location = new Point(6, 176);
+            cmbForm.Name = "cmbForm";
+            cmbForm.Size = new Size(358, 23);
+            cmbForm.TabIndex = 2;
+            // 
+            // cmbSpecialty
+            // 
+            cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSpecialty.FormattingEnabled = true;
+            cmbSpecialty.Location = new Point(6, 112);
+            cmbSpecialty.Name = "cmbSpecialty";
+            cmbSpecialty.Size = new Size(358, 23);
+            cmbSpecialty.TabIndex = 1;
+            // 
+            // cmbBasis
+            // 
+            cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBasis.FormattingEnabled = true;
+            cmbBasis.Location = new Point(6, 48);
+            cmbBasis.Name = "cmbBasis";
+            cmbBasis.Size = new Size(358, 23);
+            cmbBasis.TabIndex = 0;
             // 
             // Form2
             // 
@@ -331,8 +305,6 @@
         private ComboBox cmbBasis;
         private ComboBox cmbSpecialty;
         private ComboBox cmbForm;
-        private CheckBox chkOnlyOriginal;
-        private CheckBox chkOnlyPaid;
         private Label lblBasis;
         private Label lblSpecialty;
         private Label lblForm;
