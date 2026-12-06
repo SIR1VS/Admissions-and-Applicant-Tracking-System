@@ -47,6 +47,7 @@
             statusStrip = new StatusStrip();
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
+            grpParams = new GroupBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
@@ -181,11 +182,22 @@
             lblTotalCount.Size = new Size(133, 19);
             lblTotalCount.Text = "Всего абитуриентов: 0";
             // 
+            // grpParams
+            // 
+            grpParams.Dock = DockStyle.Left;
+            grpParams.Location = new Point(0, 24);
+            grpParams.Name = "grpParams";
+            grpParams.Size = new Size(370, 713);
+            grpParams.TabIndex = 4;
+            grpParams.TabStop = false;
+            grpParams.Text = "Параметры формирования списка";
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1184, 761);
+            Controls.Add(grpParams);
             Controls.Add(menuStrip);
             Controls.Add(statusStrip);
             MaximumSize = new Size(1200, 800);
@@ -220,5 +232,6 @@
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblFilePath;
         private ToolStripStatusLabel lblTotalCount;
+        private GroupBox grpParams;
     }
 }
