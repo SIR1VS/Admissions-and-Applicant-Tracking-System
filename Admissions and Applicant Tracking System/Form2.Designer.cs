@@ -48,8 +48,10 @@
             lblFilePath = new ToolStripStatusLabel();
             lblTotalCount = new ToolStripStatusLabel();
             grpParams = new GroupBox();
+            cmbBasis = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
+            grpParams.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip
@@ -184,6 +186,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(cmbBasis);
             grpParams.Dock = DockStyle.Left;
             grpParams.Location = new Point(0, 24);
             grpParams.Name = "grpParams";
@@ -191,6 +194,15 @@
             grpParams.TabIndex = 4;
             grpParams.TabStop = false;
             grpParams.Text = "Параметры формирования списка";
+            // 
+            // cmbBasis
+            // 
+            cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBasis.FormattingEnabled = true;
+            cmbBasis.Location = new Point(6, 22);
+            cmbBasis.Name = "cmbBasis";
+            cmbBasis.Size = new Size(358, 23);
+            cmbBasis.TabIndex = 0;
             // 
             // Form2
             // 
@@ -207,6 +219,7 @@
             menuStrip.PerformLayout();
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
+            grpParams.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -233,5 +246,6 @@
         private ToolStripStatusLabel lblFilePath;
         private ToolStripStatusLabel lblTotalCount;
         private GroupBox grpParams;
+        private ComboBox cmbBasis;
     }
 }
