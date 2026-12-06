@@ -38,10 +38,6 @@
             menuLists = new ToolStripMenuItem();
             menuListsGeneral = new ToolStripMenuItem();
             menuListsRecommended = new ToolStripMenuItem();
-            menuHelp = new ToolStripMenuItem();
-            menuHelpGuide = new ToolStripMenuItem();
-            menuHelpSeparator = new ToolStripSeparator();
-            menuHelpAbout = new ToolStripMenuItem();
             openFileDialog = new OpenFileDialog();
             saveFileDialog = new SaveFileDialog();
             statusStrip = new StatusStrip();
@@ -87,7 +83,7 @@
             // 
             // menuStrip
             // 
-            menuStrip.Items.AddRange(new ToolStripItem[] { menuFile, menuLists, menuHelp });
+            menuStrip.Items.AddRange(new ToolStripItem[] { menuFile, menuLists });
             menuStrip.Location = new Point(0, 0);
             menuStrip.Name = "menuStrip";
             menuStrip.Size = new Size(1184, 24);
@@ -154,31 +150,6 @@
             menuListsRecommended.ShortcutKeys = Keys.Control | Keys.D2;
             menuListsRecommended.Size = new Size(305, 22);
             menuListsRecommended.Text = "&Рекомендованные к зачислению...";
-            // 
-            // menuHelp
-            // 
-            menuHelp.DropDownItems.AddRange(new ToolStripItem[] { menuHelpGuide, menuHelpSeparator, menuHelpAbout });
-            menuHelp.Name = "menuHelp";
-            menuHelp.Size = new Size(65, 20);
-            menuHelp.Text = "&Справка";
-            // 
-            // menuHelpGuide
-            // 
-            menuHelpGuide.Name = "menuHelpGuide";
-            menuHelpGuide.ShortcutKeys = Keys.F1;
-            menuHelpGuide.Size = new Size(162, 22);
-            menuHelpGuide.Text = "&Руководство";
-            // 
-            // menuHelpSeparator
-            // 
-            menuHelpSeparator.Name = "menuHelpSeparator";
-            menuHelpSeparator.Size = new Size(159, 6);
-            // 
-            // menuHelpAbout
-            // 
-            menuHelpAbout.Name = "menuHelpAbout";
-            menuHelpAbout.Size = new Size(162, 22);
-            menuHelpAbout.Text = "&О программе...";
             // 
             // openFileDialog
             // 
@@ -510,10 +481,6 @@
         private ToolStripMenuItem menuLists;
         private ToolStripMenuItem menuListsGeneral;
         private ToolStripMenuItem menuListsRecommended;
-        private ToolStripMenuItem menuHelp;
-        private ToolStripMenuItem menuHelpGuide;
-        private ToolStripSeparator menuHelpSeparator;
-        private ToolStripMenuItem menuHelpAbout;
         private OpenFileDialog openFileDialog;
         private SaveFileDialog saveFileDialog;
         private StatusStrip statusStrip;
