@@ -50,6 +50,7 @@
             grpParams = new GroupBox();
             cmbBasis = new ComboBox();
             cmbSpecialty = new ComboBox();
+            cmbForm = new ComboBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -187,6 +188,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(cmbForm);
             grpParams.Controls.Add(cmbSpecialty);
             grpParams.Controls.Add(cmbBasis);
             grpParams.Dock = DockStyle.Left;
@@ -214,6 +216,15 @@
             cmbSpecialty.Name = "cmbSpecialty";
             cmbSpecialty.Size = new Size(358, 23);
             cmbSpecialty.TabIndex = 1;
+            // 
+            // cmbForm
+            // 
+            cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbForm.FormattingEnabled = true;
+            cmbForm.Location = new Point(6, 80);
+            cmbForm.Name = "cmbForm";
+            cmbForm.Size = new Size(358, 23);
+            cmbForm.TabIndex = 2;
             // 
             // Form2
             // 
@@ -259,5 +270,6 @@
         private GroupBox grpParams;
         private ComboBox cmbBasis;
         private ComboBox cmbSpecialty;
+        private ComboBox cmbForm;
     }
 }
