@@ -54,6 +54,7 @@
             chkOnlyOriginal = new CheckBox();
             chkOnlyPaid = new CheckBox();
             lblBasis = new Label();
+            lblSpecialty = new Label();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -191,6 +192,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(lblSpecialty);
             grpParams.Controls.Add(lblBasis);
             grpParams.Controls.Add(chkOnlyPaid);
             grpParams.Controls.Add(chkOnlyOriginal);
@@ -218,7 +220,7 @@
             // 
             cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpecialty.FormattingEnabled = true;
-            cmbSpecialty.Location = new Point(6, 148);
+            cmbSpecialty.Location = new Point(6, 112);
             cmbSpecialty.Name = "cmbSpecialty";
             cmbSpecialty.Size = new Size(358, 23);
             cmbSpecialty.TabIndex = 1;
@@ -262,6 +264,15 @@
             lblBasis.Size = new Size(107, 15);
             lblBasis.TabIndex = 5;
             lblBasis.Text = "Основа обучения:";
+            // 
+            // lblSpecialty
+            // 
+            lblSpecialty.AutoSize = true;
+            lblSpecialty.Location = new Point(6, 94);
+            lblSpecialty.Name = "lblSpecialty";
+            lblSpecialty.Size = new Size(95, 15);
+            lblSpecialty.TabIndex = 6;
+            lblSpecialty.Text = "Специальность:";
             // 
             // Form2
             // 
@@ -312,5 +323,6 @@
         private CheckBox chkOnlyOriginal;
         private CheckBox chkOnlyPaid;
         private Label lblBasis;
+        private Label lblSpecialty;
     }
 }
