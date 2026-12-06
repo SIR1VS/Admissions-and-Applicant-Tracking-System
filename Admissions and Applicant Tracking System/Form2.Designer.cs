@@ -135,7 +135,7 @@
             menuLists.DropDownItems.AddRange(new ToolStripItem[] { menuListsGeneral, menuListsRecommended });
             menuLists.Name = "menuLists";
             menuLists.Size = new Size(60, 20);
-            menuLists.Text = "С&писки";
+            menuLists.Text = "&Списки";
             // 
             // menuListsGeneral
             // 
