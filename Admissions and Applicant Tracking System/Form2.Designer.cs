@@ -62,9 +62,13 @@
             lblMinScoreQuota = new Label();
             lblMinScoreGeneral = new Label();
             grpBudgetPlaces = new GroupBox();
+            lblBudget_090211 = new Label();
+            numBudgetPlaces = new NumericUpDown();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
+            grpBudgetPlaces.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).BeginInit();
             SuspendLayout();
             // 
             // menuStrip
@@ -337,12 +341,30 @@
             // 
             // grpBudgetPlaces
             // 
+            grpBudgetPlaces.Controls.Add(numBudgetPlaces);
+            grpBudgetPlaces.Controls.Add(lblBudget_090211);
             grpBudgetPlaces.Location = new Point(6, 286);
             grpBudgetPlaces.Name = "grpBudgetPlaces";
-            grpBudgetPlaces.Size = new Size(358, 100);
+            grpBudgetPlaces.Size = new Size(358, 77);
             grpBudgetPlaces.TabIndex = 29;
             grpBudgetPlaces.TabStop = false;
             grpBudgetPlaces.Text = "Количество бюджетных мест";
+            // 
+            // lblBudget_090211
+            // 
+            lblBudget_090211.AutoSize = true;
+            lblBudget_090211.Location = new Point(6, 30);
+            lblBudget_090211.Name = "lblBudget_090211";
+            lblBudget_090211.Size = new Size(52, 15);
+            lblBudget_090211.TabIndex = 0;
+            lblBudget_090211.Text = "09.02.11:";
+            // 
+            // numBudgetPlaces
+            // 
+            numBudgetPlaces.Location = new Point(6, 48);
+            numBudgetPlaces.Name = "numBudgetPlaces";
+            numBudgetPlaces.Size = new Size(170, 23);
+            numBudgetPlaces.TabIndex = 1;
             // 
             // Form2
             // 
@@ -361,6 +383,9 @@
             statusStrip.PerformLayout();
             grpParams.ResumeLayout(false);
             grpParams.PerformLayout();
+            grpBudgetPlaces.ResumeLayout(false);
+            grpBudgetPlaces.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numBudgetPlaces).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -401,5 +426,7 @@
         private Label lblMinScoreQuota;
         private Label lblMinScoreGeneral;
         private GroupBox grpBudgetPlaces;
+        private NumericUpDown numBudgetPlaces;
+        private Label lblBudget_090211;
     }
 }
