@@ -54,6 +54,7 @@
             cmbForm = new ComboBox();
             cmbSpecialty = new ComboBox();
             cmbBasis = new ComboBox();
+            btnGenerate = new Button();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -191,6 +192,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(btnGenerate);
             grpParams.Controls.Add(lblForm);
             grpParams.Controls.Add(lblSpecialty);
             grpParams.Controls.Add(lblBasis);
@@ -259,6 +261,15 @@
             cmbBasis.Size = new Size(358, 23);
             cmbBasis.TabIndex = 0;
             // 
+            // btnGenerate
+            // 
+            btnGenerate.Location = new Point(6, 600);
+            btnGenerate.Name = "btnGenerate";
+            btnGenerate.Size = new Size(358, 35);
+            btnGenerate.TabIndex = 8;
+            btnGenerate.Text = "Сформировать список";
+            btnGenerate.UseVisualStyleBackColor = true;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -308,5 +319,6 @@
         private Label lblBasis;
         private Label lblSpecialty;
         private Label lblForm;
+        private Button btnGenerate;
     }
 }
