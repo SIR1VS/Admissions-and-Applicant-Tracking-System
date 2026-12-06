@@ -64,6 +64,7 @@
             grpBudgetPlaces = new GroupBox();
             lblBudget_090211 = new Label();
             numBudgetPlaces = new NumericUpDown();
+            grpCommPlaces = new GroupBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -203,6 +204,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(grpCommPlaces);
             grpParams.Controls.Add(grpBudgetPlaces);
             grpParams.Controls.Add(lblMinScoreGeneral);
             grpParams.Controls.Add(lblMinScoreQuota);
@@ -366,6 +368,15 @@
             numBudgetPlaces.Size = new Size(170, 23);
             numBudgetPlaces.TabIndex = 1;
             // 
+            // grpCommPlaces
+            // 
+            grpCommPlaces.Location = new Point(6, 369);
+            grpCommPlaces.Name = "grpCommPlaces";
+            grpCommPlaces.Size = new Size(358, 100);
+            grpCommPlaces.TabIndex = 30;
+            grpCommPlaces.TabStop = false;
+            grpCommPlaces.Text = "Количество платных мест:";
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -428,5 +439,6 @@
         private GroupBox grpBudgetPlaces;
         private NumericUpDown numBudgetPlaces;
         private Label lblBudget_090211;
+        private GroupBox grpCommPlaces;
     }
 }
