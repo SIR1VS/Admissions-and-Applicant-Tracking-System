@@ -58,6 +58,7 @@
             btnRemoveRow = new Button();
             btnClear = new Button();
             txtMinScoreQuota = new TextBox();
+            txtMinScoreGeneral = new TextBox();
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             grpParams.SuspendLayout();
@@ -195,6 +196,7 @@
             // 
             // grpParams
             // 
+            grpParams.Controls.Add(txtMinScoreGeneral);
             grpParams.Controls.Add(txtMinScoreQuota);
             grpParams.Controls.Add(btnClear);
             grpParams.Controls.Add(btnRemoveRow);
@@ -302,6 +304,13 @@
             txtMinScoreQuota.Size = new Size(176, 23);
             txtMinScoreQuota.TabIndex = 25;
             // 
+            // txtMinScoreGeneral
+            // 
+            txtMinScoreGeneral.Location = new Point(188, 205);
+            txtMinScoreGeneral.Name = "txtMinScoreGeneral";
+            txtMinScoreGeneral.Size = new Size(176, 23);
+            txtMinScoreGeneral.TabIndex = 26;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -355,5 +364,6 @@
         private Button btnRemoveRow;
         private Button btnClear;
         private TextBox txtMinScoreQuota;
+        private TextBox txtMinScoreGeneral;
     }
 }
