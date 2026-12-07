@@ -227,7 +227,7 @@
             grpCommPlaces.Controls.Add(lblComm_090211);
             grpCommPlaces.Location = new Point(6, 286);
             grpCommPlaces.Name = "grpCommPlaces";
-            grpCommPlaces.Size = new Size(358, 150);
+            grpCommPlaces.Size = new Size(358, 141);
             grpCommPlaces.TabIndex = 30;
             grpCommPlaces.TabStop = false;
             grpCommPlaces.Text = "Количество платных мест:";
