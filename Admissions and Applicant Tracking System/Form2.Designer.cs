@@ -157,7 +157,7 @@
             // 
             // openFileDialog
             // 
-            openFileDialog.Filter = "Файлы Excel (*.xlsx;*.xls)|*.xlsx;*.xls|Все файлы (*.*)|*.*";
+            openFileDialog.Filter = "Книги Excel (*.xlsx)|*.xlsx|Все файлы (*.*)|*.*";
             openFileDialog.Title = "Открыть файл Excel";
             // 
             // saveFileDialog
