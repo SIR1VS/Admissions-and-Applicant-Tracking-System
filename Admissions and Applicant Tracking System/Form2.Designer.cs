@@ -484,7 +484,7 @@
             Controls.Add(grpParams);
             Controls.Add(menuStrip);
             Controls.Add(statusStrip);
-            MaximumSize = new Size(1200, 800);
+            MinimumSize = new Size(1200, 800);
             Name = "Form2";
             Text = "Рекомендованные к зачислению";
             menuStrip.ResumeLayout(false);
