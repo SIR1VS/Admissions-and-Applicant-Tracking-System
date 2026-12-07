@@ -346,6 +346,7 @@
             // 
             txtMinScoreGeneral.Location = new Point(188, 240);
             txtMinScoreGeneral.Name = "txtMinScoreGeneral";
+            txtMinScoreGeneral.PlaceholderText = "Например: 4,6500";
             txtMinScoreGeneral.Size = new Size(176, 23);
             txtMinScoreGeneral.TabIndex = 26;
             // 
@@ -353,6 +354,7 @@
             // 
             txtMinScoreQuota.Location = new Point(6, 240);
             txtMinScoreQuota.Name = "txtMinScoreQuota";
+            txtMinScoreQuota.PlaceholderText = "Например: 3,5000";
             txtMinScoreQuota.Size = new Size(176, 23);
             txtMinScoreQuota.TabIndex = 25;
             // 
