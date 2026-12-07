@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using ClosedXML.Excel;
+﻿using ClosedXML.Excel;
 
-namespace Admissions_and_Applicant_Tracking_System
+namespace Admissions_and_Applicant_Tracking_System;
+
+public partial class Form2 : Form
 {
-    public partial class Form2 : Form
+    public Form2()
     {
-        public Form2()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }
