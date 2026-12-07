@@ -384,9 +384,9 @@
             // btnGenerate
             // 
             btnGenerate.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            btnGenerate.Location = new Point(0, 631);
+            btnGenerate.Location = new Point(6, 631);
             btnGenerate.Name = "btnGenerate";
-            btnGenerate.Size = new Size(364, 35);
+            btnGenerate.Size = new Size(358, 35);
             btnGenerate.TabIndex = 8;
             btnGenerate.Text = "Сформировать список";
             btnGenerate.UseVisualStyleBackColor = true;
