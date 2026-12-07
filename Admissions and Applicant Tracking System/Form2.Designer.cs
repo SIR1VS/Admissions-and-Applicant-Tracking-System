@@ -420,6 +420,7 @@
             // 
             cmbForm.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbForm.FormattingEnabled = true;
+            cmbForm.Items.AddRange(new object[] { "Очная форма обучения", "Заочная форма обучения" });
             cmbForm.Location = new Point(6, 176);
             cmbForm.Name = "cmbForm";
             cmbForm.Size = new Size(358, 23);
@@ -429,6 +430,7 @@
             // 
             cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSpecialty.FormattingEnabled = true;
+            cmbSpecialty.Items.AddRange(new object[] { "09.02.11 Разработка и управление программным обеспечением", "38.02.01 Экономика и бухгалтерский учёт (по отраслям)", "15.02.16 Технология машиностроения", "15.02.17 Монтаж, техническое обслуживание, эксплуатация и ремонт промышленного оборудования (по отраслям)" });
             cmbSpecialty.Location = new Point(6, 112);
             cmbSpecialty.Name = "cmbSpecialty";
             cmbSpecialty.Size = new Size(358, 23);
@@ -438,6 +440,7 @@
             // 
             cmbBasis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBasis.FormattingEnabled = true;
+            cmbBasis.Items.AddRange(new object[] { "Бюджетное финансирование", "Коммерческое финансирование" });
             cmbBasis.Location = new Point(6, 48);
             cmbBasis.Name = "cmbBasis";
             cmbBasis.Size = new Size(358, 23);
