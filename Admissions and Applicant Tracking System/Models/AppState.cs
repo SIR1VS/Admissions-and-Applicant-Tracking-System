@@ -1,6 +1,6 @@
 ﻿namespace Admissions_and_Applicant_Tracking_System.Models;
 
-public static class AppState
+public class AppState
 {
     public static List<Applicant> Applicants { get; } = new();
     public static string? CurrentFilePath { get; set; }

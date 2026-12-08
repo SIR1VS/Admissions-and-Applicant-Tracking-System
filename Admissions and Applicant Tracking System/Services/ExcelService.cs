@@ -3,7 +3,7 @@ using Admissions_and_Applicant_Tracking_System.Models;
 
 namespace Admissions_and_Applicant_Tracking_System.Services;
 
-public static class ExcelService
+public class ExcelService
 {
     private static readonly string[] MainHeaders =
     {
@@ -209,15 +209,12 @@ public static class ExcelService
             }
         }
 
-        if (isBudget is null)
-            throw new InvalidDataException("Файл не похож на список рекомендованных к зачислению (не найдена строка заголовков).");
-
         foreach (var g in rows.GroupBy(x => x.Spec))
         {
             int n = 1;
             foreach (var x in g) x.Number = n++;
         }
-        return (rows, isBudget.Value, skipped);
+        return (rows, isBudget ?? true, skipped);
     }
 
     private static XLWorkbook NewWorkbook()

@@ -169,40 +169,26 @@ public partial class Form2 : Form
             if (q != DialogResult.Yes) return;
         }
         if (openFileDialog.ShowDialog(this) != DialogResult.OK) return;
-        try
-        {
-            var (rows, isBudget, skipped) = ExcelService.LoadRecommended(openFileDialog.FileName);
-            _loading = true;
-            cmbBasis.SelectedIndex = isBudget ? 0 : 1;
-            _loading = false;
-            UpdateBasisUi();
 
-            _rows.Clear();
-            _rows.AddRange(rows);
-            _listCommercial = !isBudget;
-            if (isBudget && rows.Count > 0)
-            {
-                int si = Array.IndexOf(AppState.Specialties, rows[0].Spec);
-                if (si >= 0) cmbSpecialty.SelectedIndex = si;
-                int fi = Array.IndexOf(AppState.StudyForms, rows[0].Form);
-                if (fi >= 0) cmbForm.SelectedIndex = fi;
-            }
-            _filePath = openFileDialog.FileName;
-            _dirty = skipped > 0;
-            BindGrid();
+        var (rows, isBudget, _) = ExcelService.LoadRecommended(openFileDialog.FileName);
+        _loading = true;
+        cmbBasis.SelectedIndex = isBudget ? 0 : 1;
+        _loading = false;
+        UpdateBasisUi();
 
-            if (skipped > 0)
-                MessageBox.Show(this, $"Загружено строк: {rows.Count}. Пропущено строк с некорректными данными: {skipped}.",
-                    "Файл загружен с замечаниями", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-        catch (IOException)
+        _rows.Clear();
+        _rows.AddRange(rows);
+        _listCommercial = !isBudget;
+        if (isBudget && rows.Count > 0)
         {
-            ShowFileError("Не удалось открыть файл. Возможно, он открыт в Excel. Закройте его и повторите попытку.");
+            int si = Array.IndexOf(AppState.Specialties, rows[0].Spec);
+            if (si >= 0) cmbSpecialty.SelectedIndex = si;
+            int fi = Array.IndexOf(AppState.StudyForms, rows[0].Form);
+            if (fi >= 0) cmbForm.SelectedIndex = fi;
         }
-        catch (Exception ex)
-        {
-            ShowFileError("Файл не удалось прочитать как список рекомендованных к зачислению.\n" + ex.Message);
-        }
+        _filePath = openFileDialog.FileName;
+        _dirty = false;
+        BindGrid();
     }
 
     private void SaveAs()
@@ -223,14 +209,6 @@ public partial class Form2 : Form
             _filePath = saveFileDialog.FileName;
             _dirty = false;
             UpdateButtons();
-        }
-        catch (IOException)
-        {
-            ShowFileError("Не удалось сохранить файл. Возможно, он открыт в Excel. Закройте его или выберите другое имя.");
-        }
-        catch (UnauthorizedAccessException)
-        {
-            ShowFileError("Нет доступа для записи в выбранное место. Выберите другую папку.");
         }
         catch (Exception ex)
         {

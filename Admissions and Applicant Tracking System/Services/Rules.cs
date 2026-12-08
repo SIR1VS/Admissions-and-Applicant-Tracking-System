@@ -4,7 +4,7 @@ using Admissions_and_Applicant_Tracking_System.Models;
 
 namespace Admissions_and_Applicant_Tracking_System.Services;
 
-public static class Rules
+public class Rules
 {
     private static readonly CultureInfo Ru = CultureInfo.GetCultureInfo("ru-RU");
     private static readonly Regex ScoreRx = new(@"^\d(,\d{1,4})?$", RegexOptions.Compiled);

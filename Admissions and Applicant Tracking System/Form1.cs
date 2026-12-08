@@ -120,33 +120,15 @@ public partial class Form1 : Form
     {
         if (!ConfirmDiscard()) return;
         if (openFileDialog.ShowDialog(this) != DialogResult.OK) return;
-        try
-        {
-            var (loaded, errors) = ExcelService.LoadApplicants(openFileDialog.FileName);
-            Items.Clear();
-            Items.AddRange(loaded);
-            SortRating();
-            AppState.CurrentFilePath = openFileDialog.FileName;
-            _dirty = errors.Count > 0;
-            RefreshGrid();
-            ResetCard();
 
-            if (errors.Count > 0)
-            {
-                var shown = string.Join(Environment.NewLine, errors.Take(10));
-                var more = errors.Count > 10 ? $"{Environment.NewLine}…и ещё {errors.Count - 10}" : "";
-                MessageBox.Show(this, $"Загружено записей: {loaded.Count}. Пропущено строк: {errors.Count}.{Environment.NewLine}{Environment.NewLine}{shown}{more}",
-                    "Файл загружен с замечаниями", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-        catch (IOException)
-        {
-            ShowFileError("Не удалось открыть файл. Возможно, он открыт в другой программе (например, в Excel). Закройте его и повторите попытку.");
-        }
-        catch (Exception ex)
-        {
-            ShowFileError("Файл не удалось прочитать как книгу Excel (.xlsx).\n" + ex.Message);
-        }
+        var (loaded, _) = ExcelService.LoadApplicants(openFileDialog.FileName);
+        Items.Clear();
+        Items.AddRange(loaded);
+        SortRating();
+        AppState.CurrentFilePath = openFileDialog.FileName;
+        _dirty = false;
+        RefreshGrid();
+        ResetCard();
     }
 
     private bool Save() => AppState.CurrentFilePath is null ? SaveAs() : SaveTo(AppState.CurrentFilePath);
@@ -352,14 +334,6 @@ public partial class Form1 : Form
             _dirty = false;
             UpdateStatus();
             return true;
-        }
-        catch (IOException)
-        {
-            ShowFileError("Не удалось сохранить файл. Возможно, он открыт в Excel. Закройте его или выберите другое имя.");
-        }
-        catch (UnauthorizedAccessException)
-        {
-            ShowFileError("Нет доступа для записи в выбранное место. Выберите другую папку.");
         }
         catch (Exception ex)
         {
