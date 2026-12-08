@@ -214,7 +214,7 @@ public partial class Form1 : Form
         };
     }
 
-    private Applicant? Warn(string message, Control focus)
+    private Applicant? Warn(string message, System.Windows.Forms.Control focus)
     {
         MessageBox.Show(this, message, "Проверка данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         focus.Focus();
