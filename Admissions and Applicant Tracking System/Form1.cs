@@ -28,7 +28,9 @@ public partial class Form1 : Form
         RefreshGrid();
     }
 
-    private bool Save() => AppState.CurrentFilePath is null ? SaveAs() : SaveTo(AppState.CurrentFilePath);
+    private bool Save() =>
+        AppState.CurrentFilePath is null ? SaveAs()
+                                         : SaveTo(AppState.CurrentFilePath);
 
     private bool SaveAs()
     {
@@ -372,6 +374,7 @@ public partial class Form1 : Form
 
     private void Form1_FormClosing(object sender, FormClosingEventArgs e)
     {
-        if (e.CloseReason == CloseReason.UserClosing && !ConfirmDiscard()) e.Cancel = true;
+        if (e.CloseReason == CloseReason.UserClosing && !ConfirmDiscard())
+            e.Cancel = true;
     }
 }
