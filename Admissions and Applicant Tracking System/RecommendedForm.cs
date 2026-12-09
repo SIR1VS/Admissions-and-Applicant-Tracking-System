@@ -3,7 +3,7 @@ using Admissions_and_Applicant_Tracking_System.Services;
 
 namespace Admissions_and_Applicant_Tracking_System;
 
-public partial class Form2 : Form
+public partial class RecommendedForm : Form
 {
     private readonly List<RecommendedRow> _rows = new();
     private string? _filePath;
@@ -13,7 +13,7 @@ public partial class Form2 : Form
     private int _shiftDelta;
     private bool _listCommercial;
 
-    public Form2()
+    public RecommendedForm()
     {
         InitializeComponent();
         cmbForm.SelectedIndex = 0;
