@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             menuStrip = new MenuStrip();
             menuFile = new ToolStripMenuItem();
             menuFileOpen = new ToolStripMenuItem();
@@ -117,6 +117,7 @@
             menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
             menuFileOpen.Size = new Size(234, 22);
             menuFileOpen.Text = "&Открыть...";
+            menuFileOpen.Click += menuFileOpen_Click;
             // 
             // menuFileSave
             // 
@@ -124,6 +125,7 @@
             menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
             menuFileSave.Size = new Size(234, 22);
             menuFileSave.Text = "&Сохранить";
+            menuFileSave.Click += menuFileSave_Click;
             // 
             // menuFileSaveAs
             // 
@@ -131,6 +133,7 @@
             menuFileSaveAs.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S;
             menuFileSaveAs.Size = new Size(234, 22);
             menuFileSaveAs.Text = "Сохранить &как...";
+            menuFileSaveAs.Click += menuFileSaveAs_Click;
             // 
             // menuFileSeparator
             // 
@@ -143,6 +146,7 @@
             menuFileExit.ShortcutKeys = Keys.Alt | Keys.F4;
             menuFileExit.Size = new Size(234, 22);
             menuFileExit.Text = "В&ыход";
+            menuFileExit.Click += menuFileExit_Click;
             // 
             // menuLists
             // 
@@ -164,6 +168,7 @@
             menuListsRecommended.ShortcutKeys = Keys.Control | Keys.D2;
             menuListsRecommended.Size = new Size(305, 22);
             menuListsRecommended.Text = "&Рекомендованные к зачислению...";
+            menuListsRecommended.Click += menuListsRecommended_Click;
             // 
             // openFileDialog
             // 
@@ -244,6 +249,7 @@
             btnClear.TabIndex = 23;
             btnClear.Text = "Очистить";
             btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // btnDelete
             // 
@@ -256,6 +262,7 @@
             btnDelete.TabIndex = 22;
             btnDelete.Text = "Удалить";
             btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnEdit
             // 
@@ -267,6 +274,7 @@
             btnEdit.TabIndex = 21;
             btnEdit.Text = "Изменить";
             btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnAdd
             // 
@@ -277,6 +285,7 @@
             btnAdd.TabIndex = 20;
             btnAdd.Text = "Добавить абитуриента";
             btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
             // lblSpec2
             // 
@@ -442,6 +451,7 @@
             txtCategory.PlaceholderText = "Например: Ветеран боевых действий";
             txtCategory.Size = new Size(358, 23);
             txtCategory.TabIndex = 2;
+            txtCategory.KeyPress += txtCategory_KeyPress;
             // 
             // txtScore
             // 
@@ -450,6 +460,7 @@
             txtScore.PlaceholderText = "Например: 4,8750";
             txtScore.Size = new Size(176, 23);
             txtScore.TabIndex = 1;
+            txtScore.KeyPress += txtScore_KeyPress;
             // 
             // mtxtSnils
             // 
@@ -481,14 +492,14 @@
             dgvApplicants.AllowUserToDeleteRows = false;
             dgvApplicants.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvApplicants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvApplicants.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvApplicants.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvApplicants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvApplicants.Columns.AddRange(new DataGridViewColumn[] { colNum, colCategory, colScore, colSnils, colForm, colBasis, colBaseEdu, colExtraEdu, colOriginal, colPaid, colSpec1, colSpec2 });
             dgvApplicants.EnableHeadersVisualStyles = false;
@@ -500,6 +511,7 @@
             dgvApplicants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvApplicants.Size = new Size(802, 630);
             dgvApplicants.TabIndex = 5;
+            dgvApplicants.SelectionChanged += dgvApplicants_SelectionChanged;
             // 
             // colNum
             // 
@@ -603,6 +615,7 @@
             cmbFilter.Name = "cmbFilter";
             cmbFilter.Size = new Size(555, 23);
             cmbFilter.TabIndex = 3;
+            cmbFilter.SelectedIndexChanged += cmbFilter_SelectedIndexChanged;
             // 
             // btnSearch
             // 
@@ -612,6 +625,7 @@
             btnSearch.TabIndex = 2;
             btnSearch.Text = "Найти";
             btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
             // 
             // lblSearch
             // 
@@ -628,6 +642,8 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(160, 23);
             txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            txtSearch.KeyDown += txtSearch_KeyDown;
             // 
             // Form1
             // 
@@ -642,6 +658,7 @@
             MinimumSize = new Size(1200, 800);
             Name = "Form1";
             Text = "Учёт абитуриентов и приёмной кампании";
+            FormClosing += Form1_FormClosing;
             menuStrip.ResumeLayout(false);
             menuStrip.PerformLayout();
             statusStrip.ResumeLayout(false);

@@ -25,110 +25,7 @@ public partial class Form1 : Form
         cmbSpec2.SelectedIndex = 0;
         cmbFilter.SelectedIndex = 0;
         txtScore.MaxLength = 6;
-        WireEvents();
         RefreshGrid();
-    }
-
-    private void WireEvents()
-    {
-        btnAdd.Click += (_, _) => AddApplicant();
-        btnEdit.Click += (_, _) => EditApplicant();
-        btnDelete.Click += (_, _) => DeleteApplicant();
-        btnClear.Click += (_, _) => ClearTable();
-        btnSearch.Click += (_, _) => RefreshGrid();
-        txtSearch.KeyDown += (_, e) =>
-        {
-            if (e.KeyCode == Keys.Enter) { RefreshGrid(); e.SuppressKeyPress = true; }
-        };
-        txtSearch.TextChanged += (_, _) => { if (txtSearch.Text.Length == 0) RefreshGrid(); };
-        cmbFilter.SelectedIndexChanged += (_, _) => RefreshGrid();
-        dgvApplicants.SelectionChanged += (_, _) => OnRowSelected();
-
-        txtScore.KeyPress += (_, e) =>
-        {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != ',' && e.KeyChar != '.')
-                e.Handled = true;
-        };
-        txtCategory.KeyPress += (_, e) =>
-        {
-            if (char.IsDigit(e.KeyChar)) e.Handled = true;
-        };
-
-        menuFileOpen.Click += (_, _) => OpenFile();
-        menuFileSave.Click += (_, _) => Save();
-        menuFileSaveAs.Click += (_, _) => SaveAs();
-        menuFileExit.Click += (_, _) => Close();
-        menuListsRecommended.Click += (_, _) => OpenRecommended();
-
-        FormClosing += (_, e) =>
-        {
-            if (e.CloseReason == CloseReason.UserClosing && !ConfirmDiscard()) e.Cancel = true;
-        };
-    }
-
-    private void OnRowSelected()
-    {
-        if (_loading) return;
-        _selected = dgvApplicants.SelectedRows.Count > 0 ? dgvApplicants.SelectedRows[0].Tag as Applicant : null;
-        if (_selected is not null) FillCard(_selected);
-        UpdateButtons();
-    }
-
-    private void AddApplicant()
-    {
-        var a = ReadCard(null);
-        if (a is null) return;
-        Items.Add(a);
-        Commit();
-    }
-
-    private void EditApplicant()
-    {
-        if (_selected is null) return;
-        var a = ReadCard(_selected);
-        if (a is null) return;
-        var t = _selected;
-        t.Category = a.Category; t.Score = a.Score; t.Snils = a.Snils;
-        t.Form = a.Form; t.Basis = a.Basis;
-        t.BaseEdu = a.BaseEdu; t.ExtraEdu = a.ExtraEdu;
-        t.HasOriginal = a.HasOriginal; t.HasPaid = a.HasPaid;
-        t.Spec1 = a.Spec1; t.Spec2 = a.Spec2;
-        Commit();
-    }
-
-    private void DeleteApplicant()
-    {
-        if (_selected is null) return;
-        var r = MessageBox.Show(this, $"Удалить абитуриента со СНИЛС {_selected.Snils} из списка?",
-            "Удаление", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-        if (r != DialogResult.Yes) return;
-        Items.Remove(_selected);
-        Commit();
-    }
-
-    private void ClearTable()
-    {
-        if (Items.Count == 0) return;
-        var r = MessageBox.Show(this, "Удалить всех абитуриентов из таблицы? Файл на диске не изменится, пока вы не сохраните.",
-            "Очистка таблицы", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-        if (r != DialogResult.Yes) return;
-        Items.Clear();
-        Commit();
-    }
-
-    private void OpenFile()
-    {
-        if (!ConfirmDiscard()) return;
-        if (openFileDialog.ShowDialog(this) != DialogResult.OK) return;
-
-        var (loaded, _) = ExcelService.LoadApplicants(openFileDialog.FileName);
-        Items.Clear();
-        Items.AddRange(loaded);
-        SortRating();
-        AppState.CurrentFilePath = openFileDialog.FileName;
-        _dirty = false;
-        RefreshGrid();
-        ResetCard();
     }
 
     private bool Save() => AppState.CurrentFilePath is null ? SaveAs() : SaveTo(AppState.CurrentFilePath);
@@ -138,13 +35,6 @@ public partial class Form1 : Form
         saveFileDialog.FileName = "";
         if (saveFileDialog.ShowDialog(this) != DialogResult.OK) return false;
         return SaveTo(saveFileDialog.FileName);
-    }
-
-    private void OpenRecommended()
-    {
-        using var f2 = new Form2();
-        var result = f2.ShowDialog(this);
-        if (result == DialogResult.Abort) Close();
     }
 
     private Applicant? ReadCard(Applicant? editing)
@@ -198,7 +88,11 @@ public partial class Form1 : Form
 
     private Applicant? Warn(string message, System.Windows.Forms.Control focus)
     {
-        MessageBox.Show(this, message, "Проверка данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(this,
+                        message,
+                        "Проверка данных",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
         focus.Focus();
         return null;
     }
@@ -315,8 +209,11 @@ public partial class Form1 : Form
     private bool ConfirmDiscard()
     {
         if (!_dirty) return true;
-        var r = MessageBox.Show(this, "В списке есть несохранённые изменения. Сохранить их?", "Несохранённые данные",
-            MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+        var r = MessageBox.Show(this,
+                                "В списке есть несохранённые изменения. Сохранить их?",
+                                "Несохранённые данные",
+                                MessageBoxButtons.YesNoCancel,
+                                MessageBoxIcon.Question);
         return r switch
         {
             DialogResult.Yes => Save(),
@@ -343,5 +240,138 @@ public partial class Form1 : Form
     }
 
     private void ShowFileError(string message) =>
-        MessageBox.Show(this, message, "Работа с файлом", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(this,
+                        message,
+                        "Работа с файлом",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+
+    private void btnAdd_Click(object sender, EventArgs e)
+    {
+        var a = ReadCard(null);
+        if (a is null) return;
+        Items.Add(a);
+        Commit();
+    }
+
+    private void btnEdit_Click(object sender, EventArgs e)
+    {
+        if (_selected is null) return;
+        var a = ReadCard(_selected);
+        if (a is null) return;
+        var t = _selected;
+        t.Category = a.Category; t.Score = a.Score; t.Snils = a.Snils;
+        t.Form = a.Form; t.Basis = a.Basis;
+        t.BaseEdu = a.BaseEdu; t.ExtraEdu = a.ExtraEdu;
+        t.HasOriginal = a.HasOriginal; t.HasPaid = a.HasPaid;
+        t.Spec1 = a.Spec1; t.Spec2 = a.Spec2;
+        Commit();
+    }
+
+    private void btnDelete_Click(object sender, EventArgs e)
+    {
+        if (_selected is null) return;
+        var r = MessageBox.Show(this,
+                                $"Удалить абитуриента со СНИЛС {_selected.Snils} из списка?",
+                                "Удаление",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Question);
+        if (r != DialogResult.Yes) return;
+        Items.Remove(_selected);
+        Commit();
+    }
+
+    private void btnClear_Click(object sender, EventArgs e)
+    {
+        if (Items.Count == 0) return;
+        var r = MessageBox.Show(this,
+                                "Удалить всех абитуриентов из таблицы? Файл на диске не изменится, пока вы не сохраните.",
+                                "Очистка таблицы",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Warning);
+        if (r != DialogResult.Yes) return;
+        Items.Clear();
+        Commit();
+    }
+
+    private void btnSearch_Click(object sender, EventArgs e)
+    {
+        RefreshGrid();
+    }
+
+    private void txtSearch_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.Enter) { RefreshGrid(); e.SuppressKeyPress = true; }
+    }
+
+    private void txtSearch_TextChanged(object sender, EventArgs e)
+    {
+        if (txtSearch.Text.Length == 0) RefreshGrid();
+    }
+
+    private void cmbFilter_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        RefreshGrid();
+    }
+
+    private void dgvApplicants_SelectionChanged(object sender, EventArgs e)
+    {
+        if (_loading) return;
+        _selected = dgvApplicants.SelectedRows.Count > 0 ? dgvApplicants.SelectedRows[0].Tag as Applicant : null;
+        if (_selected is not null) FillCard(_selected);
+        UpdateButtons();
+    }
+
+    private void txtScore_KeyPress(object sender, KeyPressEventArgs e)
+    {
+        if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != ',' && e.KeyChar != '.')
+            e.Handled = true;
+    }
+
+    private void txtCategory_KeyPress(object sender, KeyPressEventArgs e)
+    {
+        if (char.IsDigit(e.KeyChar)) e.Handled = true;
+    }
+
+    private void menuFileOpen_Click(object sender, EventArgs e)
+    {
+        if (!ConfirmDiscard()) return;
+        if (openFileDialog.ShowDialog(this) != DialogResult.OK) return;
+
+        var (loaded, _) = ExcelService.LoadApplicants(openFileDialog.FileName);
+        Items.Clear();
+        Items.AddRange(loaded);
+        SortRating();
+        AppState.CurrentFilePath = openFileDialog.FileName;
+        _dirty = false;
+        RefreshGrid();
+        ResetCard();
+    }
+
+    private void menuFileSave_Click(object sender, EventArgs e)
+    {
+        Save();
+    }
+
+    private void menuFileSaveAs_Click(object sender, EventArgs e)
+    {
+        SaveAs();
+    }
+
+    private void menuFileExit_Click(object sender, EventArgs e)
+    {
+        Close();
+    }
+
+    private void menuListsRecommended_Click(object sender, EventArgs e)
+    {
+        using var f2 = new Form2();
+        var result = f2.ShowDialog(this);
+        if (result == DialogResult.Abort) Close();
+    }
+
+    private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+    {
+        if (e.CloseReason == CloseReason.UserClosing && !ConfirmDiscard()) e.Cancel = true;
+    }
 }
