@@ -20,7 +20,6 @@ public partial class Form2 : Form
         cmbBasis.SelectedIndex = 0;
         cmbSpecialty.SelectedIndex = 0;
         foreach (var n in CommercialPlaces.Append(numBudgetPlaces)) { n.Minimum = 0; n.Maximum = 1000; }
-        WireEvents();
         UpdateBasisUi();
         BindGrid();
     }
@@ -29,167 +28,6 @@ public partial class Form2 : Form
 
     private NumericUpDown[] CommercialPlaces =>
         new[] { numPlaces_090211, numPlaces_380201, numPlaces_150216, numPlaces_150217 };
-
-    private void WireEvents()
-    {
-        cmbBasis.SelectedIndexChanged += (_, _) =>
-        {
-            if (_loading) return;
-            UpdateBasisUi();
-            if (_rows.Count == 0) { _listCommercial = IsCommercial; BindGrid(); }
-        };
-        btnGenerate.Click += (_, _) => Generate();
-        btnRemoveRow.Click += (_, _) => RemoveSelectedRow();
-        btnClear.Click += (_, _) => ClearList();
-        dgvRecommended.SelectionChanged += (_, _) => UpdateButtons();
-
-        foreach (var t in new[] { txtMinScoreGeneral, txtMinScoreQuota })
-            t.KeyPress += (_, e) =>
-            {
-                if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != ',' && e.KeyChar != '.')
-                    e.Handled = true;
-            };
-
-        menuFileOpen.Click += (_, _) => OpenFile();
-        menuFileSave.Click += (_, _) => SaveAs();
-        menuFileSaveAs.Click += (_, _) => SaveAs();
-        menuFileExit.Click += (_, _) => { DialogResult = DialogResult.Abort; Close(); };
-        menuListsGeneral.Click += (_, _) => { DialogResult = DialogResult.OK; Close(); };
-
-        FormClosing += (_, e) =>
-        {
-            if (e.CloseReason == CloseReason.UserClosing && _dirty && _rows.Count > 0)
-            {
-                var r = MessageBox.Show(this, "Сформированный список не сохранён в файл. Закрыть окно без сохранения?",
-                    "Несохранённый список", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (r != DialogResult.Yes) { e.Cancel = true; DialogResult = DialogResult.None; }
-            }
-        };
-    }
-
-    private void Generate()
-    {
-        if (cmbForm.SelectedItem is not string form)
-        {
-            MessageBox.Show(this, "Выберите форму обучения.", "Проверка данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            cmbForm.Focus();
-            return;
-        }
-        if (!TryReadMin(txtMinScoreQuota, out var minQuota)) return;
-        if (!TryReadMin(txtMinScoreGeneral, out var minGeneral)) return;
-
-        if (AppState.Applicants.Count == 0)
-        {
-            MessageBox.Show(this, "Общий рейтинговый список пуст — формировать список не из чего. Вернитесь к рейтинговому списку и добавьте абитуриентов.",
-                "Нет данных", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
-
-        var result = new List<RecommendedRow>();
-        if (IsCommercial)
-        {
-            if (CommercialPlaces.All(n => n.Value == 0))
-            {
-                MessageBox.Show(this, "Укажите количество мест хотя бы по одной специальности.", "Проверка данных",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            for (int i = 0; i < AppState.Specialties.Length; i++)
-                result.AddRange(Build(AppState.Specialties[i], Rules.Commercial, form, (int)CommercialPlaces[i].Value, minGeneral, minQuota, false));
-        }
-        else
-        {
-            if (cmbSpecialty.SelectedItem is not string spec)
-            {
-                MessageBox.Show(this, "Выберите специальность.", "Проверка данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cmbSpecialty.Focus();
-                return;
-            }
-            if (numBudgetPlaces.Value == 0)
-            {
-                MessageBox.Show(this, "Укажите количество бюджетных мест.", "Проверка данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                numBudgetPlaces.Focus();
-                return;
-            }
-            result.AddRange(Build(spec, Rules.Budget, form, (int)numBudgetPlaces.Value, minGeneral, minQuota, true));
-        }
-
-        if (_rows.Count > 0 && _dirty)
-        {
-            var r = MessageBox.Show(this, "Текущий несохранённый список будет заменён новым. Продолжить?", "Формирование списка",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (r != DialogResult.Yes) return;
-        }
-
-        _rows.Clear();
-        _rows.AddRange(result);
-        _listCommercial = IsCommercial;
-        _filePath = null;
-        _dirty = _rows.Count > 0;
-        BindGrid();
-
-        if (_rows.Count == 0)
-            MessageBox.Show(this, "Подходящих абитуриентов не найдено. Проверьте форму обучения, специальность и минимальные баллы.",
-                "Список пуст", MessageBoxButtons.OK, MessageBoxIcon.Information);
-    }
-
-    private void RemoveSelectedRow()
-    {
-        if (dgvRecommended.SelectedRows.Count == 0 || dgvRecommended.SelectedRows[0].Tag is not RecommendedRow row) return;
-        var r = MessageBox.Show(this, $"Исключить абитуриента со СНИЛС {row.Snils} из списка?", "Исключение из списка",
-            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-        if (r != DialogResult.Yes) return;
-        _rows.Remove(row);
-        foreach (var g in _rows.GroupBy(x => x.Spec))
-        {
-            int n = 1;
-            foreach (var x in g) x.Number = n++;
-        }
-        _dirty = true;
-        BindGrid();
-    }
-
-    private void ClearList()
-    {
-        if (_rows.Count == 0) return;
-        var r = MessageBox.Show(this, "Очистить таблицу списка рекомендованных?", "Очистка таблицы",
-            MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-        if (r != DialogResult.Yes) return;
-        _rows.Clear();
-        _dirty = false;
-        BindGrid();
-    }
-
-    private void OpenFile()
-    {
-        if (_rows.Count > 0 && _dirty)
-        {
-            var q = MessageBox.Show(this, "Текущий несохранённый список будет заменён содержимым файла. Продолжить?", "Открытие файла",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (q != DialogResult.Yes) return;
-        }
-        if (openFileDialog.ShowDialog(this) != DialogResult.OK) return;
-
-        var (rows, isBudget, _) = ExcelService.LoadRecommended(openFileDialog.FileName);
-        _loading = true;
-        cmbBasis.SelectedIndex = isBudget ? 0 : 1;
-        _loading = false;
-        UpdateBasisUi();
-
-        _rows.Clear();
-        _rows.AddRange(rows);
-        _listCommercial = !isBudget;
-        if (isBudget && rows.Count > 0)
-        {
-            int si = Array.IndexOf(AppState.Specialties, rows[0].Spec);
-            if (si >= 0) cmbSpecialty.SelectedIndex = si;
-            int fi = Array.IndexOf(AppState.StudyForms, rows[0].Form);
-            if (fi >= 0) cmbForm.SelectedIndex = fi;
-        }
-        _filePath = openFileDialog.FileName;
-        _dirty = false;
-        BindGrid();
-    }
 
     private void SaveAs()
     {
@@ -244,8 +82,11 @@ public partial class Form2 : Form
         value = 3m;
         if (string.IsNullOrWhiteSpace(box.Text)) return true;
         if (Rules.TryParseScore(box.Text, out value)) return true;
-        MessageBox.Show(this, "Минимальный балл — число от 3,0000 до 5,0000 (не более 4 знаков после запятой).",
-            "Проверка данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(this,
+                        "Минимальный балл — число от 3,0000 до 5,0000 (не более 4 знаков после запятой).",
+                        "Проверка данных",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
         box.Focus();
         return false;
     }
@@ -321,5 +162,225 @@ public partial class Form2 : Form
     }
 
     private void ShowFileError(string message) =>
-        MessageBox.Show(this, message, "Работа с файлом", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(this,
+                        message,
+                        "Работа с файлом",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+
+    private void cmbBasis_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (_loading) return;
+        UpdateBasisUi();
+        if (_rows.Count == 0) { _listCommercial = IsCommercial; BindGrid(); }
+    }
+
+    private void btnGenerate_Click(object sender, EventArgs e)
+    {
+        if (cmbForm.SelectedItem is not string form)
+        {
+            MessageBox.Show(this,
+                            "Выберите форму обучения.",
+                            "Проверка данных",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+            cmbForm.Focus();
+            return;
+        }
+        if (!TryReadMin(txtMinScoreQuota, out var minQuota)) return;
+        if (!TryReadMin(txtMinScoreGeneral, out var minGeneral)) return;
+
+        if (AppState.Applicants.Count == 0)
+        {
+            MessageBox.Show(this,
+                            "Общий рейтинговый список пуст — формировать список не из чего. Вернитесь к рейтинговому списку и добавьте абитуриентов.",
+                            "Нет данных",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+            return;
+        }
+
+        var result = new List<RecommendedRow>();
+        if (IsCommercial)
+        {
+            if (CommercialPlaces.All(n => n.Value == 0))
+            {
+                MessageBox.Show(this,
+                                "Укажите количество мест хотя бы по одной специальности.",
+                                "Проверка данных",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                return;
+            }
+            for (int i = 0; i < AppState.Specialties.Length; i++)
+                result.AddRange(Build(AppState.Specialties[i], Rules.Commercial, form, (int)CommercialPlaces[i].Value, minGeneral, minQuota, false));
+        }
+        else
+        {
+            if (cmbSpecialty.SelectedItem is not string spec)
+            {
+                MessageBox.Show(this,
+                                "Выберите специальность.",
+                                "Проверка данных",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                cmbSpecialty.Focus();
+                return;
+            }
+            if (numBudgetPlaces.Value == 0)
+            {
+                MessageBox.Show(this,
+                                "Укажите количество бюджетных мест.",
+                                "Проверка данных",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                numBudgetPlaces.Focus();
+                return;
+            }
+            result.AddRange(Build(spec, Rules.Budget, form, (int)numBudgetPlaces.Value, minGeneral, minQuota, true));
+        }
+
+        if (_rows.Count > 0 && _dirty)
+        {
+            var r = MessageBox.Show(this,
+                                    "Текущий несохранённый список будет заменён новым. Продолжить?",
+                                    "Формирование списка",
+                                    MessageBoxButtons.YesNo,
+                                    MessageBoxIcon.Question);
+            if (r != DialogResult.Yes) return;
+        }
+
+        _rows.Clear();
+        _rows.AddRange(result);
+        _listCommercial = IsCommercial;
+        _filePath = null;
+        _dirty = _rows.Count > 0;
+        BindGrid();
+
+        if (_rows.Count == 0)
+            MessageBox.Show(this,
+                            "Подходящих абитуриентов не найдено. Проверьте форму обучения, специальность и минимальные баллы.",
+                            "Список пуст",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+    }
+
+    private void btnRemoveRow_Click(object sender, EventArgs e)
+    {
+        if (dgvRecommended.SelectedRows.Count == 0 || dgvRecommended.SelectedRows[0].Tag is not RecommendedRow row) return;
+        var r = MessageBox.Show(this,
+                                $"Исключить абитуриента со СНИЛС {row.Snils} из списка?",
+                                "Исключение из списка",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Question);
+        if (r != DialogResult.Yes) return;
+        _rows.Remove(row);
+        foreach (var g in _rows.GroupBy(x => x.Spec))
+        {
+            int n = 1;
+            foreach (var x in g) x.Number = n++;
+        }
+        _dirty = true;
+        BindGrid();
+    }
+
+    private void btnClear_Click(object sender, EventArgs e)
+    {
+        if (_rows.Count == 0) return;
+        var r = MessageBox.Show(this,
+                                "Очистить таблицу списка рекомендованных?",
+                                "Очистка таблицы",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Warning);
+        if (r != DialogResult.Yes) return;
+        _rows.Clear();
+        _dirty = false;
+        BindGrid();
+    }
+
+    private void dgvRecommended_SelectionChanged(object sender, EventArgs e)
+    {
+        UpdateButtons();
+    }
+
+    private void txtMinScoreGeneral_KeyPress(object sender, KeyPressEventArgs e)
+    {
+        if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != ',' && e.KeyChar != '.')
+            e.Handled = true;
+    }
+
+    private void txtMinScoreQuota_KeyPress(object sender, KeyPressEventArgs e)
+    {
+        if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != ',' && e.KeyChar != '.')
+            e.Handled = true;
+    }
+
+    private void menuFileOpen_Click(object sender, EventArgs e)
+    {
+        if (_rows.Count > 0 && _dirty)
+        {
+            var q = MessageBox.Show(this,
+                                    "Текущий несохранённый список будет заменён содержимым файла. Продолжить?",
+                                    "Открытие файла",
+                                    MessageBoxButtons.YesNo,
+                                    MessageBoxIcon.Question);
+            if (q != DialogResult.Yes) return;
+        }
+        if (openFileDialog.ShowDialog(this) != DialogResult.OK) return;
+
+        var (rows, isBudget, _) = ExcelService.LoadRecommended(openFileDialog.FileName);
+        _loading = true;
+        cmbBasis.SelectedIndex = isBudget ? 0 : 1;
+        _loading = false;
+        UpdateBasisUi();
+
+        _rows.Clear();
+        _rows.AddRange(rows);
+        _listCommercial = !isBudget;
+        if (isBudget && rows.Count > 0)
+        {
+            int si = Array.IndexOf(AppState.Specialties, rows[0].Spec);
+            if (si >= 0) cmbSpecialty.SelectedIndex = si;
+            int fi = Array.IndexOf(AppState.StudyForms, rows[0].Form);
+            if (fi >= 0) cmbForm.SelectedIndex = fi;
+        }
+        _filePath = openFileDialog.FileName;
+        _dirty = false;
+        BindGrid();
+    }
+
+    private void menuFileSave_Click(object sender, EventArgs e)
+    {
+        SaveAs();
+    }
+
+    private void menuFileSaveAs_Click(object sender, EventArgs e)
+    {
+        SaveAs();
+    }
+
+    private void menuFileExit_Click(object sender, EventArgs e)
+    {
+        DialogResult = DialogResult.Abort;
+        Close();
+    }
+
+    private void menuListsGeneral_Click(object sender, EventArgs e)
+    {
+        DialogResult = DialogResult.OK;
+        Close();
+    }
+
+    private void Form2_FormClosing(object sender, FormClosingEventArgs e)
+    {
+        if (e.CloseReason == CloseReason.UserClosing && _dirty && _rows.Count > 0)
+        {
+            var r = MessageBox.Show(this,
+                                    "Сформированный список не сохранён в файл. Закрыть окно без сохранения?",
+                                    "Несохранённый список",
+                                    MessageBoxButtons.YesNo,
+                                    MessageBoxIcon.Question);
+            if (r != DialogResult.Yes) { e.Cancel = true; DialogResult = DialogResult.None; }
+        }
+    }
 }

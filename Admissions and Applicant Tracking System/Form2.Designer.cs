@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
             menuStrip = new MenuStrip();
             menuFile = new ToolStripMenuItem();
             menuFileOpen = new ToolStripMenuItem();
@@ -108,6 +108,7 @@
             menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
             menuFileOpen.Size = new Size(234, 22);
             menuFileOpen.Text = "&Открыть...";
+            menuFileOpen.Click += menuFileOpen_Click;
             // 
             // menuFileSave
             // 
@@ -115,6 +116,7 @@
             menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
             menuFileSave.Size = new Size(234, 22);
             menuFileSave.Text = "&Сохранить";
+            menuFileSave.Click += menuFileSave_Click;
             // 
             // menuFileSaveAs
             // 
@@ -122,6 +124,7 @@
             menuFileSaveAs.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S;
             menuFileSaveAs.Size = new Size(234, 22);
             menuFileSaveAs.Text = "Сохранить &как...";
+            menuFileSaveAs.Click += menuFileSaveAs_Click;
             // 
             // menuFileSeparator
             // 
@@ -134,6 +137,7 @@
             menuFileExit.ShortcutKeys = Keys.Alt | Keys.F4;
             menuFileExit.Size = new Size(234, 22);
             menuFileExit.Text = "В&ыход";
+            menuFileExit.Click += menuFileExit_Click;
             // 
             // menuLists
             // 
@@ -148,6 +152,7 @@
             menuListsGeneral.ShortcutKeys = Keys.Control | Keys.D1;
             menuListsGeneral.Size = new Size(305, 22);
             menuListsGeneral.Text = "&Общий рейтинговый список";
+            menuListsGeneral.Click += menuListsGeneral_Click;
             // 
             // menuListsRecommended
             // 
@@ -350,6 +355,7 @@
             txtMinScoreGeneral.PlaceholderText = "Например: 4,6500";
             txtMinScoreGeneral.Size = new Size(176, 23);
             txtMinScoreGeneral.TabIndex = 26;
+            txtMinScoreGeneral.KeyPress += txtMinScoreGeneral_KeyPress;
             // 
             // txtMinScoreQuota
             // 
@@ -358,6 +364,7 @@
             txtMinScoreQuota.PlaceholderText = "Например: 3,5000";
             txtMinScoreQuota.Size = new Size(176, 23);
             txtMinScoreQuota.TabIndex = 25;
+            txtMinScoreQuota.KeyPress += txtMinScoreQuota_KeyPress;
             // 
             // btnClear
             // 
@@ -369,6 +376,7 @@
             btnClear.TabIndex = 24;
             btnClear.Text = "Очистить";
             btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // btnRemoveRow
             // 
@@ -381,6 +389,7 @@
             btnRemoveRow.TabIndex = 9;
             btnRemoveRow.Text = "Исключить строку";
             btnRemoveRow.UseVisualStyleBackColor = true;
+            btnRemoveRow.Click += btnRemoveRow_Click;
             // 
             // btnGenerate
             // 
@@ -391,6 +400,7 @@
             btnGenerate.TabIndex = 8;
             btnGenerate.Text = "Сформировать список";
             btnGenerate.UseVisualStyleBackColor = true;
+            btnGenerate.Click += btnGenerate_Click;
             // 
             // lblForm
             // 
@@ -448,6 +458,7 @@
             cmbBasis.Name = "cmbBasis";
             cmbBasis.Size = new Size(358, 23);
             cmbBasis.TabIndex = 0;
+            cmbBasis.SelectedIndexChanged += cmbBasis_SelectedIndexChanged;
             // 
             // grpPreview
             // 
@@ -466,14 +477,14 @@
             dgvRecommended.AllowUserToDeleteRows = false;
             dgvRecommended.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRecommended.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvRecommended.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = SystemColors.Control;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
+            dgvRecommended.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
             dgvRecommended.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvRecommended.EnableHeadersVisualStyles = false;
             dgvRecommended.Location = new Point(6, 22);
@@ -484,6 +495,7 @@
             dgvRecommended.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRecommended.Size = new Size(802, 685);
             dgvRecommended.TabIndex = 0;
+            dgvRecommended.SelectionChanged += dgvRecommended_SelectionChanged;
             // 
             // Form2
             // 
@@ -497,6 +509,7 @@
             MinimumSize = new Size(1200, 800);
             Name = "Form2";
             Text = "Рекомендованные к зачислению";
+            FormClosing += Form2_FormClosing;
             menuStrip.ResumeLayout(false);
             menuStrip.PerformLayout();
             statusStrip.ResumeLayout(false);
