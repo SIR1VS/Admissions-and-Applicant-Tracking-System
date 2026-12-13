@@ -33,8 +33,11 @@ public partial class Form2 : Form
     {
         if (_rows.Count == 0)
         {
-            MessageBox.Show(this, "Список пуст — сохранять нечего. Сформируйте список или откройте файл.", "Сохранение",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this,
+                            "Список пуст — сохранять нечего. Сформируйте список или откройте файл.",
+                            "Сохранение",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
             return;
         }
         saveFileDialog.FileName = "";
