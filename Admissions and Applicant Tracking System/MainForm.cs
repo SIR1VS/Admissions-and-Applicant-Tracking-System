@@ -3,7 +3,7 @@ using Admissions_and_Applicant_Tracking_System.Services;
 
 namespace Admissions_and_Applicant_Tracking_System;
 
-public partial class Form1 : Form
+public partial class MainForm : Form
 {
     private bool _dirty;
     private bool _loading;
@@ -11,7 +11,7 @@ public partial class Form1 : Form
 
     private static List<Applicant> Items => AppState.Applicants;
 
-    public Form1()
+    public MainForm()
     {
         InitializeComponent();
         cmbForm.Items.Insert(0, "Выберите из списка");
@@ -366,7 +366,7 @@ public partial class Form1 : Form
 
     private void menuListsRecommended_Click(object sender, EventArgs e)
     {
-        using var f2 = new Form2();
+        using var f2 = new RecommendedForm();
         var result = f2.ShowDialog(this);
         if (result == DialogResult.Abort) Close();
     }

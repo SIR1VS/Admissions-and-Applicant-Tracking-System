@@ -1,6 +1,6 @@
 ﻿namespace Admissions_and_Applicant_Tracking_System
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         ///  Required designer variable.

@@ -1,6 +1,6 @@
 ﻿namespace Admissions_and_Applicant_Tracking_System
 {
-    partial class Form2
+    partial class RecommendedForm
     {
         /// <summary>
         /// Required designer variable.
